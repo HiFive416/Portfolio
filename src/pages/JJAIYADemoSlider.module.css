@@ -1,0 +1,148 @@
+/* 구현 화면 슬라이드 */
+.demoSlider {
+    margin: 32px 0 0;
+}
+
+.viewport {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: var(--paper, #faf9f6);
+    touch-action: pan-y;
+}
+
+.track {
+    display: flex;
+    transition: transform .4s ease;
+}
+
+.slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 이전 및 다음 이동 버튼 */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #d9d2c4;
+    border-radius: 50%;
+    background: white;
+    color: var(--gold, #9c790d);
+    box-shadow: 0 2px 8px #0002;
+    cursor: pointer;
+}
+
+.arrow span {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.prev {
+    left: 14px;
+}
+
+.next {
+    right: 14px;
+}
+
+.arrow:not(:disabled):hover {
+    background: var(--paper, #faf9f6);
+}
+
+.arrow:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.arrow:focus-visible, .dot:focus-visible, .activeDot:focus-visible {
+    outline: 2px solid var(--gold, #9c790d);
+    outline-offset: 3px;
+}
+
+/* 페이지네이션 및 화면 설명 */
+.dots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0 10px;
+}
+
+.dot, .activeDot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.dot::after, .activeDot::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: #d3cec4;
+}
+
+.activeDot::after {
+    background: var(--gold, #9c790d);
+}
+
+.caption {
+    color: #77716a;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.caption span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    .arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    .arrow span {
+        font-size: 26px;
+    }
+
+    .prev {
+        left: 8px;
+    }
+
+    .next {
+        right: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track {
+        transition: none;
+    }
+}

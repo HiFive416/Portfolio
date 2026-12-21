@@ -24,6 +24,7 @@
     color: #f7e0a0;
     display: inline-block;
     font-size: 15px;
+    line-height: 1.35;
 }
 
 .heroContent {
@@ -121,6 +122,7 @@
 .meta strong {
     font-weight: 500;
     font-size: 16px;
+    line-height: 1.35;
 }
 
 /* 섹션 도입부의 제목과 소개 문구 */
@@ -133,6 +135,7 @@
     font-weight: 700;
     font-size: 15px;
     letter-spacing: .03em;
+    line-height: 1.35;
 }
 
 .lead h3 {
@@ -142,10 +145,10 @@
     margin: 12px 0 16px;
 }
 
-.lead p:last-child {
+.lead > p {
     color: #68635e;
-    font-size: 17px;
-    line-height: 1.75;
+    font-size: 18px;
+    line-height: 1.35;
 }
 
 /* 연구 내용 및 성과 카드 공통 스타일 */
@@ -156,7 +159,7 @@
     margin: 28px 0;
 }
 
-.featureGrid article, .metrics article, .twoCol article {
+.featureGrid article, .metrics article, .twoCol article, .researchFinding {
     padding: 24px;
     background: var(--paper);
     border: 1px solid #ede9df;
@@ -164,13 +167,15 @@
 }
 
 .featureGrid h3, .twoCol h3 {
-    font-size: 19px;
+    color: #876600;
+    font-size: 20px;
     font-weight: 700;
     margin-bottom: 10px;
 }
 
 .featureGrid p, .twoCol p {
-    color: #6a655f;
+    color: var(--ink);
+    line-height: 1.35;
 }
 
 /* 프로젝트 구현 화면 이미지 */
@@ -210,6 +215,74 @@
 .timeline p, .contributionList p {
     color: #625e59;
     margin-bottom: 15px;
+    line-height: 1.35;
+}
+
+/* Research: 실험 방법과 주요 발견 */
+.researchStage {
+    min-width: 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.researchTimeline h3 {
+    font-size: 26px;
+}
+
+.researchStage > p {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.researchTimeline .researchQuestion {
+    color: #876600;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.researchStage h4 {
+    margin: 20px 0 8px;
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.researchMethods {
+    padding-left: 20px;
+    list-style: disc;
+    color: #625e59;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.researchMethods li {
+    margin: 4px 0;
+}
+
+.researchFinding {
+    margin: 22px 0 18px;
+}
+
+.researchFinding h4 {
+    margin: 0 0 10px;
+    color: #876600;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.researchTimeline .researchFinding p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.researchStage .external {
+    font-size: 18px;
+    line-height: 1.35;
 }
 
 /* Architecture: 에이전트 조직도 */
@@ -294,6 +367,160 @@
     margin: 25px 0;
 }
 
+/* Architecture: 조직 역할 및 단계별 검증 흐름 */
+.architecture .orgLeader {
+    font-size: 20px;
+}
+
+.architecture .orgAgents b {
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.architecture .orgAgents p {
+    color: #6a655f;
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+/* 업무 단계별 순서 및 검증 지점 */
+.architectureFlow {
+    display: grid;
+    gap: 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.architectureFlow > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+}
+
+.architectureFlow > li:not(:last-child)::after {
+    content: '↓';
+    position: absolute;
+    left: 38px;
+    bottom: -25px;
+    color: #aaa;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.architectureFlow h4 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    word-break: keep-all;
+}
+
+.architectureSteps {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 0;
+    list-style: none;
+}
+
+.architectureSteps > li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 74px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.architectureSteps > li + li::before {
+    content: '→';
+    position: absolute;
+    left: -23px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.architectureSteps > .flowGuard {
+    border-color: #b99b4d;
+    color: #876600;
+    background: var(--paper);
+    font-weight: 700;
+}
+
+.architectureSteps > .flowApproval {
+    font-weight: 600;
+}
+
+.architectureApproval {
+    margin-top: 10px;
+    color: #62543b;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+.architecture .twoCol p, .architectureNote {
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.architectureNote {
+    margin: 16px 0;
+    color: #6a655f;
+}
+
+.architecture > .external {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+@media (max-width: 750px) {
+    .architectureFlow > li {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .architectureFlow > li:not(:last-child)::after {
+        display: none;
+    }
+
+    .architectureSteps {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        gap: 22px;
+    }
+
+    .architectureSteps > li {
+        min-height: 54px;
+    }
+
+    .architectureSteps > li + li::before {
+        content: '↓';
+        top: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
 /* Implementation: 개인 기여도와 코드 링크 */
 .contributionList {
     display: grid;
@@ -321,14 +548,16 @@
 }
 
 .metrics h3 {
+    color: #876600;
     font-size: 16px;
     font-weight: 700;
     margin: 10px 0 4px;
+    line-height: 1.35;
 }
 
 .metrics p {
     font-size: 14px;
-    color: #6c6557;
+    color: var(--ink);
 }
 
 /* 벤치마크 토큰 사용량 차트 */
@@ -344,6 +573,7 @@
     gap: 12px;
     font-size: 15px;
     margin-bottom: 7px;
+    line-height: 1.35;
 }
 
 .chart p strong {
@@ -420,6 +650,7 @@
 .resources h3 {
     font-weight: 700;
     font-size: 18px;
+    line-height: 1.35;
 }
 
 .resources p {
@@ -514,7 +745,7 @@
 
 /* Overview: 연구 내용, 기술 스택 및 구현 화면 */
 .overviewCards p {
-    line-height: 1.75;
+    line-height: 1.35;
     word-break: keep-all;
 }
 

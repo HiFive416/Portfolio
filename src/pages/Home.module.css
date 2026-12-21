@@ -513,7 +513,7 @@
     font-weight: 500;
     color: var(--project-color);
     font-size: clamp(26px,3.2vw,60px);
-    line-height: 1.25;
+    line-height: 1.35;
 }
 
 .overviewInner > p:not(.overviewLabel) {
