@@ -10,7 +10,7 @@ function Footer() {
                     HiFive416
                 </Link>
                 <nav className={styles.links} aria-label="외부 링크">
-                    <a href="https://github.com/OhSeungAh2" target="_blank" rel="noreferrer">
+                    <a href="https://github.com/HiFive416" target="_blank" rel="noreferrer">
                         <CodeXml aria-hidden="true" />
                         GitHub
                     </a>

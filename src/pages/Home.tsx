@@ -7,7 +7,7 @@ import { jjaiya } from '../data/jjaiya'
 import styles from './Home.module.css'
 
 // 공통 링크와 기존 포트폴리오 이미지 경로
-const github = 'https://github.com/OhSeungAh2'
+const github = 'https://github.com/HiFive416'
 const blog = 'https://sdesign416.tistory.com/'
 const oldAssets = 'https://sdesign416.github.io/images'
 
