@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import Footer from './Footer'
+import FloatingActions from './FloatingActions'
 import Header from './Header'
 import styles from './Layout.module.css'
 
@@ -14,6 +15,7 @@ function Layout() {
                 <Outlet />
             </main>
             <Footer />
+            <FloatingActions />
         </div>
     )
 }

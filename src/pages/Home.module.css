@@ -1,4 +1,1052 @@
-.sections > section {
-    min-height: var(--section-space);
-    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+/* 메인 페이지: 공통 색상, 글꼴 및 레이아웃 */
+.sections {
+    --cover-pink: #ee9696;
+    --purple: #8269a8;
+    --serif: 'Abril Fatface', Georgia, serif;
+    --width: min(100% - clamp(40px, 10vw, 160px), 1580px);
+    font-family: 'SUIT', 'Pretendard', 'Malgun Gothic', sans-serif;
+    color: #555;
+    background: white;
+}
+
+.sections section, .sections [id] {
+    scroll-margin-top: var(--header-height);
+}
+
+/* Hero: 포트폴리오 커버와 헤드라인 */
+.cover {
+    position: relative;
+    isolation: isolate;
+    min-height: min(920px, calc(100svh - var(--header-height)));
+    background: var(--cover-pink);
+    color: white;
+    overflow: hidden;
+}
+
+.coverBg {
+    position: absolute;
+    z-index: -1;
+    width: min(85vw,1440px);
+    height: 150%;
+    top: -45%;
+    left: -25%;
+    background: url('https://sdesign416.github.io/images/grad-obj.png') center / contain no-repeat, radial-gradient(ellipse, #ffe2e2 0%, transparent 65%);
+    animation: float 7s ease-in-out infinite;
+}
+
+.coverInner {
+    position: relative;
+    width: var(--width);
+    min-height: inherit;
+    margin: auto;
+    padding: clamp(32px,5vw,80px) 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(24px,5vh,60px);
+}
+
+.coverTop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 21px var(--serif);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+}
+
+.coverTop .orbs {
+    position: absolute;
+    right: 0;
+}
+
+/* 커버와 하단의 원형 장식 */
+.orbs {
+    display: flex;
+    align-items: center;
+    gap: clamp(15px,2vw,40px);
+}
+
+.orbs span {
+    display: block;
+    width: clamp(30px,3vw,55px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(-90deg,#fff,transparent);
+}
+
+.orbs span:first-child {
+    width: clamp(36px,3.5vw,65px);
+    background: linear-gradient(45deg,#fff,transparent);
+}
+
+.coverSlogan {
+    padding-block: clamp(30px,5vh,75px);
+}
+
+.coverSlogan > p {
+    color: #ffe4e4;
+    font-size: clamp(15px,1.3vw,23px);
+    font-weight: 500;
+    margin-bottom: 26px;
+}
+
+.coverSlogan h1 {
+    font-size: clamp(32px,4.7vw,90px);
+    line-height: 1.18;
+    font-weight: 200;
+    letter-spacing: .01em;
+}
+
+.coverSlogan h1 span {
+    display: block;
+    animation: titleUp .9s ease both;
+}
+
+.coverSlogan h1 span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.coverSlogan h1 span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+.coverSlogan h1 b {
+    font-weight: 650;
+}
+
+.coverBottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.coverBottom > div:last-child {
+    display: grid;
+    gap: 5px;
+    font-size: 16px;
+}
+
+.coverBottom p {
+    font: 20px var(--serif);
+    text-transform: uppercase;
+}
+
+.coverBottom a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: .9;
+}
+
+.coverBottom a svg, .endLinks svg {
+    width: 15px;
+    height: 15px;
+}
+
+.scrollDown {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #fff9;
+    border-radius: 50%;
+}
+
+@keyframes titleUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* About: 프로필, 연락처 및 이력 */
+.profile {
+    background: #fbfbff;
+}
+
+.profileInner {
+    width: var(--width);
+    margin: auto;
+    min-height: min(920px,100vh);
+    padding: clamp(60px,7vw,100px) 0;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: center;
+}
+
+.profileLeft {
+    text-align: center;
+}
+
+.portrait {
+    width: min(74%,380px);
+    aspect-ratio: 380/480;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.profileLeft h2 {
+    margin: 35px 0 25px;
+    font: clamp(38px,3.9vw,72px)/1 var(--serif);
+    color: var(--purple);
+}
+
+.profileLeft p {
+    font-size: clamp(15px,1.1vw,19px);
+    line-height: 1.7;
+}
+
+.profileRight {
+    padding-left: clamp(35px,7.5vw,145px);
+}
+
+.profileGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(35px,4vw,75px) 30px;
+}
+
+.profileGrid .wide {
+    grid-column: 1/-1;
+}
+
+.profileGrid h3 {
+    color: var(--purple);
+    font: clamp(23px,1.7vw,32px)/1 var(--serif);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.profileGrid dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 16px;
+    margin: 7px 0;
+}
+
+.profileGrid dt {
+    font-weight: 600;
+}
+
+.profileGrid a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 7px 0;
+}
+
+.profileGrid a svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 공통 기술 스택 태그 */
+.skillTags, .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.skillTags span, .tags span {
+    padding: 3px 10px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Main Projects: 프로젝트 소개와 개발 정보 */
+.projectTop {
+    border-top: 1px solid #ddd;
+    background: white;
+}
+
+.projectInner {
+    position: relative;
+    width: min(100% - clamp(40px,8vw,140px),1680px);
+    min-height: min(920px,100vh);
+    display: grid;
+    grid-template-columns: minmax(0,43fr) minmax(0,57fr);
+    align-items: center;
+    gap: 16px;
+    margin: auto;
+    padding: 106px 0 80px;
+}
+
+.sideText {
+    color: #999;
+    position: absolute;
+    top: 55px;
+    left: 0;
+    font-size: 15px;
+}
+
+.projectText {
+    padding-right: clamp(15px,3vw,55px);
+}
+
+.projectNumber {
+    display: block;
+    color: var(--project-color);
+    font-weight: 650;
+    font-size: 26px;
+}
+
+.projectText h2 {
+    color: var(--project-color);
+    font-size: clamp(40px,4.5vw,88px);
+    font-weight: 800;
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+}
+
+.subtitle {
+    color: var(--project-color);
+    font-size: clamp(18px,2vw,35px);
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 10px 0 25px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 35px;
+}
+
+.actions a, .overviewInner a, .devLog a {
+    border: 1px solid currentColor;
+    padding: 11px 20px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--project-color, #8269a8);
+    font-size: 15px;
+    transition: background .2s,color .2s;
+}
+
+.actions a:hover, .overviewInner a:hover {
+    background: var(--project-color);
+    color: white;
+}
+
+.actions svg, .overviewInner svg, .devLog svg, .moreGrid svg {
+    width: 16px;
+    height: 16px;
+}
+
+.details > div {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.details dt {
+    font-weight: 600;
+}
+
+.details dd {
+    color: #333;
+}
+
+/* 프로젝트 PC 및 모바일 목업 */
+.mockups {
+    position: relative;
+    width: 100%;
+    padding-right: 8%;
+}
+
+.monitor {
+    position: relative;
+    aspect-ratio: 850/706;
+}
+
+.monitorFrame {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.monitorScreen {
+    position: absolute;
+    inset: 5.38% 4.47% auto;
+    height: 66.57%;
+    background: #fafafa;
+    border-radius: 5px 5px 0 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.screenContent {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 6%;
+    background: color-mix(in srgb, var(--project-color) 10%, white);
+    color: var(--project-color);
+}
+
+.screenContent > p, .screenContent > small {
+    font-size: clamp(9px, .9vw, 16px);
+    letter-spacing: .05em;
+}
+
+.screenContent > strong {
+    font-size: clamp(20px,3vw,58px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 10px 0;
+}
+
+.screenFlow {
+    display: flex;
+    width: 100%;
+    gap: 5px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+}
+
+.screenFlow span {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    background: white;
+    border: 1px solid color-mix(in srgb,var(--project-color) 30%,white);
+    border-radius: 5px;
+    padding: 5px 7px;
+    font-size: clamp(8px,.8vw,13px);
+}
+
+.mobile {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 23%;
+    aspect-ratio: 200/380;
+}
+
+.mobile img {
+    width: 100%;
+    height: 100%;
+}
+
+.mobileScreen {
+    position: absolute;
+    inset: 2.6% 5%;
+    background: color-mix(in srgb,var(--project-color) 12%,white);
+    border-radius: 8%;
+    color: var(--project-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10%;
+    overflow: hidden;
+}
+
+.mobileScreen small {
+    font-size: clamp(6px,.6vw,12px);
+}
+
+.mobileScreen strong {
+    font-size: clamp(9px,1.1vw,22px);
+    line-height: 1.2;
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+}
+
+.mobileScreen p {
+    font-size: clamp(7px,.7vw,13px);
+    line-height: 1.3;
+}
+
+/* Overview: 프로젝트 개요와 진행 과정 */
+.overview {
+    min-height: 520px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: radial-gradient(ellipse at top left,color-mix(in srgb,var(--project-color) 15%,white),transparent 60%), #fafafa;
+    padding: 80px 0;
+}
+
+.overviewInner {
+    width: min(90%, 900px);
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+}
+
+.overviewLabel {
+    color: var(--project-color);
+    font: 28px var(--serif);
+}
+
+.overviewInner h3 {
+    font-weight: 500;
+    color: var(--project-color);
+    font-size: clamp(26px,3.2vw,60px);
+    line-height: 1.25;
+}
+
+.overviewInner > p:not(.overviewLabel) {
+    max-width: 760px;
+    font-size: clamp(16px,1.2vw,22px);
+    line-height: 1.8;
+}
+
+.overviewFlow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+    color: var(--project-color);
+}
+
+.overviewFlow span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.overviewFlow b {
+    opacity: .5;
+}
+
+/* More Projects: 추가 프로젝트 */
+.more {
+    background: #fbfbff;
+    padding: clamp(65px,7vw,110px) 0;
+}
+
+.moreInner {
+    width: var(--width);
+    margin: auto;
+}
+
+.more h2 {
+    font: clamp(35px,3.6vw,68px)/1.2 var(--serif);
+    color: var(--purple);
+    margin-bottom: 35px;
+}
+
+.moreGrid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+}
+
+.moreGrid article {
+    border-top: 1px solid #aaa4ba;
+    padding: 32px 0 45px;
+}
+
+.moreGrid article > span {
+    font-size: 13px;
+    color: var(--purple);
+}
+
+.moreGrid h3 {
+    font-size: clamp(23px,2.5vw,43px);
+    color: #444;
+    font-weight: 650;
+    margin: 13px 0;
+}
+
+.moreGrid a {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--purple);
+    margin-top: 15px;
+}
+
+/* Dev Log: 기술 블로그 */
+.devLog {
+    margin-top: 70px;
+    border-top: 1px solid #ddd;
+    padding-top: 45px;
+}
+
+.devLog h2 {
+    margin-bottom: 15px;
+}
+
+.devLog a {
+    margin-top: 22px;
+}
+
+/* Contact: 마지막 인사 및 연락처 링크 */
+.end {
+    min-height: 65vh;
+    display: grid;
+    place-items: center;
+    background: var(--cover-pink);
+    color: white;
+    text-align: center;
+}
+
+.endInner {
+    padding: 70px 0;
+    width: var(--width);
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+}
+
+.endInner > p {
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.end h2 {
+    font: clamp(65px,11vw,180px)/1.1 var(--serif);
+}
+
+.endLinks {
+    display: flex;
+    gap: 24px;
+}
+
+.endLinks a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 메인 페이지 반응형 레이아웃 */
+@media (max-width: 950px) {
+    .profileInner {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .profileRight {
+        padding-left: 0;
+    }
+
+    .projectInner {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 40px;
+    }
+
+    .projectText {
+        padding-right: 0;
+    }
+
+    .mockups {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .coverTop {
+        justify-content: flex-start;
+    }
+
+    .coverSlogan h1 {
+        font-size: clamp(32px,6vw,60px);
+    }
+
+    .cover {
+        min-height: 680px;
+    }
+}
+
+@media (max-width: 550px) {
+    .cover {
+        min-height: calc(100svh - var(--header-height));
+    }
+
+    .coverInner {
+        gap: 22px;
+    }
+
+    .coverTop {
+        font-size: 16px;
+    }
+
+    .orbs {
+        gap: 10px;
+    }
+
+    .coverSlogan h1 {
+        font-size: clamp(28px,7.1vw,40px);
+    }
+
+    .coverSlogan > p {
+        margin-bottom: 20px;
+    }
+
+    .scrollDown {
+        display: none;
+    }
+
+    .profileGrid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .profileGrid .wide {
+        grid-column: auto;
+    }
+
+    .profileLeft h2 {
+        margin: 20px 0;
+    }
+
+    .portrait {
+        max-width: 240px;
+    }
+
+    .projectInner {
+        padding-top: 75px;
+    }
+
+    .sideText {
+        top: 30px;
+    }
+
+    .details > div {
+        grid-template-columns: 55px 1fr;
+    }
+
+    .moreGrid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .overview {
+        min-height: auto;
+        padding: 60px 0;
+    }
+}
+
+/* JJAIYA: 주요 연구 내용과 연구 성과 */
+.realScreenshot {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #242321;
+}
+
+.jjaiyaSummary {
+    padding: clamp(60px,7vw,105px) 0;
+    background: #fff;
+}
+
+.summaryInner {
+    width: min(100% - clamp(40px,8vw,140px), 1550px);
+    margin: auto;
+}
+
+.summaryInner h3 {
+    color: var(--project-color);
+    font: clamp(28px,3.2vw,48px)/1.2 var(--serif);
+    margin-bottom: 23px;
+}
+
+.featureGrid, .metricGrid, .contributionGrid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+}
+
+.featureGrid article, .metricGrid article, .contributionGrid article {
+    border: 1px solid #e9e2d5;
+    padding: clamp(18px,2vw,30px);
+    border-radius: 5px;
+}
+
+.featureGrid article {
+    background: #fbfaf8;
+}
+
+.featureGrid h4, .contributionGrid h4, .metricGrid h4 {
+    font-size: clamp(17px,1.25vw,23px);
+    font-weight: 700;
+    color: #39342b;
+    margin-bottom: 8px;
+}
+
+.featureGrid p, .contributionGrid p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #66615a;
+}
+
+.summaryInner > h3:not(:first-child) {
+    margin-top: 58px;
+}
+
+.summaryLead {
+    color: #66615a;
+    font-size: 17px;
+    margin: -10px 0 18px;
+}
+
+/* 연구 성과 지표 카드 */
+.metricGrid {
+    background: #faf8f0;
+    padding: 22px;
+    border-radius: 5px;
+}
+
+.metricGrid article {
+    border: 0;
+    background: transparent;
+    padding: 10px 15px;
+}
+
+.metricGrid strong {
+    display: block;
+    color: var(--project-color);
+    font-size: clamp(32px,4vw,66px);
+    letter-spacing: -.04em;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.metricGrid p {
+    color: #6b6252;
+    font-size: 15px;
+}
+
+.metricNote {
+    font-size: 13px;
+    color: #766e61;
+    margin-top: 12px;
+    line-height: 1.65;
+}
+
+.metricNote a {
+    color: var(--project-color);
+    text-decoration: underline;
+}
+
+/* 개인 기여도 영역 */
+.contributionHeading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 58px;
+}
+
+.contributionHeading a, .contributionGrid a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--project-color);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.contributionGrid a {
+    margin-top: 17px;
+}
+
+.contributionHeading a svg, .contributionGrid a svg {
+    width: 15px;
+    height: 15px;
+}
+
+@media (max-width: 900px) {
+    .featureGrid, .metricGrid, .contributionGrid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .featureGrid, .metricGrid, .contributionGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .metricGrid {
+        padding: 14px;
+    }
+}
+
+/* JJAIYA 연구 성과 카드와 결론 */
+.researchResultGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 0;
+    background: transparent;
+}
+
+.researchResultGrid article {
+    padding: clamp(20px, 2vw, 30px);
+    border: 1px solid #e9e2d5;
+    background: #faf8f0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.researchResultGrid strong {
+    font-size: clamp(32px, 3.2vw, 52px);
+    white-space: nowrap;
+    margin-bottom: 18px;
+}
+
+.researchResultGrid h4 {
+    line-height: 1.45;
+}
+
+.researchResultGrid p {
+    line-height: 1.7;
+}
+
+.researchConclusion {
+    margin: clamp(30px, 4vw, 55px) auto 0;
+    max-width: 900px;
+    text-align: center;
+    font-size: clamp(16px, 1.25vw, 20px);
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+.researchConclusion b {
+    color: #39342b;
+}
+
+@media (max-width: 1150px) {
+    .researchResultGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .researchResultGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* JJAIYA Overview 및 한영 섹션 제목 */
+.overviewKorean {
+    display: inline-block;
+    margin-left: 12px;
+    font: 600 15px/1.4 var(--font-body);
+    color: #665a44;
+    vertical-align: middle;
+}
+
+.jjaiyaOverviewCopy {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    font-size: clamp(15px,1.1vw,19px);
+    line-height: 1.85;
+    color: #555;
+    word-break: keep-all;
+}
+
+.jjaiyaOverviewCopy p + p {
+    margin-top: 5px;
+}
+
+.jjaiyaMainSummary .summaryInner h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 14px;
+}
+
+.koreanHeading {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: clamp(16px,1.3vw,23px);
+    color: #625747;
+}
+
+.featureKorean {
+    display: block;
+    margin: 0 0 7px;
+    color: var(--project-color);
+    font-size: 15px;
+    font-weight: 650;
+}
+
+/* 프로젝트 상세보기 버튼 */
+.projectDetailCta {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(40px,5vw,72px);
+}
+
+.projectDetailCta a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 16px 32px;
+    border: 1px solid var(--project-color);
+    border-radius: 999px;
+    color: var(--project-color);
+    background: #fff;
+    font-size: 17px;
+    font-weight: 650;
+    transition: background .2s, color .2s;
+}
+
+.projectDetailCta a:hover, .projectDetailCta a:focus-visible {
+    color: #fff;
+    background: var(--project-color);
+}
+
+.projectDetailCta svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* 주요 연구 내용 카드 반응형 배치 */
+@media (min-width: 901px) {
+    .researchGrid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .researchGrid article {
+        grid-column: span 2;
+    }
+
+    .researchGrid article:nth-child(n+4) {
+        grid-column: span 3;
+    }
+}
+
+@media (min-width: 551px) and (max-width: 900px) {
+    .researchGrid article:last-child {
+        grid-column: 1 / -1;
+    }
 }

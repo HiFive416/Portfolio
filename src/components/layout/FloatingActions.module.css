@@ -1,0 +1,84 @@
+.actions {
+    --button-size: 56px;
+    --button-rose: #b63b66;
+    position: fixed;
+    z-index: calc(var(--z-header) + 1);
+    right: max(28px, env(safe-area-inset-right));
+    bottom: max(28px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+}
+.button {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: var(--button-size);
+    height: var(--button-size);
+    padding: 0;
+    border: 1px solid var(--button-rose);
+    border-radius: 999px;
+    overflow: hidden;
+    color: var(--button-rose);
+    background: white;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 3px 12px #302a3010;
+    transition: width 220ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    cursor: pointer;
+}
+.home {
+    background: var(--color-primary);
+    color: #59283b;
+    border-color: var(--color-primary);
+}
+.icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 calc(var(--button-size) - 2px);
+    height: 100%;
+}
+.icon svg { width: 23px; height: 23px; stroke-width: 2.4; }
+.label {
+    display: block;
+    flex-shrink: 0;
+    padding-right: 19px;
+    opacity: 0;
+    font-size: 14px;
+    font-weight: 650;
+    transform: translateX(5px);
+    transition: opacity 150ms ease, transform 180ms ease;
+}
+.button:focus-visible {
+    width: 178px;
+    background: var(--button-rose);
+    border-color: var(--button-rose);
+    color: white;
+    outline: 2px solid var(--button-rose);
+    outline-offset: 4px;
+}
+.button:focus-visible .label { opacity: 1; transform: translateX(0); }
+@media (hover: hover) and (pointer: fine) {
+    .button:hover {
+        width: 178px;
+        background: var(--button-rose);
+        border-color: var(--button-rose);
+        color: white;
+    }
+    .button:hover .label { opacity: 1; transform: translateX(0); }
+}
+@media (max-width: 768px) {
+    .actions {
+        --button-size: 48px;
+        right: max(16px, env(safe-area-inset-right));
+        bottom: max(16px, env(safe-area-inset-bottom));
+        gap: 8px;
+    }
+    .icon svg { width: 21px; height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .button, .label { transition: none; }
+}
