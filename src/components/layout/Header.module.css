@@ -15,16 +15,16 @@
 }
 
 .brand {
-    color: var(--color-text);
-    font-family: var(--font-display);
-    font-size: var(--font-size-subtitle);
-    font-weight: var(--font-weight-bold);
-    letter-spacing: var(--letter-spacing-tight);
+    display: inline-flex;
+    align-items: center;
     white-space: nowrap;
 }
 
-.brand span {
-    color: var(--color-accent);
+.brand img {
+    display: block;
+    width: 120px;
+    max-height: 48px;
+    object-fit: contain;
 }
 
 .navigation {

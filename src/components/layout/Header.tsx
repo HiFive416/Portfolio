@@ -54,7 +54,7 @@ function Header() {
         <header className={styles.header}>
             <div className={`${styles.inner} container`}>
                 <Link className={styles.brand} to="/" state={{ scrollTo: 'hero' }} onClick={closeMenu}>
-                    HiFive<span>416</span>
+                    <img src={`${import.meta.env.BASE_URL}common/mylogo.png`} alt="HiFive416" />
                 </Link>
                 <button
                     ref={menuToggleRef}

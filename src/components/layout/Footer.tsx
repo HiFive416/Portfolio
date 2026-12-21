@@ -7,7 +7,7 @@ function Footer() {
         <footer className={styles.footer}>
             <div className={`${styles.inner} container`}>
                 <Link className={styles.brand} to="/" aria-label="HiFive416 메인 페이지">
-                    HiFive416
+                    <img src={`${import.meta.env.BASE_URL}common/mylogo.png`} alt="" />
                 </Link>
                 <nav className={styles.links} aria-label="외부 링크">
                     <a href="https://github.com/HiFive416" target="_blank" rel="noreferrer">
