@@ -6,7 +6,7 @@ export const jjaiya = {
     screenshot: raw + 'docs/images/home.png',
     logo: raw + 'docs/images/logo_16x9_background.png',
     planningPdf: main + 'SAI_Research_Office_서비스_기획안_v5.pdf',
-    presentationPdf: null as string | null,
+    presentationPdf: import.meta.env.BASE_URL + 'pdf/JJAIYA.pdf',
     demoVideo: null as string | null,
     benchmarkSource: main + 'evaluation/report_bench/실행_비교_점수_토큰.md',
     overview: '멀티 에이전트 협업에서 발생하는 정보 전달과 의사결정 오류를 분석하고, 독립 검증과 사람의 승인 체계를 적용한 재무 분석 연구 프로젝트입니다.',

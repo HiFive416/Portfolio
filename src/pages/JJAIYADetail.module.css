@@ -314,12 +314,28 @@
 }
 
 .orgAgents div {
+    position: relative;
     display: grid;
     gap: 7px;
     border: 1px solid #e2d8bc;
     border-radius: 6px;
     background: white;
     padding: 12px 8px;
+}
+
+/* 데스크톱 조직도: 가로선과 각 에이전트 연결 */
+@media (min-width: 751px) {
+    .orgAgents > div::before {
+        content: '';
+        position: absolute;
+        top: -21px;
+        left: 50%;
+        width: 1px;
+        height: 21px;
+        background: #bfae89;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
 }
 
 .orgAgents b {
@@ -405,8 +421,9 @@
 .architectureFlow > li:not(:last-child)::after {
     content: '↓';
     position: absolute;
-    left: 38px;
+    left: 20px;
     bottom: -25px;
+    transform: translateX(-50%);
     color: #aaa;
     font-size: 18px;
     line-height: 1.35;
@@ -462,6 +479,26 @@
     color: #876600;
     background: var(--paper);
     font-weight: 700;
+    animation: guardPulse 2.4s ease-in-out infinite;
+}
+
+/* Guard 검증 지점의 은은한 점멸 효과 */
+@keyframes guardPulse {
+    0%, 100% {
+        border-color: #b99b4d;
+        background-color: var(--paper);
+    }
+
+    50% {
+        border-color: var(--gold);
+        background-color: #fff2cc;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .architectureSteps > .flowGuard {
+        animation: none;
+    }
 }
 
 .architectureSteps > .flowApproval {
@@ -769,20 +806,81 @@
     margin: 16px 0;
 }
 
-/* Resources: GitHub, 발표자료 및 관련 문서 */
+/* Evaluation: 결과 비교표 및 한계 */
+.evaluation .sectionTitle {
+    font-size: 26px;
+}
+
+.evaluation .tableWrap th,
+.evaluation .tableWrap td {
+    padding: 16px 12px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.evaluation .tableWrap thead {
+    background: var(--paper);
+}
+
+.evaluation .tableWrap tbody th {
+    font-weight: 700;
+}
+
+.evaluationNote,
+.evaluationText {
+    margin: 16px 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.evaluationExample {
+    margin: 26px 0 0;
+    padding: 22px 24px;
+    background: var(--paper);
+    border: 1px solid #ede9df;
+    border-radius: 8px;
+}
+
+.evaluationExample h3 {
+    margin: 0 0 10px;
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.evaluationExample p,
+.evaluation .featureGrid p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.evaluationExample p + p {
+    margin-top: 8px;
+}
+
+/* Resources: GitHub, 발표자료 및 시연 영상 */
 .resources {
     display: grid;
-    gap: 12px;
 }
 
 .resources article {
     display: grid;
-    grid-template-columns: 36px 1fr auto;
-    gap: 16px;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 20px;
     align-items: center;
-    border: 1px solid #e6e0d6;
-    padding: 20px;
-    border-radius: 6px;
+    padding: 20px 0;
+    border-top: 1px solid #dedbd5;
+}
+
+.resources article:last-child {
+    border-bottom: 1px solid #dedbd5;
 }
 
 .resources article > svg {
@@ -791,21 +889,30 @@
 }
 
 .resources h3 {
+    margin: 0 0 6px;
+    color: var(--ink);
     font-weight: 700;
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.35;
 }
 
 .resources p {
-    font-size: 14px;
-    color: #706b62;
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
 }
 
-.pdfPreview {
-    width: 100%;
-    min-height: 620px;
-    border: 0;
-    margin-top: 30px;
+.resources .external {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.resourcePending {
+    color: var(--gray, #999999);
+    font-size: 18px;
+    line-height: 1.35;
 }
 
 /* 상세 페이지 반응형 레이아웃 */
@@ -845,7 +952,8 @@
         grid-template-columns: 28px 1fr;
     }
 
-    .resources article .external {
+    .resources article .external,
+    .resources article .resourcePending {
         grid-column: 2;
     }
 }

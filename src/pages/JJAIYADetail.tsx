@@ -12,8 +12,8 @@ const sections = [
     { id: 'architecture', label: 'Architecture · 시스템 설계' },
     { id: 'my-contribution', label: 'My Contribution · 개인 기여도' },
     { id: 'troubleshooting', label: 'Troubleshooting · 문제 해결' },
-    { id: 'evaluation', label: 'Evaluation' },
-    { id: 'resources', label: 'Resources' },
+    { id: 'evaluation', label: 'Evaluation · 연구 결과 및 한계' },
+    { id: 'resources', label: 'Resources · 관련 자료' },
 ] as const
 type SectionId = (typeof sections)[number]['id']
 
@@ -148,7 +148,7 @@ function Research() {
             <div className={styles.lead}>
                 <h3>가상사회에서 발견한 문제를 실제 업무 환경으로</h3>
                 <p>초기 기업 공시 검색 연구에서 출발해 AI 에이전트의 협업 과정과 정보 전달 문제를 관찰했습니다. 실험 결과를 바탕으로 검증 체계를 설계하고 실제 업무 환경에 적용해 신뢰성 개선 가능성을 연구했습니다.</p>
-                <External href="https://github.com/moon-light-6/JaemuJepyoEYA">초기 Deep Research 연구 코드</External>
+                {/* <External href="https://github.com/moon-light-6/JaemuJepyoEYA">초기 Deep Research 연구 코드</External> */}
             </div>
 
             {/* 연구 단계별 실험 설계와 주요 발견 */}
@@ -376,31 +376,130 @@ function Troubleshooting() {
     )
 }
 
+// Evaluation: 업무 적용 검증과 연구의 한계
 function Evaluation() {
-    return <>
-        <div className={styles.lead}><h3>토큰 절감과 품질 사이의 절충점</h3><p>동일한 7개 기업의 완주 결과에서 수치 문항은 유지됐지만 정성 문항 점수가 하락했습니다. 토큰 절감만으로 전체 품질이 향상됐다고 판단할 수 없습니다.</p></div>
-        <div className={styles.metrics}>{jjaiya.metrics.map(item => <article key={item.label}><strong>{item.value}</strong><h3>{item.label}</h3><p>{item.note}</p></article>)}</div>
-        <h3 className={styles.sectionTitle}>세 가지 실행 조건 비교</h3>
-        <div className={styles.chart}>{jjaiya.benchmarkRows.map(row => <div key={row.name}><p>{row.name}<strong>{row.tokens.toLocaleString()}만</strong></p><div className={styles.barTrack}><span style={{ width: (row.tokens / 2880 * 100) + '%' }} /></div></div>)}</div>
-        <div className={styles.tableWrap}><table><thead><tr><th>실행 조건</th><th>토큰 사용량</th><th>수치 점수</th><th>정성 점수</th></tr></thead><tbody>{jjaiya.benchmarkRows.map(row => <tr key={row.name}><th scope="row">{row.name}</th><td>{row.tokens.toLocaleString()}만</td><td>{row.numeric}</td><td>{row.qualitative}</td></tr>)}</tbody></table></div>
-        <p className={styles.note}>토큰 절감률 = (2,880만 − 360만) ÷ 2,880만 × 100 = 87.5%. {jjaiya.benchQualification}</p>
-        <p className={styles.note}>전체 80만 조건에서는 비교 대상 17개 기업 중 13개가 완주하고 4개가 중단됐습니다. 정성 점수는 AI 평가 결과로 평가 오차가 있습니다.</p>
-        <External href={jjaiya.benchmarkSource}>벤치마크 원본 비교 문서</External>
-        <h3 className={styles.sectionTitle}>한계 및 개선 방향</h3><div className={styles.twoCol}><article><h3>비용과 품질</h3><p>예산 축소로 추가 조사와 설명이 제한될 수 있으므로 정성 점수와 완주율을 함께 비교해야 합니다.</p></article><article><h3>검증의 범위</h3><p>의미 및 인과 해석의 자동 검증에는 한계가 있어 사람이 근거와 최종 결과를 확인해야 합니다.</p></article></div>
-    </>
-}
-function Resources() {
-    return <>
-        <div className={styles.lead}><h3>관련 자료 및 코드</h3><p>프로젝트의 구현과 연구 근거를 직접 확인할 수 있습니다.</p></div>
-        <div className={styles.resources}>
-            <article><CodeXml /><div><h3>GitHub Repository</h3><p>전체 소스코드와 개발 문서</p></div><External href={jjaiya.repository}>GitHub 열기</External></article>
-            <article><FileText /><div><h3>서비스 기획안 v5</h3><p>저장소에 공개된 프로젝트 기획 PDF</p></div><External href={jjaiya.planningPdf}>PDF 열기</External></article>
-            <article><FileText /><div><h3>최종 발표자료</h3><p>{jjaiya.presentationPdf ? '최종 발표 PDF' : '최종 발표 PDF 연결 예정'}</p></div>{jjaiya.presentationPdf && <External href={jjaiya.presentationPdf}>PDF 열기</External>}</article>
-            <article><Play /><div><h3>시연 영상</h3><p>{jjaiya.demoVideo ? '프로젝트 시연 영상' : '시연 영상 연결 예정'}</p></div>{jjaiya.demoVideo && <External href={jjaiya.demoVideo}>영상 보기</External>}</article>
-            <article><FileText /><div><h3>벤치마크 자료</h3><p>보고서 점수 및 토큰 비교</p></div><External href={jjaiya.benchmarkSource}>원본 보기</External></article>
+    const reportScores = [
+        { name: '초기 버전', primary: 15.5, total: 20 },
+        { name: '개선 버전 · 1차', primary: 35.5, total: 43 },
+        { name: '개선 버전 · 2차', primary: 38, total: 44 },
+    ]
+
+    const limits = [
+        { title: '성능 검증의 범위', description: '문항 수와 반복 실행 횟수가 제한되어 작은 점수 차이만으로 모델의 우열을 판단하기 어렵습니다.' },
+        { title: '잔여 오류 가능성', description: 'Guard를 통과해도 모든 오류가 제거되었다고 보장할 수 없으며 최종 검토가 필요합니다.' },
+        { title: '원천 데이터 의존성', description: '원본 데이터의 누락이나 오류는 이를 바탕으로 한 분석 및 검증 결과에도 영향을 줍니다.' },
+    ]
+
+    return (
+        <div className={styles.evaluation}>
+            {/* 초기 버전과 개선 버전의 산출물 비교 */}
+            <div className={styles.lead}>
+                <h3>개별 AI의 성능뿐 아니라 협업과 검증 구조가 중요합니다.</h3>
+                <p>가상사회에서 발견한 협업의 한계를 실제 업무에 적용하고, 보고서 비교와 벤치마크를 통해 개선 가능성과 남아 있는 한계를 확인했습니다.</p>
+            </div>
+
+            <h3 className={styles.sectionTitle}>Benchmark · 초기 및 개선 시스템 비교</h3>
+            <div className={styles.tableWrap}>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">실행 조건</th>
+                            <th scope="col">핵심 항목 (62점)</th>
+                            <th scope="col">보조 포함 (78점)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {reportScores.map(row => (
+                            <tr key={row.name}>
+                                <th scope="row">{row.name}</th>
+                                <td>{row.primary}/62 ({(row.primary / 62 * 100).toFixed(1)}%)</td>
+                                <td>{row.total}/78 ({(row.total / 78 * 100).toFixed(1)}%)</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <p className={styles.evaluationNote}>개선 버전 2차에서 핵심 항목은 25.0%에서 61.3%로, 보조 포함 항목은 25.6%에서 56.4%로 상승했습니다. 시스템 전체 개선 전후의 비교이며 Guard 단독 효과를 의미하지 않습니다. (최종 발표자료 30p)</p>
+
+            {/* 공시 원문과 보고서 비교 사례 */}
+            <div className={styles.evaluationExample}>
+                <h3>공시 원문 검증 사례</h3>
+                <p><strong>매출액 증감률 4.69% → −4.69%</strong></p>
+                <p>전기 대비 매출 감소를 나타내는 음수 부호를 원문 수치와 비교하여 바로잡은 사례를 확인했습니다. (최종 발표자료 29p)</p>
+            </div>
+
+            {/* 별도의 토큰 상한 및 코드 조건 비교 */}
+            <h3 className={styles.sectionTitle}>Cost & Quality · 비용과 품질의 절충점</h3>
+            <div className={styles.tableWrap}>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">실행 조건</th>
+                            <th scope="col">토큰 사용량</th>
+                            <th scope="col">수치 점수</th>
+                            <th scope="col">정성 점수</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {jjaiya.benchmarkRows.map(row => (
+                            <tr key={row.name}>
+                                <th scope="row">{row.name}</th>
+                                <td>{row.tokens.toLocaleString()}만</td>
+                                <td>{row.numeric}</td>
+                                <td>{row.qualitative}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <p className={styles.evaluationNote}>세 조건을 모두 완주한 동일 기업 7곳의 비교입니다. 병합 이전 대비 80만 상한 조건에서 토큰 사용량은 87.5% 감소했지만, 정성 점수는 27.5점에서 15.5점으로 하락했습니다. 코드와 토큰 상한이 함께 달라진 비교입니다.</p>
+            <p className={styles.evaluationNote}>토큰 절감률: (2,880만 − 360만) ÷ 2,880만 × 100 = 87.5%. 전체 17개 기업의 80만 상한 조건에서는 13개 기업이 완주하고 4개 기업이 중단됐으며, 정성 점수는 AI 채점에 따른 오차가 있습니다.</p>
+            <External href={jjaiya.benchmarkSource}>벤치마크 원본 비교 문서</External>
+
+            {/* 연구 한계와 향후 발전 방향 */}
+            <h3 className={styles.sectionTitle}>Limitations · 연구의 한계</h3>
+            <div className={`${styles.featureGrid} ${styles.overviewCards}`}>
+                {limits.map(item => (
+                    <article key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>{item.description}</p>
+                    </article>
+                ))}
+            </div>
+
+            <h3 className={styles.sectionTitle}>Future Work · 향후 발전 과제</h3>
+            <p className={styles.evaluationText}>다양한 데이터와 업무 환경에서 반복 실험을 확대하고, 동일 조건에서 Guard 적용 유무를 비교하여 오류 탐지율, 수정 성공률, 완주율 및 실행 비용을 정량적으로 평가할 필요가 있습니다.</p>
         </div>
-        {jjaiya.presentationPdf && <iframe className={styles.pdfPreview} src={jjaiya.presentationPdf} title="JJAIYA 최종 발표자료" />}
-    </>
+    )
+}
+
+// Resources: 프로젝트 코드, 최종 발표자료 및 시연 영상
+function Resources() {
+    const resources = [
+        { title: 'GitHub Repository', description: '프로젝트 전체 소스코드 및 개발 문서', icon: CodeXml, href: jjaiya.repository, action: 'GitHub 보기' },
+        { title: '최종 발표자료', description: '연구 과정 및 실험 결과를 정리한 발표 PDF', icon: FileText, href: jjaiya.presentationPdf, action: 'PDF 보기' },
+        { title: '시연 영상', description: 'SAI Research Office 실제 업무 수행 화면', icon: Play, href: jjaiya.demoVideo, action: '영상 보기' },
+    ]
+
+    return (
+        <div className={styles.resources}>
+            {/* 자료 링크가 준비된 경우에만 이동 버튼 표시 */}
+            {resources.map(({ title, description, icon: Icon, href, action }) => (
+                <article key={title}>
+                    <Icon aria-hidden="true" />
+                    <div>
+                        <h3>{title}</h3>
+                        <p>{description}</p>
+                    </div>
+                    {href ? (
+                        <External href={href}>{action}</External>
+                    ) : (
+                        <span className={styles.resourcePending}>연결 예정</span>
+                    )}
+                </article>
+            ))}
+        </div>
+    )
 }
 
 function scrollToSection(id: SectionId) {
