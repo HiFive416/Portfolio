@@ -10,7 +10,8 @@ const sections = [
     { id: 'overview', label: 'Overview · 연구 개요' },
     { id: 'research', label: 'Research · 연구 과정' },
     { id: 'architecture', label: 'Architecture · 시스템 설계' },
-    { id: 'implementation', label: 'Implementation' },
+    { id: 'my-contribution', label: 'My Contribution · 개인 기여도' },
+    { id: 'troubleshooting', label: 'Troubleshooting · 문제 해결' },
     { id: 'evaluation', label: 'Evaluation' },
     { id: 'resources', label: 'Resources' },
 ] as const
@@ -281,13 +282,100 @@ function Architecture() {
         </div>
     )
 }
-function Implementation() {
-    return <>
-        <div className={styles.lead}><h3>개인 담당 구현과 개선 과정</h3><p>아래 링크는 작성자 계정의 실제 커밋을 근거로 정리했습니다. 팀 전체 구현과 개인 기여를 구분합니다.</p></div>
-        <div className={styles.contributionList}>{jjaiya.contributions.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p><div>{item.links.map(link => <External key={link.href} href={link.href}>{link.label}</External>)}</div></article>)}</div>
-        <h3 className={styles.sectionTitle}>프로젝트 코드</h3><div className={styles.linkList}>{jjaiya.codeLinks.map(link => <External key={link.href} href={link.href}>{link.label}</External>)}</div>
-    </>
+// My Contribution: 직접 구현과 공동 개선 구분
+function MyContribution() {
+    const groups = [
+        {
+            title: '직접 구현',
+            rows: [
+                { label: '실행 상태 저장', description: 'SQLite 트랜잭션으로 실행 상태와 이벤트를 함께 저장' },
+                { label: '실행 복구', description: '장애 재시도, 중단 지점 재개 API 및 웹 연동' },
+                { label: 'Office UI', description: '실행 상태, Guard 결과 및 승인 과정 시각화' },
+                { label: '보고서 PDF', description: '보고서 PDF 변환 API 및 다운로드 기능 구현' },
+            ],
+        },
+        {
+            title: '공동 개선 및 통합',
+            rows: [
+                { label: '조사 결과 병합', description: '질문별 조사 라운드의 이전 설명과 인용 근거 보존' },
+                { label: '조사 범위 제어', description: '주제별 질문 수 및 마지막 라운드 조사 상한 설정' },
+                { label: 'XML 청킹', description: '표의 행·열 구조, 헤더 및 단위 정보 보존' },
+                { label: '검색 및 통합', description: '인접 청크 검색과 근거 공유 개선 및 통합 브랜치 반영' },
+            ],
+        },
+    ]
+
+    return (
+        <>
+            {/* 직접 구현 및 공동 개선 */}
+            <div className={styles.contributionGrid}>
+                {groups.map(group => (
+                    <section key={group.title} className={styles.contributionGroup}>
+                        <h3>{group.title}</h3>
+                        <dl>
+                            {group.rows.map(row => (
+                                <div key={row.label}>
+                                    <dt>{row.label}</dt>
+                                    <dd>{row.description}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </section>
+                ))}
+            </div>
+        </>
+    )
 }
+
+// Troubleshooting: 개발 중 발생한 문제와 개선 과정
+function Troubleshooting() {
+    const cases = [
+        {
+            title: '조사 라운드 간 근거 누락',
+            problem: '추가 조사 결과를 병합하는 과정에서 이전 라운드의 설명과 인용이 누락될 수 있었습니다.',
+            solution: '질문별 결과를 병합하고 기존 설명과 출처를 유지하도록 개선했습니다.',
+            verification: '라운드 간 설명·인용 보존 및 재조사 질문 선택 테스트를 추가했습니다.',
+        },
+        {
+            title: 'XML 표의 문맥 손실',
+            problem: '문서 청킹 시 표의 헤더·단위·구간 정보와 수치의 연결이 끊길 수 있었습니다.',
+            solution: '표 구조를 보존하는 행 단위 청킹과 같은 표 내 인접 청크 검색을 적용했습니다.',
+            verification: '합성 공시로 표 헤더·단위·원문 행 보존을 검증하는 테스트를 추가했습니다.',
+        },
+        {
+            title: '실행 중단 후 업무 반복',
+            problem: '장시간 조사 중 서버 장애가 발생하면 완료된 업무를 다시 수행할 위험이 있었습니다.',
+            solution: '실행 상태와 이벤트를 SQLite에 함께 저장하고 체크포인트에서 재개하도록 구현했습니다.',
+            verification: '상태·이벤트의 원자적 저장과 서버 재시작 후 복구를 모의 테스트로 검증하도록 구성했습니다.',
+        },
+    ]
+
+    return (
+        <div className={styles.troubleshootingList}>
+            {/* 왼쪽 문제 제목과 오른쪽 해결 과정 */}
+            {cases.map(item => (
+                <article key={item.title} className={styles.troubleshootingCase}>
+                    <h3>{item.title}</h3>
+                    <dl>
+                        <div>
+                            <dt>문제</dt>
+                            <dd>{item.problem}</dd>
+                        </div>
+                        <div>
+                            <dt>해결</dt>
+                            <dd>{item.solution}</dd>
+                        </div>
+                        <div className={styles.troubleshootingResult}>
+                            <dt>검증</dt>
+                            <dd>{item.verification}</dd>
+                        </div>
+                    </dl>
+                </article>
+            ))}
+        </div>
+    )
+}
+
 function Evaluation() {
     return <>
         <div className={styles.lead}><h3>토큰 절감과 품질 사이의 절충점</h3><p>동일한 7개 기업의 완주 결과에서 수치 문항은 유지됐지만 정성 문항 점수가 하락했습니다. 토큰 절감만으로 전체 품질이 향상됐다고 판단할 수 없습니다.</p></div>
@@ -322,9 +410,11 @@ function scrollToSection(id: SectionId) {
 
 export default function JJAIYADetail() {
     const [params] = useSearchParams()
-    const requestedSection = params.get('tab')
+    const requestedTab = params.get('tab')
+    // 기존 주요 구현 링크는 개인 기여도로 연결
+    const requestedSection = requestedTab === 'implementation' ? 'my-contribution' : requestedTab
     const project = projects.find(item => item.id === 'jjaiya')!
-    const panels = { overview: Overview, research: Research, architecture: Architecture, implementation: Implementation, evaluation: Evaluation, resources: Resources }
+    const panels = { overview: Overview, research: Research, architecture: Architecture, 'my-contribution': MyContribution, troubleshooting: Troubleshooting, evaluation: Evaluation, resources: Resources }
 
     // Keep old direct links such as ?tab=resources working without a tab UI.
     useEffect(() => {
