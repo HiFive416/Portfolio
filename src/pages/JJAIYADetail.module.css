@@ -1,0 +1,1534 @@
+/* JJAIYA 상세 페이지 공통 스타일 */
+.page {
+    --gold: #9c790d;
+    --gold-dark: #4b3c10;
+
+    --ink: #2c2927;
+    --paper: #faf9f6;
+    --gray: #999999;
+    color: var(--ink);
+    background: white;
+    min-height: 90vh;
+}
+
+/* 상세 페이지 상단: 프로젝트 소개와 로고 */
+.hero {
+    background: #22201e;
+    color: white;
+    padding: 36px 0 42px;
+}
+
+.heroInner {
+    width: min(100% - clamp(40px,9vw,150px), 1280px);
+    margin: auto;
+}
+
+.back {
+    color: #f7e0a0;
+    display: inline-block;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.heroContent {
+    display: grid;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+    align-items: center;
+    gap: 40px;
+    padding: 30px 0;
+}
+
+.heroContent img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.category {
+    color: #e1bd58;
+    letter-spacing: .12em;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: clamp(50px,7vw,105px);
+    color: #e6bd50;
+    line-height: 1;
+    font-weight: 800;
+    margin: 14px 0 20px;
+    letter-spacing: -.05em;
+}
+
+.hero h1 small {
+    display: block;
+    color: #fff;
+    font-size: .35em;
+    letter-spacing: -.01em;
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+.heroContent > div > p:last-of-type {
+    font-size: clamp(16px,1.8vw,24px);
+    color: #eee;
+}
+
+/* GitHub 및 발표자료 링크 */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.external, .actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.external svg, .actions button svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+}
+
+.actions .external, .actions button {
+    color: #f8e8b3;
+    border: 1px solid #d6b85e;
+    border-radius: 40px;
+    padding: 10px 18px;
+}
+
+/* 개발 기간, 팀 구성 및 담당 역할 */
+.meta {
+    display: grid;
+    grid-template-columns: 1fr .8fr 1.5fr;
+    align-items: start;
+    gap: 22px;
+    border-top: 1px solid #ffffff30;
+    padding-top: 24px;
+}
+
+.meta div {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+}
+
+.meta small {
+    color: #c4bdb0;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.meta strong {
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+/* 프로젝트 상단 주요 개인 기여 및 연구 성과 */
+.heroContributions {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: #eee;
+    font-size: 16px;
+    line-height: 1.35;
+    word-break: keep-all;
+    list-style: disc;
+}
+
+.heroContributions li + li {
+    margin-top: 6px;
+}
+
+.heroResults {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.heroResults article {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 22px 24px;
+    border: 1px solid #d6b85e55;
+    border-radius: 8px;
+    background: #ffffff08;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.heroResults h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.heroResults strong {
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #e6bd50;
+}
+
+.heroResults p,
+.heroResultNote {
+    color: #eee;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.heroResultNote {
+    margin-top: 12px;
+}
+
+@media (max-width: 750px) {
+    .heroResults {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 섹션 도입부의 제목과 소개 문구 */
+.lead {
+    margin-bottom: 35px;
+}
+
+.lead > p:first-child {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .03em;
+    line-height: 1.35;
+}
+
+.lead h3 {
+    font-size: clamp(27px,3.5vw,44px);
+    font-weight: 700;
+    line-height: 1.28;
+    margin: 12px 0 16px;
+}
+
+.lead > p {
+    color: #68635e;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+/* 연구 내용 및 성과 카드 공통 스타일 */
+.featureGrid, .metrics {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.featureGrid article, .metrics article, .twoCol article, .researchFinding {
+    padding: 24px;
+    background: var(--paper);
+    border: 1px solid #ede9df;
+    border-radius: 8px;
+}
+
+.featureGrid h3, .twoCol h3 {
+    color: #876600;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.featureGrid p, .twoCol p {
+    color: var(--ink);
+    line-height: 1.35;
+}
+
+/* 프로젝트 구현 화면 이미지 */
+.screenshot {
+    width: 100%;
+    margin-top: 32px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* Research: 연구 과정 타임라인 */
+.timeline {
+    display: grid;
+    gap: 0;
+}
+
+.timeline article {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 22px;
+    /* border-bottom: 1px solid #e6e2db; */
+    padding: 27px 0;
+}
+
+.stageNumber {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--gold);
+}
+
+.timeline h3, .contributionList h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.timeline p, .contributionList p {
+    color: #625e59;
+    margin-bottom: 15px;
+    line-height: 1.35;
+}
+
+/* Research: 실험 방법과 주요 발견 */
+.researchStage {
+    min-width: 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.researchTimeline h3 {
+    font-size: 26px;
+}
+
+.researchStage > p {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.researchTimeline .researchQuestion {
+    color: #876600;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.researchStage h4 {
+    margin: 20px 0 8px;
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.researchMethods {
+    padding-left: 20px;
+    list-style: disc;
+    color: #625e59;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.researchMethods li {
+    margin: 4px 0;
+}
+
+.researchFinding {
+    margin: 22px 0 18px;
+    border-color: #898068;
+}
+
+.researchFinding h4 {
+    margin: 0 0 10px;
+    color: #876600;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.researchTimeline .researchFinding p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.researchStage .external {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+/* Architecture: 에이전트 조직도 */
+.org {
+    padding: 30px;
+    background: var(--paper);
+    border: 1px solid #e8e2d6;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.orgLeader {
+    display: inline-block;
+    background: #332c1b;
+    color: #ffe3a0;
+    padding: 14px 40px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.orgAgents {
+    margin-top: 20px;
+    border-top: 1px solid #bfae89;
+    padding-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 12px;
+}
+
+.orgAgents div {
+    position: relative;
+    display: grid;
+    gap: 7px;
+    border: 1px solid #e2d8bc;
+    border-radius: 6px;
+    background: white;
+    padding: 12px 8px;
+}
+
+/* 데스크톱 조직도: 가로선과 각 에이전트 연결 */
+@media (min-width: 751px) {
+    .orgAgents > div::before {
+        content: '';
+        position: absolute;
+        top: -21px;
+        left: 50%;
+        width: 1px;
+        height: 21px;
+        background: #bfae89;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+}
+
+.orgAgents b {
+    color: var(--gold);
+    font-size: 24px;
+}
+
+/* 공통 소제목 및 업무 흐름 */
+.sectionTitle {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 44px 0 18px;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+}
+
+.workflow div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 75px;
+    padding: 14px;
+    border: 1px solid #e5dfd5;
+    border-radius: 6px;
+}
+
+.workflow small {
+    color: #81755c;
+}
+
+.workflow .guardStep {
+    background: #fff6db;
+    border-color: #d8b76b;
+    font-weight: 600;
+}
+
+/* 공통 2열 카드 레이아웃 */
+.twoCol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+/* Architecture: 조직 역할 및 단계별 검증 흐름 */
+.architecture .orgLeader {
+    font-size: 20px;
+}
+
+.architecture .orgAgents b {
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.architecture .orgAgents p {
+    color: #6a655f;
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+/* 업무 단계별 순서 및 검증 지점 */
+.architectureFlow {
+    display: grid;
+    gap: 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.architectureFlow > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+}
+
+.architectureFlow > li:not(:last-child)::after {
+    content: '↓';
+    position: absolute;
+    left: 20px;
+    bottom: -25px;
+    transform: translateX(-50%);
+    color: #aaa;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.architectureFlow h4 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    word-break: keep-all;
+}
+
+.architectureSteps {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 0;
+    list-style: none;
+}
+
+.architectureSteps > li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 74px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.architectureSteps > li + li::before {
+    content: '→';
+    position: absolute;
+    left: -23px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.architectureSteps > .flowGuard {
+    border-color: #b99b4d;
+    color: #876600;
+    background: var(--paper);
+    font-weight: 700;
+    animation: guardPulse 2.4s ease-in-out infinite;
+}
+
+/* Guard 검증 지점의 은은한 점멸 효과 */
+@keyframes guardPulse {
+    0%, 100% {
+        border-color: #b99b4d;
+        background-color: var(--paper);
+    }
+
+    50% {
+        border-color: var(--gold);
+        background-color: #fff2cc;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .architectureSteps > .flowGuard {
+        animation: none;
+    }
+}
+
+.architectureSteps > .flowApproval {
+    font-weight: 600;
+}
+
+.architectureApproval {
+    margin-top: 10px;
+    color: #62543b;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+.architecture .twoCol p, .architectureNote {
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.architectureNote {
+    margin: 16px 0;
+    color: #6a655f;
+}
+
+.architecture > .external {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+@media (max-width: 750px) {
+    .architectureFlow > li {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .architectureFlow > li:not(:last-child)::after {
+        display: none;
+    }
+
+    .architectureSteps {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        gap: 22px;
+    }
+
+    .architectureSteps > li {
+        min-height: 54px;
+    }
+
+    .architectureSteps > li + li::before {
+        content: '↓';
+        top: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* My Contribution: 직접 구현 및 공동 개선 2열 표 */
+.contributionGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 5vw, 64px);
+}
+
+.contributionGroup {
+    min-width: 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.contributionGroup h3 {
+    margin: 0 0 16px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.contributionGroup dl {
+    margin: 0;
+}
+
+.contributionGroup dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid #dedbd5;
+}
+
+.contributionGroup dt {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.contributionGroup dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+@media (max-width: 750px) {
+    .contributionGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 프로젝트 코드 링크 */
+.contributionList {
+    display: grid;
+    gap: 0;
+}
+
+.contributionList article {
+    border-top: 1px solid #e6e2db;
+    padding: 26px 0;
+}
+
+.contributionList article > div, .linkList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+}
+
+/* Troubleshooting: 문제 제목과 해결 과정 */
+.troubleshootingList {
+    display: grid;
+}
+
+.troubleshootingCase {
+    display: grid;
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 52px);
+    padding: 34px 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.troubleshootingCase + .troubleshootingCase {
+    border-top: 1px solid #dedbd5;
+}
+
+.troubleshootingCase:first-child {
+    padding-top: 0;
+}
+
+.troubleshootingCase:last-child {
+    padding-bottom: 0;
+}
+
+.troubleshootingCase h3 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.troubleshootingCase dl {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    min-width: 0;
+}
+
+.troubleshootingCase dl > div {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.troubleshootingCase dt,
+.troubleshootingCase dd {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.troubleshootingCase dt {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.troubleshootingCase dl > div:first-child > dt {
+    color: var(--gray);
+}
+
+.troubleshootingCase dd {
+    color: var(--ink);
+}
+
+.troubleshootingResult dt {
+    color: #876600;
+}
+
+.troubleshootingResult dd {
+    font-weight: 700;
+}
+
+@media (max-width: 750px) {
+    .troubleshootingCase {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 28px 0;
+    }
+
+    .troubleshootingCase dl > div {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
+/* Evaluation: 연구 성과 수치 */
+.metrics strong {
+    display: block;
+    color: var(--gold);
+    font-size: clamp(28px,4vw,48px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.metrics h3 {
+    color: #876600;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 10px 0 4px;
+    line-height: 1.35;
+}
+
+.metrics p {
+    font-size: 14px;
+    color: var(--ink);
+}
+
+/* 벤치마크 토큰 사용량 차트 */
+.chart {
+    display: grid;
+    gap: 20px;
+    margin: 26px 0;
+}
+
+.chart p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+    margin-bottom: 7px;
+    line-height: 1.35;
+}
+
+.chart p strong {
+    color: #876600;
+    white-space: nowrap;
+}
+
+.barTrack {
+    background: #eeeae1;
+    height: 14px;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.barTrack span {
+    display: block;
+    background: #b99235;
+    height: 100%;
+}
+
+/* 벤치마크 점수 비교 표 및 참고 문구 */
+.tableWrap {
+    overflow-x: auto;
+}
+
+.tableWrap table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableWrap th, .tableWrap td {
+    border-bottom: 1px solid #e6e0d6;
+    padding: 13px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tableWrap thead {
+    background: #f4f0e7;
+}
+
+.tableWrap tbody th {
+    font-weight: 500;
+}
+
+.note {
+    color: #77716a;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 16px 0;
+}
+
+/* Evaluation: 결과 비교표 및 한계 */
+.evaluation .sectionTitle {
+    font-size: 26px;
+}
+
+.evaluation .tableWrap th,
+.evaluation .tableWrap td {
+    padding: 16px 12px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.evaluation .tableWrap thead {
+    background: var(--paper);
+}
+
+.evaluation .tableWrap tbody th {
+    font-weight: 700;
+}
+
+.evaluationNote,
+.evaluationText {
+    margin: 16px 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.evaluationExample {
+    margin: 26px 0 0;
+    padding: 22px 24px;
+    background: var(--paper);
+    border: 1px solid #ede9df;
+    border-radius: 8px;
+}
+
+.evaluationExample h3 {
+    margin: 0 0 10px;
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.evaluationExample p,
+.evaluation .featureGrid p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.evaluationExample p + p {
+    margin-top: 8px;
+}
+
+/* Resources: GitHub, 발표자료 및 시연 영상 */
+.resources {
+    display: grid;
+}
+
+.resources article {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid #dedbd5;
+}
+
+.resources article:last-child {
+    border-bottom: 1px solid #dedbd5;
+}
+
+.resources article > svg {
+    width: 24px;
+    color: var(--gold);
+}
+
+.resources h3 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.resources p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+.resources .external {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.resourcePending {
+    color: var(--gray, #999999);
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+/* 상세 페이지 반응형 레이아웃 */
+@media (max-width: 750px) {
+    .heroContent {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .heroContent img {
+        max-width: 430px;
+    }
+
+    .meta {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .featureGrid, .metrics, .workflow, .twoCol {
+        grid-template-columns: 1fr;
+    }
+
+    .org {
+        padding: 18px;
+    }
+
+    .orgAgents {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .timeline article {
+        grid-template-columns: 48px 1fr;
+        gap: 12px;
+    }
+
+    .resources article {
+        grid-template-columns: 28px 1fr;
+    }
+
+    .resources article .external,
+    .resources article .resourcePending {
+        grid-column: 2;
+    }
+}
+
+/* 상세 페이지 전체 스크롤 문서 레이아웃 */
+.document {
+    width: 100%;
+    margin-inline: auto;
+    padding-bottom: 70px;
+}
+
+.documentSection {
+    box-sizing: border-box;
+    padding-block: clamp(48px,7vw,96px);
+    padding-inline: max(clamp(20px, 4.5vw, 75px), calc((100% - 1100px) / 2));
+    scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+/* 섹션별 전체 너비 배경을 번갈아 적용 */
+.documentSection:nth-child(even) {
+    background: #f5f1e7;
+}
+
+.detailTitle {
+    margin: 0 0 60px;
+    color: #876600;
+    font-size: clamp(34px,4vw,60px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+
+.documentSection .lead h3 {
+    font-size: clamp(22px,3vw,34px);
+    margin: 0 0 14px;
+}
+
+.documentSection .lead p:last-child {
+    max-width: 100%;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+/* Overview: 연구 내용, 기술 스택 및 구현 화면 */
+.overviewIntro > p + p {
+    margin-top: 12px;
+}
+
+.overviewGoals {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 20px;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    list-style: disc;
+    word-break: keep-all;
+}
+
+.overviewStackGroups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+}
+
+.overviewStackGroups h4,
+.overviewDemoIntro h4 {
+    margin: 0 0 10px;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.overviewDemoIntro p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+@media (max-width: 750px) {
+    .overviewStackGroups {
+        grid-template-columns: 1fr;
+    }
+}
+.overviewCards p {
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+.overviewStack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 8px;
+}
+
+.overviewStack span {
+    padding: 7px 14px;
+    border: 1px solid #e4dcc8;
+    border-radius: 5px;
+    color: #62543b;
+    background: var(--paper);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.overviewFigure {
+    margin: 0;
+}
+
+.overviewFigure figcaption {
+    margin-top: 9px;
+    color: #77716a;
+    text-align: center;
+    font-size: 14px;
+}
+
+@media (max-width: 750px) {
+    .document {
+        padding-bottom: 35px;
+    }
+
+    .documentSection {
+        padding-block: 45px;
+    }
+
+    .detailTitle {
+        margin-bottom: 22px;
+    }
+}
+
+/* Research: 실험 환경 및 대표 실행 결과 */
+.researchIsland {
+    margin: 24px 0;
+    text-align: center;
+}
+
+.researchIsland img {
+    display: block;
+    width: min(100%, 680px);
+    height: auto;
+    margin-inline: auto;
+}
+
+.researchIsland figcaption,
+.researchTimeline .researchCaption {
+    margin: 8px 0 16px;
+    color: var(--gray, #77716a);
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.researchSequence {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.researchSequence li {
+    position: relative;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e6e2db;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.researchSequence li + li::before {
+    content: '→';
+    position: absolute;
+    left: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray, #999);
+}
+
+.researchSequence strong,
+.researchCounts strong {
+    display: block;
+    color: var(--gold);
+    font-size: 38px;
+    line-height: 1.2;
+}
+
+.researchSequence small,
+.researchCounts small {
+    margin-left: 3px;
+    font-size: 18px;
+}
+
+.researchBar {
+    height: 8px;
+    margin-top: 14px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #eae6dc;
+}
+
+.researchBar span {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+}
+
+/* Research: 수직사회 실험 조직도 */
+.researchHierarchy {
+    margin: 16px 0 8px;
+    padding: 24px 16px;
+    border: 1px solid #e6e2db;
+    border-radius: 8px;
+    background: var(--paper);
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.researchLeader {
+    position: relative;
+    width: max-content;
+    margin: 0 auto 32px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    background: var(--gold);
+    color: white;
+    font-weight: 700;
+}
+
+.researchLeader::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 16px;
+    border-left: 1px solid #b9ad8d;
+}
+
+.researchBranches {
+    --branch-gap: 12px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--branch-gap);
+}
+
+.researchBranches::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: calc((100% - 3 * var(--branch-gap)) / 8);
+    right: calc((100% - 3 * var(--branch-gap)) / 8);
+    border-top: 1px solid #b9ad8d;
+}
+
+.researchBranches > span {
+    position: relative;
+    padding: 10px 4px;
+    border: 1px solid #ded7c7;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.researchBranches > span::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    height: 16px;
+    border-left: 1px solid #b9ad8d;
+}
+
+.researchWorkerPool {
+    margin-top: 28px;
+    padding: 14px;
+    border: 1px dashed #b9ad8d;
+    border-radius: 6px;
+}
+
+.researchWorkerPool > span {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.researchWorkers {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.researchWorkers span {
+    padding: 10px 4px;
+    border: 1px solid #ded7c7;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--ink);
+}
+
+/* Research: 오류 분석 및 실제 업무 적용 표 */
+.researchCounts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.researchCounts > div {
+    padding: 20px;
+    border: 1px solid #e6e2db;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.errorBars {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.errorBarRow,
+.costRow {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(120px, 2fr) auto;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    font-size: 16px;
+}
+
+.errorBarRow .researchBar,
+.costRow .researchBar {
+    margin-top: 0;
+}
+
+.errorBarRow strong,
+.costRow strong {
+    white-space: nowrap;
+    font-size: 15px;
+}
+
+.scoreChart {
+    display: grid;
+    gap: 18px;
+    margin: 20px 0 28px;
+}
+
+.scoreChart figcaption,
+.costCharts figcaption {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.scoreRow {
+    display: grid;
+    grid-template-columns: 150px repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: center;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.scoreRow > div > span {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.secondaryBar {
+    background: #9b968b !important;
+}
+
+.costCharts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin: 20px 0;
+}
+
+.costCharts figure {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.costRow {
+    grid-template-columns: minmax(120px, 1.2fr) minmax(80px, 1fr) auto;
+}
+
+@media (max-width: 750px) {
+    .scoreRow {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .costCharts {
+        grid-template-columns: 1fr;
+    }
+
+    .errorBarRow,
+    .costRow {
+        grid-template-columns: minmax(100px, 1fr) minmax(70px, 1fr) auto;
+        gap: 8px;
+        font-size: 13px;
+    }
+}
+
+.researchTableWrap {
+    margin: 22px 0;
+    overflow-x: auto;
+}
+
+.researchTable {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--ink);
+    text-align: left;
+}
+
+.researchTable th,
+.researchTable td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #dedbd5;
+    vertical-align: top;
+}
+
+.researchTable thead {
+    background: #f4f0e7;
+}
+
+.researchTable th {
+    font-weight: 700;
+}
+
+/* 배경이 적용된 연구 과정: 표와 인사이트 컬러 */
+.documentSection:nth-child(even) .researchTimeline .researchTable thead {
+    background: #e5d9ba;
+}
+
+.documentSection:nth-child(even) .researchTimeline .researchFinding {
+    background: var(--gold-dark);
+    border-color: var(--gold-dark);
+}
+
+.documentSection:nth-child(even) .researchTimeline .researchFinding h4,
+.documentSection:nth-child(even) .researchTimeline .researchFinding p {
+    color: #fff;
+}
+
+.documentSection:nth-child(even) .researchTimeline .researchFinding p {
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+@media (max-width: 750px) {
+    .researchSequence {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .researchSequence li + li::before {
+        content: '↓';
+        left: 50%;
+        top: -26px;
+        transform: translateX(-50%);
+    }
+
+    .researchHierarchy {
+        padding: 16px 8px;
+        font-size: 14px;
+    }
+
+    .researchBranches {
+        --branch-gap: 4px;
+    }
+
+    .researchWorkers {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .researchWorkers span {
+        padding: 8px 1px;
+        word-break: keep-all;
+    }
+}
+
+@media (max-width: 480px) {
+    .researchCounts > div {
+        padding: 12px;
+    }
+}

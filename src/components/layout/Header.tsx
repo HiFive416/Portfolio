@@ -1,18 +1,50 @@
 import { Menu, X } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import styles from './Header.module.css'
 
 const menuItems = [
     { label: 'About', target: 'about' },
-    { label: 'Skills', target: 'skills' },
-    { label: 'Projects', target: 'projects' },
-    { label: 'Journey', target: 'journey' },
+    { label: 'JJAIYA', target: 'jjaiya' },
+    { label: 'For Mate', target: 'for-mate' },
+    { label: 'Smart Face Camera', target: 'smart-face-camera' },
+    { label: 'More', target: 'more-works' },
+    { label: 'Contact', target: 'contact' },
 ]
 
 function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const menuToggleRef = useRef<HTMLButtonElement>(null)
+    const [activeSection, setActiveSection] = useState('')
+
+    useEffect(() => {
+        let frame = 0
+        const update = () => {
+            if (frame) return
+            frame = window.requestAnimationFrame(() => {
+                frame = 0
+                const header = document.querySelector('header')
+                const line = (header?.getBoundingClientRect().bottom ?? 80) + 36
+                let current = ''
+                for (const item of menuItems) {
+                    const section = document.getElementById(item.target)
+                    if (section && section.getBoundingClientRect().top <= line) current = item.target
+                }
+                const contact = document.getElementById('contact')
+                if (contact && contact.getBoundingClientRect().top < window.innerHeight &&
+                    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 5) current = 'contact'
+                setActiveSection(current)
+            })
+        }
+        update()
+        window.addEventListener('scroll', update, { passive: true })
+        window.addEventListener('resize', update)
+        return () => {
+            window.cancelAnimationFrame(frame)
+            window.removeEventListener('scroll', update)
+            window.removeEventListener('resize', update)
+        }
+    }, [])
 
     function closeMenu() {
         setIsMenuOpen(false)
@@ -21,7 +53,7 @@ function Header() {
     return (
         <header className={styles.header}>
             <div className={`${styles.inner} container`}>
-                <Link className={styles.brand} to="/" onClick={closeMenu}>
+                <Link className={styles.brand} to="/" state={{ scrollTo: 'hero' }} onClick={closeMenu}>
                     HiFive<span>416</span>
                 </Link>
                 <button
@@ -48,6 +80,8 @@ function Header() {
                     {menuItems.map((item) => (
                         <Link
                             key={item.target}
+                            className={activeSection === item.target ? styles.active : undefined}
+                            aria-current={activeSection === item.target ? 'location' : undefined}
                             to="/"
                             state={{ scrollTo: item.target }}
                             onClick={closeMenu}
@@ -55,14 +89,6 @@ function Header() {
                             {item.label}
                         </Link>
                     ))}
-                    <Link
-                        className={styles.contactLink}
-                        to="/"
-                        state={{ scrollTo: 'contact' }}
-                        onClick={closeMenu}
-                    >
-                        Say Hi!
-                    </Link>
                 </nav>
             </div>
         </header>

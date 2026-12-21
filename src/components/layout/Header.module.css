@@ -104,3 +104,16 @@
         padding: var(--space-2) var(--space-6);
     }
 }
+
+.navigation { gap: clamp(14px, 2.1vw, 32px); }
+.navigation a { white-space: nowrap; }
+.navigation a.active { color: var(--color-accent); font-weight: 700; }
+.navigation a.active::after { content: ''; display: block; height: 2px; background: currentColor; margin-top: 3px; border-radius: 2px; }
+@media (min-width: 769px) and (max-width: 1000px) {
+    .navigation { gap: 12px; }
+    .navigation a { font-size: 12px; }
+}
+@media (max-width: 768px) {
+    .navigation { gap: 0; }
+    .navigation a.active::after { width: 28px; }
+}
