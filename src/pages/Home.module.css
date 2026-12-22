@@ -4,7 +4,7 @@
     --purple: #8269a8;
     --serif: 'Abril Fatface', Georgia, serif;
     --width: min(100% - clamp(40px, 10vw, 160px), 1580px);
-    font-family: 'SUIT', 'Pretendard', 'Malgun Gothic', sans-serif;
+    font-family: 'Asta Sans', 'Pretendard', 'Malgun Gothic', sans-serif;
     color: #555;
     background: white;
 }

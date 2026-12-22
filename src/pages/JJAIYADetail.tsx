@@ -54,22 +54,25 @@ function Overview() {
             {/* 연구를 시작한 배경과 핵심 주제 */}
             <div className={`${styles.lead} ${styles.overviewIntro}`}>
                 <h3>개별 AI의 성능이 협업 시스템의 신뢰성을 보장할까?</h3>
-                <p>초기 기업 공시 검색 연구에서 출발하여, 개별 AI의 검색 및 분석 성능만으로는 협업 과정에서 전달되는 정보와 최종 결과의 신뢰성을 설명하기 어렵다는 문제에 주목했습니다.</p>
-                <p>AI 에이전트의 자율적 협력과 계층적 조직 운영을 가상사회에서 실험하고, 정보 누락·판단 오류·오류 전파 사례를 분석했습니다. 이를 바탕으로 업무 수행과 검증을 분리하고 사람의 승인 및 실행 복구 절차를 갖춘 시스템을 구현하여, 기업 재무 분석 업무에서 정확성·근거·실행 비용과 한계를 평가했습니다.</p>
+                <p>여러 AI 에이전트가 협업할 때 생성 정보의 부정확성이나 근거가 부족한 판단은 후속 업무의 신뢰성에 영향을 줄 수 있습니다. 이에 에이전트의 정보 전달과 의사결정 과정에서 발생하는 오류를 연구 대상으로 삼았습니다.</p>
+                <p>JJAIYA는 모델 조합과 조직 구조에 따라 협력 행동과 오류 전파가 어떻게 달라지는지 실험했습니다. 이후 관찰한 문제를 바탕으로 독립 검증, 재검증, 사람의 승인 및 실행 복구 체계를 설계하고 기업 재무 분석 업무에 적용했습니다.</p>
             </div>
 
             <div className={`${styles.featureGrid} ${styles.overviewCards}`}>
                 <article>
-                    <h3>JJAIYA</h3>
-                    <p>에이전트 협업의 신뢰성을 연구하는 전체 프로젝트</p>
+                    <h3>01. 자율 협력 실험</h3>
+                    <p>모델 조합에 따른 에이전트의 협력·경쟁 행동을 관찰한 가상사회 실험</p>
+                    <small className={styles.overviewCardSubLabel}>SAI World</small>
                 </article>
                 <article>
-                    <h3>SAI World</h3>
-                    <p>제한된 자원과 목표를 가진 가상사회에서 협력과 조직 운영을 관찰하는 실험 환경</p>
+                    <h3>02. 조직 오류 분석</h3>
+                    <p>역할과 위계를 부여한 조직에서 정보 누락과 오류 전파를 분석한 실험</p>
+                    <small className={styles.overviewCardSubLabel}>Hierarchical Society</small>
                 </article>
                 <article>
-                    <h3>SAI Research Office</h3>
-                    <p>연구에서 도출한 검증 및 오류 대응 구조를 기업 재무 분석 업무에 적용한 시스템</p>
+                    <h3>03. 업무 검증 시스템 구현</h3>
+                    <p>실험에서 도출한 검증·복구 구조를 기업 재무 분석 업무에 적용한 시스템</p>
+                    <small className={styles.overviewCardSubLabel}>SAI Research Office</small>
                 </article>
             </div>
 
@@ -116,10 +119,10 @@ function Overview() {
                 <p>역할별 에이전트의 실행 과정과 독립 검증 결과를 확인하고, 조사 계획 승인부터 최종 보고서 확인까지 진행할 수 있도록 구현했습니다.</p>
             </div>
 
-            <div className={styles.overviewDemoIntro}>
+            <div className={styles.contributionSummary}>
                 <h4>핵심 개인 기여</h4>
-                <p>체크포인트와 재개 API, 조사 결과와 XML 표 문맥 보존 개선, 에이전트 실행 및 검증 UI 구현에 참여했습니다.</p>
-                <button type="button" onClick={() => scrollToSection('my-contribution')}>개인 기여 상세 보기</button>
+                <p>팀장으로서 가상사회 실험에서 발견한 오류를 실제 업무 환경의 검증 구조로 일반화했습니다. AI Agent Guard의 검증·재검증 흐름을 설계하고, 실행 로그 분석과 결과 시트 자동 연동을 통해 실험 결과를 관리했습니다. 또한 체크포인트 기반 실행 복구와 Office 실행·검증 UI 구현에 참여했습니다.</p>
+                <button className={styles.contributionSummaryButton} type="button" onClick={() => scrollToSection('my-contribution')}>개인 기여 상세 보기</button>
             </div>
 
             {/* Office 구현 화면 슬라이드: 실제 이미지로 순차 교체 예정 */}
@@ -220,7 +223,7 @@ function Research() {
             {/* 연구 과정 소개 */}
             <div className={styles.lead}>
                 <h3>가상사회에서 발견한 문제를 실제 업무 환경으로</h3>
-                <p>초기 기업 공시 검색 연구에서 출발해, AI 에이전트가 정보를 전달하고 업무를 분담하는 과정 자체를 연구 대상으로 확장했습니다. 자율사회에서 관찰한 협력의 한계를 수직사회에서 조직적 관점으로 분석하고, 오류 유형과 전파 사례를 토대로 실제 업무에 적용할 검증 구조를 설계했습니다.</p>
+                <p>AI 에이전트의 모델 조합과 조직 구조에 따른 협업 행동을 가상사회에서 관찰했습니다. 자율 협력 실험에서 조직 기반 실험으로 확장하며 정보 전달과 판단 오류를 분석하고, 이를 바탕으로 실제 업무에 적용할 검증 구조를 설계했습니다.</p>
                 {/* <External href="https://github.com/moon-light-6/JaemuJepyoEYA">초기 Deep Research 연구 코드</External> */}
             </div>
 
@@ -477,15 +480,14 @@ function Architecture() {
             <div className={styles.twoCol}>
                 <article>
                     <h3>Python · 규칙 및 수치 검증</h3>
-                    <p>계획의 형식·권한·요구 범위, 조사 결과의 수치·계산·근거 연결, 최종 보고서의 일치 여부처럼 코드로 확인할 수 있는 조건을 단계별로 검사합니다. 계획 단계 통과가 재무 수치까지 검증했다는 뜻은 아닙니다.</p>
+                    <p>형식, 권한, 수치 계산, 출처 연결을 코드로 검사하고 차단 오류는 수정 후 재검증합니다.</p>
                 </article>
                 <article>
-                    <h3>LLM · 의미 및 맥락 검토</h3>
-                    <p>검증 전담 E 에이전트가 조사 및 보고서의 의미, 요구사항 충족 여부와 근거의 타당성처럼 규칙만으로 판단하기 어려운 내용을 검토합니다. LLM의 지적은 경고로 기록해 사람이 판단하도록 합니다.</p>
+                    <h3>LLM · 독립 의미 검토</h3>
+                    <p>검증 전담 에이전트가 요구사항 충족 여부와 근거의 타당성을 검토하고, 의미 판단이 필요한 지적은 경고로 남깁니다.</p>
                 </article>
             </div>
-            <p className={styles.architectureNote}>코드가 확인한 위반은 차단하고, 의미 해석이 필요한 지적은 경고로 보존합니다. 단계별 차단 오류는 해당 업무로 돌아가 수정 후 재검증하며, 재검증도 실패하면 후속 업무와 승인을 차단합니다. 네트워크·DB 장애 재시도는 Guard 판정 실패와 구분합니다.</p>
-            <p className={styles.architectureNote}>guard_history에는 단계·회차별 Python/LLM 판정과 검사 산출물 사본을 보존합니다. 최종 승인도 결과 정확성 100%를 보장하지 않으므로 사람의 확인을 유지합니다.</p>
+            <p className={styles.architectureNote}>코드로 확인한 위반은 차단하고 의미 해석이 필요한 지적은 경고로 구분해 사람이 최종 판단하도록 설계했습니다.</p>
 
             <div className={styles.evaluationExample}>
                 <h3>검증 기준 오판정 보완 사례</h3>
@@ -506,22 +508,31 @@ function Architecture() {
 }
 // My Contribution: 직접 구현과 공동 개선 구분
 function MyContribution() {
-    const groups = [
+    const groups: {
+        title: string
+        rows: {
+            label: string
+            description: string
+            href?: string
+            linkLabel?: string
+        }[]
+    }[] = [
         {
             title: '직접 구현',
             rows: [
-                { label: '실행 안정성', description: 'SQLite에 실행 상태와 이벤트를 같은 트랜잭션으로 저장하고, 업무·조사 질문 단위 체크포인트 및 재개 API를 구현했습니다. 일시 오류 재시도 한도 초과 또는 서버 재시작 시 저장된 진행 상태를 활용해 이어가도록 구성했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/552732b5c5b7bdf921370573852446e45b3f44c2', linkLabel: '체크포인트 및 이어하기 구현' },
-                { label: 'Office 실행·검증 UI', description: '역할별 에이전트 활동, 실행 이벤트와 상세 로그, Hybrid Guard 검증 결과를 연결해 실행 과정과 오류를 추적할 수 있도록 구현했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/eb221966c7db699431056299ab113510a4fda950', linkLabel: '에이전트 활동·이벤트 UI' },
-                { label: '보고서·승인 흐름', description: '승인·재개·보고서 확인 기능의 UI와 API 연결에 참여했습니다.' },
+                { label: 'AI Agent Guard 설계', description: '실험에서 관찰한 오류를 바탕으로 단계별 Guard의 차단·경고·재검증 흐름을 설계했습니다.' },
+                { label: '실행 복구', description: '체크포인트와 재개 API로 중단된 실행을 저장 지점부터 이어가도록 구현했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/552732b5c5b7bdf921370573852446e45b3f44c2', linkLabel: '체크포인트 및 이어하기 구현' },
+                { label: '실행 로그 분석·결과 관리', description: '실행 로그를 분석해 오류를 분류하고, 실험 결과를 시트에 자동 연동하는 기능을 구현했습니다.' },
+                { label: 'Office 실행·검증 UI', description: '에이전트 상태, Guard 결과, 이벤트와 승인 과정을 화면에 구현했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/eb221966c7db699431056299ab113510a4fda950', linkLabel: '에이전트 활동·이벤트 UI' },
             ],
         },
         {
             title: '공동 개선 및 통합',
             rows: [
-                { label: '조사 결과 병합', description: '질문별 기존 설명 및 인용 근거를 보존하고 중복 문장만 조건부 제거하도록 병합 로직을 개선했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5', linkLabel: '조사 파이프라인 P0/P1 개선' },
-                { label: '조사 범위 제어', description: '재조사 질문의 우선순위와 마지막 라운드 실행 상한을 구성해 미실행 질문의 조사 기회를 확보하고 불필요한 반복 실행을 제한했습니다.' },
-                { label: 'XML 표 문맥 보존', description: '행 단위 청킹을 확장해 표 순서·단위·구간명·표 설명을 메타데이터로 보존하고 원문 행과 열을 유지했습니다.' },
-                { label: '근거 검색 및 공유', description: '같은 표와 구간을 고려한 인접 청크 확장 및 근거 공유를 개선해 서로 다른 표·구간의 수치가 섞일 위험을 줄였습니다.' },
+                { label: '조사 결과 병합', description: '반복 조사에서도 기존 설명과 인용 근거가 유지되도록 개선했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5', linkLabel: '조사 파이프라인 P0/P1 개선' },
+                { label: 'XML 표 문맥 보존', description: '공시 표의 행·열, 단위와 구간 정보를 보존해 검색 문맥을 보완했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5', linkLabel: '조사 파이프라인 P0/P1 개선' },
+                { label: '조사 범위 제어', description: '미조사 질문을 우선 처리하고 반복 조사를 제한하도록 구성했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5', linkLabel: '조사 파이프라인 P0/P1 개선' },
+                { label: 'Office 일반화', description: '가상사회에서 도출한 오류 대응 원칙을 재무 분석 업무의 역할별 검증 구조로 확장했습니다.' },
             ],
         },
     ]
@@ -539,7 +550,7 @@ function MyContribution() {
                                     <dt>{row.label}</dt>
                                     <dd>
                                         {row.description}
-                                        {'href' in row && row.href && (
+                                        {row.href && row.linkLabel && (
                                             <External href={row.href}>{row.linkLabel}</External>
                                         )}
                                     </dd>
@@ -558,28 +569,28 @@ function Troubleshooting() {
     const cases = [
         {
             title: '조사 라운드 간 근거 누락',
-            problem: '재조사에서 새 답변을 생성한 뒤 이전 라운드에서 먼저 확보한 설명과 근거가 최종 조사 결과에서 누락될 수 있었습니다.',
-            cause: 'merge_question()은 현재 결과를 복사한 뒤 기존 수치와 출처를 합쳤지만, 이전 설명 본문은 병합하지 않아 서술 근거가 사라질 수 있었습니다.',
-            solution: 'merge_explanations()에서 이전 문장과 현재 문장을 비교하고, 동일 문장 또는 숫자와 인용 ID가 현재 설명에 모두 포함된 문장만 제거했습니다. 수치가 없는 원인 설명은 동일 문장이 아니면 유지하고 설명에 맞춰 인용·검증 기록을 정리했습니다. 질문 단위 재조사 우선순위도 보완했습니다.',
-            verification: '라운드 간 설명·인용 보존, 조건부 중복 제거, 수치 없는 원인 설명 유지, 완료 질문 재호출 방지 및 미실행 질문 우선 선택을 검증하는 회귀 테스트를 추가했습니다. 테스트 실행 통과 여부는 확인하지 않았습니다.',
+            problem: '재조사 과정에서 이전 라운드의 설명과 인용 근거가 누락될 수 있었습니다.',
+            cause: '기존 병합 로직은 수치와 출처를 유지했지만, 이전 설명 본문은 반영하지 않았습니다.',
+            solution: '질문별 설명을 누적하고, 중복 문장만 제거하도록 병합 로직을 개선했습니다.',
+            verification: '라운드 간 설명·인용 보존과 중복 제거를 확인하는 회귀 테스트를 추가했습니다.',
             link: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5',
             linkLabel: 'P0/P1 개선 커밋 및 관련 코드·테스트',
         },
         {
             title: 'XML 표의 문맥 손실',
-            problem: '공시 표를 검색할 때 단위·표 설명·구간 정보가 충분히 연결되지 않거나 현금흐름표의 서로 다른 활동 구간이 인접 검색으로 섞일 수 있었습니다.',
-            cause: '기존에도 행 단위 청킹과 반복 헤더는 있었지만 표 순서·구간·표 설명을 청크별 메타데이터에 충분히 기록하지 않았고, 인접 확장은 같은 문서·제목을 기준으로 이루어졌습니다.',
-            solution: 'split_layout_chunks()에서 표별 table_index, table_unit, table_section(s), table_caption을 기록하고 원문 행·열을 보존했습니다. _expand_neighbors()는 새 색인의 표 본문에서 같은 표와 겹치는 구간의 인접 청크만 확장하며, 단위·제목 조각은 후속 본문을 찾도록 했습니다. 확장 근거 ID를 기록하고 기존 메타데이터가 없는 색인은 호환 경로를 유지했습니다.',
-            verification: '합성 공시 XML로 단위가 다른 표 간 혼입 방지, 원문 행 보존, 현금흐름 구간 구분, 검색 출처 및 인접 확장을 확인하는 테스트를 추가했습니다. 검색 정확도 상승률은 측정하지 않았습니다.',
+            problem: '공시 표 검색 시 단위와 구간 정보가 수치와 분리될 수 있었습니다.',
+            cause: '기존 청킹에서 표별 문맥 정보가 부족해 인접 검색 시 서로 다른 구간이 섞일 수 있었습니다.',
+            solution: '표의 단위·구간·설명을 메타데이터로 보존하고, 같은 표와 구간을 고려해 인접 청크를 검색하도록 개선했습니다.',
+            verification: '합성 공시 XML로 원문 행 보존과 표·구간 혼입 방지를 확인하는 테스트를 추가했습니다.',
             link: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5',
             linkLabel: 'P0/P1 개선 커밋 및 관련 코드·테스트',
         },
         {
             title: '실행 중단 후 업무 반복',
-            problem: '장시간 실행 중 네트워크 오류나 서버 중단이 발생하면 완료한 조사 작업과 승인 정보를 재사용하기 어려워 중복 업무가 생길 수 있었습니다.',
-            cause: '진행 상태만으로 완료 작업, 현재 작업, 저장 산출물 및 이벤트 간 일관성을 판단하기 어렵고 서버 종료 후 남은 실행 소유권을 처리할 정책이 필요했습니다.',
-            solution: 'RunStore.checkpoint()에서 상태와 이벤트를 SQLite 한 트랜잭션으로 저장하고, 완료 업무 ID 및 질문별 체크포인트를 기록했습니다. 재시작 시 종료된 프로세스의 소유권을 회수해 interrupted 상태로 복구합니다. 일시 오류는 최대 2회 재시도 후 중단하며 재개 API로 저장된 산출물과 실행 지점을 활용합니다.',
-            verification: '모의 Timeout 두 번 후 세 번째 호출 성공, 재시도 한도 소진 후 중단·재개 가능 상태, 서버 재시작 뒤 저장 결과·사용량 보존, 살아 있는 실행 소유권 유지를 검증하는 테스트를 작성했습니다. 테스트 통과 여부는 확인하지 않았습니다.',
+            problem: '장시간 조사 중 실행이 중단되면 완료한 업무를 다시 수행할 위험이 있었습니다.',
+            cause: '실행 상태와 완료 기록이 일치하지 않으면 안전한 재개 지점을 판단하기 어려웠습니다.',
+            solution: 'SQLite 트랜잭션으로 상태와 이벤트를 함께 저장하고, 체크포인트에서 실행을 재개하도록 구현했습니다.',
+            verification: '모의 장애를 통해 재시도, 중단 상태 저장, 서버 재시작 후 복구 경로를 검증하는 테스트를 추가했습니다.',
             link: 'https://github.com/moon-light-6/JJAIYA/commit/552732b5c5b7bdf921370573852446e45b3f44c2',
             linkLabel: '이어하기 구현 커밋 및 복구 테스트',
         },
@@ -639,11 +650,11 @@ function Evaluation() {
             {/* 초기 버전과 개선 버전의 산출물 비교 */}
             <div className={styles.lead}>
                 <h3>개별 AI의 성능뿐 아니라 협업과 검증 구조가 중요합니다.</h3>
-                <p>가상사회에서 발견한 협업의 한계를 실제 업무에 적용하고, 보고서 비교와 벤치마크를 통해 개선 가능성과 남아 있는 한계를 확인했습니다.</p>
+                <p>가상사회에서 발견한 협업의 한계를 바탕으로 검증 구조를 설계하고, 재무 분석 업무에서 결과를 평가했습니다.</p>
             </div>
 
             <h3 className={styles.sectionTitle}>Benchmark · 초기 및 개선 시스템 비교</h3>
-            <p className={styles.evaluationText}>정성 평가는 회사 공시의 원인·배경과 요구사항이 보고서에 반영됐는지를 체크리스트로 살핍니다. 핵심 항목은 반드시 포함해야 하는 내용이고, 보조 항목은 그 외 포함 여부입니다. 반영 1점, 일부 반영 0.5점, 미반영 0점으로 채점합니다. 62점과 78점은 각각의 배점입니다.</p>
+            <p className={styles.evaluationText}>핵심 평가 항목은 중요 요구사항의 충족도를 62점 만점으로 평가합니다. 초기 15.5점(25.0%)에서 개선 2차 38점(61.3%)으로 상승했습니다. 여러 시스템 변경이 함께 반영된 결과입니다.</p>
             <External href="https://github.com/moon-light-6/JJAIYA/blob/main/evaluation/report_bench/README.md">보고서 과제 벤치마크 및 정성 채점 규칙</External>
             <figure className={styles.scoreChart}>
                 <figcaption>벤치마크 점수율 비교 (%, 0–100%)</figcaption>
@@ -693,13 +704,10 @@ function Evaluation() {
                     </tbody>
                 </table>
             </div>
-            <p className={styles.evaluationNote}>개선 과정에서는 원문 질문 유지, 세부 요구사항 및 조사 범위 반영을 주요 개선 방향으로 다뤘습니다. 핵심 점수율은 25.0%에서 61.3%로 36.3%p 상승했으나, 이는 전체 시스템의 개선 전후 결과입니다. 개선 1차·2차의 개별 변경 효과나 Guard 단독 효과로 해석하지 않습니다. (최종 발표자료 30p)</p>
-
             {/* 공시 원문과 보고서 비교 사례 */}
             <div className={styles.evaluationExample}>
                 <h3>공시 원문 검증 사례</h3>
-                <p><strong>매출액 증감률 4.69% → −4.69%</strong></p>
-                <p>전기 대비 매출 감소를 나타내는 음수 부호를 원문 수치와 비교하여 바로잡은 사례를 확인했습니다. (최종 발표자료 29p)</p>
+                <p>공시 원문과 보고서의 증감 방향을 대조해 매출액 증감률의 부호를 4.69%에서 −4.69%로 바로잡은 사례입니다. (최종 발표자료 29p)</p>
             </div>
 
             {/* 별도의 토큰 상한 및 코드 조건 비교 */}
@@ -726,10 +734,9 @@ function Evaluation() {
                     </tbody>
                 </table>
             </div>
-            <p className={styles.evaluationNote}>초기·개선 버전 벤치마크와 별도로, 이 비교는 세 조건에서 모두 완주한 동일 기업 7곳의 보고서 과제 평가입니다. 수치 점수는 정답 데이터와 비교하고, 정성 점수는 AI가 원인·배경 및 체크리스트 반영 여부를 평가했습니다. 토큰 사용량은 기업별 실행 합계이며 상한은 개별 실행 예산입니다.</p>
-            <p className={styles.evaluationNote}>병합 이전 700만 상한과 통합 80만 상한의 토큰 사용량은 2,880만에서 360만으로 87.5% 감소했지만 코드와 예산이 함께 달라졌습니다. 동일 통합 코드에서 700만·80만 상한을 비교하면 토큰 사용량은 1,427만에서 360만으로 약 74.8% 줄었고, 정성 점수는 21.5점에서 15.5점으로 6점 낮아졌습니다. 수치 점수는 세 조건 모두 112/112였습니다. 상한 변경 시 코드 정책에 따라 역할별 토큰 배분도 달라집니다.</p>
-            <p className={styles.evaluationNote}>80만 조건에서는 전체 17개 기업 중 13개가 완주하고 4개가 중단됐습니다. 공통 완주 7곳의 결과를 전체 17곳의 성공률이나 정확도로 일반화하지 않습니다. AI 정성 채점은 3회 판정의 중앙값이며 0.5점 안팎의 차이는 오차 가능성을 고려해야 합니다.</p>
-            <p className={styles.evaluationNote}>토큰 절감률: (2,880만 − 360만) ÷ 2,880만 × 100 = 87.5%.</p>
+            <p className={styles.evaluationNote}>세 조건을 모두 완주한 동일 기업 7곳에서 병합 이전 대비 통합 코드·80만 상한의 토큰 사용량은 2,880만에서 360만으로 87.5% 감소했습니다. 정성 점수는 27.5점에서 15.5점으로 하락했고, 수치 점수는 세 조건 모두 112/112였습니다.</p>
+            <p className={styles.evaluationNote}>낮은 토큰 상한 조건에서 정성 점수도 낮아져, 실행 예산과 결과 품질을 함께 고려할 필요가 있었습니다.</p>
+            <p className={styles.evaluationNote}>※ 공통 완주 기업 7곳의 비교이며, 코드와 토큰 상한이 함께 변경되어 개별 변경 효과를 분리할 수 없습니다.</p>
             <div className={styles.costCharts}>{[
                 { title: '토큰 사용량 (만 토큰, 축 0–2,880)', values: [2880, 360, 1427], max: 2880, unit: '만' },
                 { title: '정성 점수 (48점 만점)', values: [27.5, 15.5, 21.5], max: 48, unit: '점' },
@@ -757,7 +764,7 @@ function Evaluation() {
                 <li>비용과 결과 품질을 함께 고려한 조사 범위 및 토큰 사용량 최적화</li>
             </ul>
             <h3 className={styles.sectionTitle}>연구 결론</h3>
-            <p className={styles.evaluationText}>가상사회 실험에서는 협력 의사와 실제 공동 행동 사이의 차이, 계층적 조직에서도 발생하는 정보 오류와 오류 전파를 관찰했습니다. 이를 바탕으로 단계별 검증과 수정·재검증, 상태 기반 복구를 실제 재무 분석 업무에 적용했습니다. 성능 비교에서는 전체 시스템 개선에 따른 점수 상승과 토큰 예산 감소에 따른 정성 품질 저하를 함께 확인했습니다. 개별 설계 요소의 독립 효과는 확인하지 못했으므로 동일 모델·입력·예산 조건의 통제 실험을 확장할 필요가 있습니다.</p>
+            <p className={styles.evaluationText}>가상사회 실험에서 협력 의사와 실제 행동의 차이, 조직 내 정보 오류와 오류 전파를 관찰했습니다. 이를 바탕으로 독립 검증과 실행 복구 구조를 재무 분석 업무에 적용했습니다. 시스템 개선에 따른 점수 상승과 토큰 예산 감소에 따른 정성 품질 저하를 확인했으며, 개별 설계 요소의 효과는 추가 통제 실험이 필요합니다.</p>
         </div>
     )
 }
@@ -832,8 +839,8 @@ export default function JJAIYADetail() {
                                 <small>SAI Research Office</small>
                             </h1>
                             <p>
-                                AI 에이전트의 협업 과정에서 발생하는 정보 누락과 판단 오류를 분석하고,
-                                독립 검증 및 장애 복구 체계를 기업 재무 분석 업무에 적용한 멀티 에이전트 시스템 연구
+                                AI 에이전트의 모델 조합과 협업 구조에 따른 정보 전달 및 판단 오류를 분석하고,
+                                신뢰할 수 있는 협업 방식과 독립 검증 체계를 연구한 멀티 에이전트 시스템 프로젝트
                             </p>
                             <div className={styles.actions}>
                                 <External href={jjaiya.repository}>GitHub</External>
@@ -866,8 +873,8 @@ export default function JJAIYADetail() {
                             </strong>
                             <ul className={styles.heroContributions}>
                                 <li>체크포인트 기반 실행 상태 저장·장애 복구 및 재개 API 구현</li>
-                                <li>질문 단위 조사 결과 병합 및 공시 XML 표 문맥·검색 개선</li>
-                                <li>에이전트 실행 상태·이벤트 추적 및 독립 검증·승인 UI 구현</li>
+                                <li>AI Agent Guard 설계 및 검증·재검증 흐름을 Office 업무 구조에 통합</li>
+                                <li>실험 실행 로그 분석과 결과 시트 자동 연동을 통한 실험 결과 관리</li>
                             </ul>
                         </div>
                     </div>
@@ -885,13 +892,13 @@ export default function JJAIYADetail() {
                             <p>협업 과정의 오류 유형 도출</p>
                         </article>
                         <article>
-                            <h3>핵심 항목 점수율 상승</h3>
+                            <h3>핵심 평가 항목 점수율 상승</h3>
                             <strong>+36.3%p</strong>
                             <p>초기 25.0% → 개선 2차 61.3%</p>
                         </article>
                     </div>
                     <p className={styles.heroResultNote}>
-                        ※ 점수율은 시스템 전체 개선 전후의 벤치마크 비교이며 Guard 단독 효과를 의미하지 않습니다.
+                        ※ 핵심 요구사항 충족도를 평가한 벤치마크 점수입니다.
                     </p>
                 </div>
             </div>
