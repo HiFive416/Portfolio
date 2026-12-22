@@ -784,7 +784,7 @@ function Evaluation() {
 function Resources() {
     const resources = [
         { title: 'GitHub Repository', description: '프로젝트 전체 소스코드 및 개발 문서', icon: CodeXml, href: jjaiya.repository, action: 'GitHub 보기' },
-        { title: '최종 발표자료', description: '연구 과정 및 실험 결과를 정리한 발표 PDF', icon: FileText, href: jjaiya.presentationPdf, action: 'PDF 보기' },
+        { title: '최종 발표자료', description: '연구 과정 및 실험 결과를 정리한 발표 PDF', icon: FileText, href: jjaiya.presentationPdf, action: 'PPT 보기' },
         { title: '자율사회 실험 분석 보고서', description: '실험 조건과 모델별 관찰 지표, 협력 행동 사례', icon: FileText, href: reportPdf('JJAIYA_01_자율사회_실험분석.pdf'), action: 'PDF 보기' },
         { title: '수직사회 실험 및 오류 분석 보고서', description: '리더·반장 비교, 상세 오류 사례 분류 및 검증 통계', icon: FileText, href: reportPdf('JJAIYA_02_수직사회_오류분석.pdf'), action: 'PDF 보기' },
         { title: 'Office 성능 검증 보고서', description: '벤치마크, 공시 원문 검증 및 비용과 품질 비교', icon: FileText, href: reportPdf('JJAIYA_03_Office_성능검증.pdf'), action: 'PDF 보기' },

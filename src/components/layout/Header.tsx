@@ -7,9 +7,7 @@ const menuItems = [
     { label: 'About', target: 'about' },
     { label: 'JJAIYA', target: 'jjaiya' },
     { label: 'For Mate', target: 'for-mate' },
-    { label: 'Smart Face Camera', target: 'smart-face-camera' },
-    { label: 'More', target: 'more-works' },
-    { label: 'Contact', target: 'contact' },
+    { label: 'Smart Face Camera', target: 'smart-face-camera' },    { label: 'Contact', target: 'contact' },
 ]
 
 function Header() {

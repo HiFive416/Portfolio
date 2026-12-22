@@ -22,8 +22,8 @@
 
 .brand img {
     display: block;
-    width: 120px;
-    max-height: 48px;
+    width: 150px;
+    max-height: 46px;
     object-fit: contain;
 }
 
@@ -35,7 +35,7 @@
 
 .navigation a {
     color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-body);
     font-weight: var(--font-weight-medium);
     transition: color var(--transition-fast) ease;
 }

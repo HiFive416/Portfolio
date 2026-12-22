@@ -42,17 +42,4 @@ export const projects: PortfolioProject[] = [
         contributions: ['실종·발견 공고 및 매칭 프론트엔드', '발견 제보 매칭·알림 연동', '후보 집계 및 종별 후처리 개선'],
         repository: 'https://github.com/team-formate/for_mate',
     },
-    {
-        id: 'smart-face-camera', 
-        name: 'Smart Face Camera', 
-        subtitle: '얼굴 이미지 기반 스마트 카메라',
-        category: 'COMPUTER VISION', 
-        period: '2026', 
-        role: '팀 프로젝트',
-        stack: ['Python', 'PyTorch', 'ResNet'],
-        color: '#6652a0',
-        overview: '얼굴 이미지를 활용한 컴퓨터 비전 프로젝트로, 데이터 수집부터 모델 학습과 검증까지의 과정을 경험했습니다.',
-        flow: ['데이터 수집', '전처리', '전이학습', '검증'],
-        contributions: ['데이터 수집 및 모델 학습 과정 정리', '검증 결과의 해석과 발표'],
-    },
 ]

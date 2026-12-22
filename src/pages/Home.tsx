@@ -1,3 +1,4 @@
+import { PortfolioCover, PortfolioContact } from './LegacyPortfolioFrame'
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
@@ -15,27 +16,16 @@ const github = 'https://github.com/HiFive416'
 const blog = 'https://sdesign416.tistory.com/'
 const oldAssets = 'https://sdesign416.github.io/images'
 
-// 메인 커버와 하단에 표시하는 원형 장식
-function Orbs() {
-    return (
-        <div className={styles.orbs} aria-hidden="true">
-            <span />
-            <span />
-            <span />
-        </div>
-    )
-}
-
 // 스크롤 시 콘텐츠가 화면에 나타나는 공통 애니메이션
 function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
     const reduced = useReducedMotion()
     return (
         <motion.div
             className={className}
-            initial={reduced ? false : { opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={reduced ? false : className === styles.profileLeft ? { opacity: 0, x: 15 } : className === styles.profileRight ? { opacity: 0, x: -15 } : { opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            transition={{ duration: 1, ease: [0.4, 0, 0.2, 1] }}
         >
             {children}
         </motion.div>
@@ -380,43 +370,7 @@ function Home() {
     return (
         <div className={styles.sections}>
             {/* Hero: 메인 커버와 헤드라인 */}
-            <section id="hero" className={styles.cover}>
-                <div className={styles.coverBg} aria-hidden="true" />
-                <div className={styles.coverInner}>
-                    <div className={styles.coverTop}>
-                        <p>Portfolio</p>
-                        <Orbs />
-                    </div>
-
-                    <div className={styles.coverSlogan}>
-                        <p>COMPUTER VISION · AI DEVELOPER</p>
-                        <h1>
-                            <span>시각 데이터를 <b>탐구</b>하고,</span>
-                            <span><b>실험</b>과 <b>검증</b>으로 발전하는</span>
-                            <span>AI 개발자 오승아입니다.</span>
-                        </h1>
-                    </div>
-
-                    {/* 커버 하단 연락처 링크 */}
-                    <div className={styles.coverBottom}>
-                        <Orbs />
-                        <div>
-                            <p>Contact</p>
-                            <a href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>
-                            <a href={blog} target="_blank" rel="noreferrer">Blog <ArrowUpRight /></a>
-                        </div>
-                    </div>
-
-                    <Link
-                        className={styles.scrollDown}
-                        to="/"
-                        state={{ scrollTo: 'about' }}
-                        aria-label="프로필로 이동"
-                    >
-                        <ArrowDown />
-                    </Link>
-                </div>
-            </section>
+            <PortfolioCover />
 
             {/* About: 프로필 및 이력 */}
             <Profile />
@@ -428,20 +382,10 @@ function Home() {
                 ))}
             </section>
 
-            {/* More Projects: 추가 프로젝트와 개발 기록 */}
-            <section id="more-works" className={styles.more}>
-                <Reveal className={styles.moreInner}>
-                    <h2>More Projects</h2>
-                    <div className={styles.moreGrid}>
-                        <article>
-                            <span>REINFORCEMENT LEARNING</span>
-                            <h3>PPO 실습</h3>
-                            <p>강화학습 모델 학습 및 성능 비교</p>
-                        </article>
-                    </div>
-
-                    {/* Dev Log: 기술 블로그 소개 */}
-                    <div id="dev-log" className={styles.devLog}>
+            {/* Dev Log: 기술 블로그 소개 */}
+            <section id="dev-log" className={styles.devLogSection}>
+                <Reveal className={styles.devLogInner}>
+                    <div className={styles.devLog}>
                         <h2>Dev Log</h2>
                         <p>학습 과정과 개발 경험을 기술 블로그에 기록합니다.</p>
                         <a href={blog} target="_blank" rel="noreferrer">Visit Blog <ArrowUpRight /></a>
@@ -450,17 +394,7 @@ function Home() {
             </section>
 
             {/* Contact: 페이지 마지막 인사와 연락처 링크 */}
-            <section id="contact" className={styles.end}>
-                <Reveal className={styles.endInner}>
-                    <Orbs />
-                    <p>AI Developer Portfolio</p>
-                    <h2>Thank you.</h2>
-                    <div className={styles.endLinks}>
-                        <a href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>
-                        <a href={blog} target="_blank" rel="noreferrer">Blog <ArrowUpRight /></a>
-                    </div>
-                </Reveal>
-            </section>
+            <PortfolioContact />
         </div>
     )
 }

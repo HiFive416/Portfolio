@@ -335,6 +335,7 @@
 
 .actions a, .overviewInner a, .devLog a {
     border: 1px solid currentColor;
+    font-weight: 700;
     padding: 11px 20px;
     border-radius: 50px;
     display: inline-flex;
@@ -350,7 +351,7 @@
     color: white;
 }
 
-.actions svg, .overviewInner svg, .devLog svg, .moreGrid svg {
+.actions svg, .overviewInner svg, .devLog svg {
     width: 16px;
     height: 16px;
 }
@@ -542,60 +543,23 @@
     opacity: .5;
 }
 
-/* More Projects: 추가 프로젝트 */
-.more {
+/* Dev Log: 기술 블로그 */
+.devLogSection {
     background: #fbfbff;
     padding: clamp(65px,7vw,110px) 0;
 }
 
-.moreInner {
+.devLogInner {
     width: var(--width);
     margin: auto;
 }
 
-.more h2 {
+.devLogSection h2 {
     font: clamp(35px,3.6vw,68px)/1.2 var(--serif);
     color: var(--purple);
     margin-bottom: 35px;
 }
 
-.moreGrid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 24px;
-}
-
-.moreGrid article {
-    border-top: 1px solid #aaa4ba;
-    padding: 32px 0 45px;
-}
-
-.moreGrid article > span {
-    font-size: 13px;
-    color: var(--purple);
-}
-
-.moreGrid h3 {
-    font-size: clamp(23px,2.5vw,43px);
-    color: #444;
-    font-weight: 650;
-    margin: 13px 0;
-}
-
-.moreGrid a {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    color: var(--purple);
-    margin-top: 15px;
-}
-
-/* Dev Log: 기술 블로그 */
-.devLog {
-    margin-top: 70px;
-    border-top: 1px solid #ddd;
-    padding-top: 45px;
-}
 
 .devLog h2 {
     margin-bottom: 15px;
@@ -740,10 +704,6 @@
         grid-template-columns: 55px 1fr;
     }
 
-    .moreGrid {
-        grid-template-columns: 1fr;
-        gap: 5px;
-    }
 
     .overview {
         min-height: auto;
