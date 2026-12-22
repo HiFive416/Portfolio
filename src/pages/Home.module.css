@@ -782,13 +782,13 @@
 }
 
 .featureGrid article, .metricGrid article, .contributionGrid article {
-    border: 1px solid #e9e2d5;
+    border: 1px solid var(--border, #e9e2d5);
     padding: clamp(18px,2vw,30px);
     border-radius: 5px;
 }
 
 .featureGrid article {
-    background: #fbfaf8;
+    background: var(--surface, #fbfaf8);
 }
 
 .featureGrid h4, .contributionGrid h4, .metricGrid h4 {
@@ -816,7 +816,7 @@
 
 /* 연구 성과 지표 카드 */
 .metricGrid {
-    background: #faf8f0;
+    background: var(--surface-alt, #faf8f0);
     padding: 22px;
     border-radius: 5px;
 }
@@ -908,8 +908,8 @@
 
 .researchResultGrid article {
     padding: clamp(20px, 2vw, 30px);
-    border: 1px solid #e9e2d5;
-    background: #faf8f0;
+    border: 1px solid var(--border, #e9e2d5);
+    background: var(--surface-alt, #faf8f0);
     word-break: keep-all;
     overflow-wrap: anywhere;
 }

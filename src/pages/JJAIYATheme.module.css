@@ -1,0 +1,12 @@
+/* 프로젝트 색상 */
+.theme {
+    --table-head-strong: #e5d9ba;
+    --accent: #9c790d;
+    --accent-dark: #4b3c10;
+    --accent-light: #e6bd50;
+    --surface: #faf9f6;
+    --surface-alt: #f4f0e7;
+    --border: #e2d8bc;
+    --muted: #81755c;
+    --on-dark: #f7e0a0;
+}

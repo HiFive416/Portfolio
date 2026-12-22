@@ -4,6 +4,10 @@ import { motion, useReducedMotion } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { projects, type PortfolioProject } from '../data/projects'
 import { jjaiya } from '../data/jjaiya'
+import { forMate } from '../data/forMate'
+import ForMateMatchedSummary from './ForMateMatchedSummary'
+import jjaiyaTheme from './JJAIYATheme.module.css'
+import forMateTheme from './ForMateTheme.module.css'
 import styles from './Home.module.css'
 
 // 공통 링크와 기존 포트폴리오 이미지 경로
@@ -205,8 +209,13 @@ function JJAIYAMainSummary() {
 // 메인 프로젝트 공통 화면: 프로젝트 정보, 목업, 개요와 주요 내용
 function ProjectPreview({ project, index }: { project: PortfolioProject; index: number }) {
     const isJJAIYA = project.id === 'jjaiya'
+    const isForMate = project.id === 'for-mate'
     return (
-        <article id={project.id} className={styles.project} style={{ '--project-color': project.color } as React.CSSProperties}>
+        <article
+            id={project.id}
+            className={`${styles.project} ${isJJAIYA ? jjaiyaTheme.theme : isForMate ? forMateTheme.theme : ''}`}
+            style={{ '--project-color': isJJAIYA || isForMate ? 'var(--accent)' : project.color } as React.CSSProperties}
+        >
             {/* 프로젝트 첫 화면: 제목과 목업 */}
             <div className={styles.projectTop}>
                 <div className={styles.projectInner}>
@@ -220,8 +229,8 @@ function ProjectPreview({ project, index }: { project: PortfolioProject; index: 
 
                         {/* 상세보기, GitHub와 발표자료 링크 */}
                         <div className={styles.actions}>
-                            {isJJAIYA ? (
-                                <Link to="/projects/jjaiya">View Project <ArrowUpRight /></Link>
+                            {isJJAIYA || isForMate ? (
+                                <Link to={`/projects/${project.id}`}>View Project <ArrowUpRight /></Link>
                             ) : (
                                 <Link to="/" state={{ scrollTo: project.id + '-overview' }}>View Project <ArrowDown /></Link>
                             )}
@@ -230,6 +239,9 @@ function ProjectPreview({ project, index }: { project: PortfolioProject; index: 
                             )}
                             {isJJAIYA && (
                                 <Link to="/projects/jjaiya?tab=resources">발표자료 · 관련 문서 <ArrowUpRight /></Link>
+                            )}
+                            {isForMate && (
+                                <Link to="/projects/for-mate">연구 · 구현 상세 <ArrowUpRight /></Link>
                             )}
                         </div>
 
@@ -265,6 +277,8 @@ function ProjectPreview({ project, index }: { project: PortfolioProject; index: 
                             <div className={styles.monitorScreen}>
                                 {isJJAIYA ? (
                                     <img className={styles.realScreenshot} src={jjaiya.screenshot} alt="JJAIYA Office 실제 첫 화면" />
+                                ) : isForMate && forMate.cover ? (
+                                    <img className={styles.realScreenshot} src={forMate.cover} alt="For Mate 서비스 화면" />
                                 ) : (
                                     <div className={styles.screenContent}>
                                         <p>{project.category}</p>
@@ -274,7 +288,7 @@ function ProjectPreview({ project, index }: { project: PortfolioProject; index: 
                                                 <span key={item}><b>{i + 1}</b>{item}</span>
                                             ))}
                                         </div>
-                                        <small>프로젝트 구성 개요</small>
+                                        <small>{isForMate ? '서비스 대표 화면 추가 예정' : '프로젝트 구성 개요'}</small>
                                     </div>
                                 )}
                             </div>
@@ -304,6 +318,12 @@ function ProjectPreview({ project, index }: { project: PortfolioProject; index: 
                         <div className={styles.jjaiyaOverviewCopy}>
                             {jjaiyaOverviewLines.map((line, index) => <p key={index}>{line}</p>)}
                         </div>
+                    ) : isForMate ? (
+                        <div className={styles.jjaiyaOverviewCopy}>
+                            <p><b>사진이 달라져도 같은 동물을 찾을 수 있을까?</b></p>
+                            <p>{project.overview}</p>
+                            <p>팀은 보호소 사진과 방해 후보를 포함한 평가를 진행했습니다. 저는 공고·매칭 화면과 발견 제보 매칭, 후보 후처리 서버 로직을 연결했습니다.</p>
+                        </div>
                     ) : (
                         <p>{project.overview}</p>
                     )}
@@ -320,6 +340,8 @@ function ProjectPreview({ project, index }: { project: PortfolioProject; index: 
             {/* JJAIYA 연구 성과 또는 다른 프로젝트의 개인 기여도 */}
             {isJJAIYA ? (
                 <JJAIYAMainSummary />
+            ) : isForMate ? (
+                <ForMateMatchedSummary />
             ) : (
                 <div className={styles.jjaiyaSummary}>
                     <Reveal className={styles.summaryInner}>

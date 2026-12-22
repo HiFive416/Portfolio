@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import styles from './JJAIYADemoSlider.module.css'
+import styles from '../styles/ProjectSliderShared.module.css'
 
 type DemoSlide = {
     src: string

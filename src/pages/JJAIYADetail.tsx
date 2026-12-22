@@ -4,7 +4,8 @@ import { ArrowUpRight, FileText, CodeXml } from 'lucide-react'
 import { jjaiya } from '../data/jjaiya'
 import { projects } from '../data/projects'
 import JJAIYADemoSlider from './JJAIYADemoSlider'
-import styles from './JJAIYADetail.module.css'
+import styles from '../styles/ProjectDetailShared.module.css'
+import theme from './JJAIYATheme.module.css'
 import islandOverview from '../assets/jjaiya-island.png'
 
 const sections = [
@@ -830,7 +831,7 @@ export default function JJAIYADetail() {
     }, [requestedSection])
 
     return (
-        <article className={styles.page}>
+        <article className={`${styles.page} ${theme.theme}`}>
             <div className={styles.hero}>
                 <div className={styles.heroInner}>
                     <Link
