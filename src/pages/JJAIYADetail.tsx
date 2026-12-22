@@ -53,7 +53,7 @@ function Overview() {
         <>
             {/* 연구를 시작한 배경과 핵심 주제 */}
             <div className={`${styles.lead} ${styles.overviewIntro}`}>
-                <h3>개별 AI의 성능이 협업 시스템의 신뢰성을 보장할까?</h3>
+                <h3>어떤 모델 조합과 협업 구조가 AI 에이전트의 신뢰성을 높일 수 있을까?</h3>
                 <p>여러 AI 에이전트가 협업할 때 생성 정보의 부정확성이나 근거가 부족한 판단은 후속 업무의 신뢰성에 영향을 줄 수 있습니다. 이에 에이전트의 정보 전달과 의사결정 과정에서 발생하는 오류를 연구 대상으로 삼았습니다.</p>
                 <p>JJAIYA는 모델 조합과 조직 구조에 따라 협력 행동과 오류 전파가 어떻게 달라지는지 실험했습니다. 이후 관찰한 문제를 바탕으로 독립 검증, 재검증, 사람의 승인 및 실행 복구 체계를 설계하고 기업 재무 분석 업무에 적용했습니다.</p>
             </div>
@@ -125,14 +125,24 @@ function Overview() {
                 <button className={styles.contributionSummaryButton} type="button" onClick={() => scrollToSection('my-contribution')}>개인 기여 상세 보기</button>
             </div>
 
-            {/* Office 구현 화면 슬라이드: 실제 이미지로 순차 교체 예정 */}
+            {/* Office 실제 구현 화면 */}
             <JJAIYADemoSlider slides={[
-                { src: jjaiya.screenshot, caption: 'SAI Research Office · 구현 화면 1' },
-                { src: jjaiya.screenshot, caption: 'SAI Research Office · 구현 화면 2' },
-                { src: jjaiya.screenshot, caption: 'SAI Research Office · 구현 화면 3' },
-                { src: jjaiya.screenshot, caption: 'SAI Research Office · 구현 화면 4' },
-                { src: jjaiya.screenshot, caption: 'SAI Research Office · 구현 화면 5' },
-                { src: jjaiya.screenshot, caption: 'SAI Research Office · 구현 화면 6' },
+                {
+                    src: `${import.meta.env.BASE_URL}images/JJAIYA/slide01.png`,
+                    caption: '01. 연구 요청 · 분석 요청 및 작업 흐름 안내',
+                },
+                {
+                    src: `${import.meta.env.BASE_URL}images/JJAIYA/slide02.png`,
+                    caption: '02. 분석 조건 · 기업 및 공시 정보 설정',
+                },
+                {
+                    src: `${import.meta.env.BASE_URL}images/JJAIYA/slide03.png`,
+                    caption: '03. 에이전트 실행 · 역할별 상태 및 이벤트 추적',
+                },
+                {
+                    src: `${import.meta.env.BASE_URL}images/JJAIYA/slide04.png`,
+                    caption: '04. Hybrid Agent Guard · Python 검증 및 독립 LLM 검토',
+                },
             ]} />
         </>
     )
@@ -532,7 +542,7 @@ function MyContribution() {
                 { label: '조사 결과 병합', description: '반복 조사에서도 기존 설명과 인용 근거가 유지되도록 개선했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5', linkLabel: '조사 파이프라인 P0/P1 개선' },
                 { label: 'XML 표 문맥 보존', description: '공시 표의 행·열, 단위와 구간 정보를 보존해 검색 문맥을 보완했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5', linkLabel: '조사 파이프라인 P0/P1 개선' },
                 { label: '조사 범위 제어', description: '미조사 질문을 우선 처리하고 반복 조사를 제한하도록 구성했습니다.', href: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5', linkLabel: '조사 파이프라인 P0/P1 개선' },
-                { label: 'Office 일반화', description: '가상사회에서 도출한 오류 대응 원칙을 재무 분석 업무의 역할별 검증 구조로 확장했습니다.' },
+                { label: '업무 검증 구조 일반화', description: '가상사회에서 도출한 오류 대응 원칙을 역할별 검증·재검증 구조로 구체화해 재무 분석 업무에 적용했습니다.' },
             ],
         },
     ]
@@ -571,7 +581,7 @@ function Troubleshooting() {
             title: '조사 라운드 간 근거 누락',
             problem: '재조사 과정에서 이전 라운드의 설명과 인용 근거가 누락될 수 있었습니다.',
             cause: '기존 병합 로직은 수치와 출처를 유지했지만, 이전 설명 본문은 반영하지 않았습니다.',
-            solution: '질문별 설명을 누적하고, 중복 문장만 제거하도록 병합 로직을 개선했습니다.',
+            solution: '질문별 이전 설명과 인용을 누적하고, 중복 문장과 근거를 정리하도록 병합 로직을 개선했습니다.',
             verification: '라운드 간 설명·인용 보존과 중복 제거를 확인하는 회귀 테스트를 추가했습니다.',
             link: 'https://github.com/moon-light-6/JJAIYA/commit/879372edbeecbd2530ef7e2050321483525a6bb5',
             linkLabel: 'P0/P1 개선 커밋 및 관련 코드·테스트',
@@ -764,7 +774,7 @@ function Evaluation() {
                 <li>비용과 결과 품질을 함께 고려한 조사 범위 및 토큰 사용량 최적화</li>
             </ul>
             <h3 className={styles.sectionTitle}>연구 결론</h3>
-            <p className={styles.evaluationText}>가상사회 실험에서 협력 의사와 실제 행동의 차이, 조직 내 정보 오류와 오류 전파를 관찰했습니다. 이를 바탕으로 독립 검증과 실행 복구 구조를 재무 분석 업무에 적용했습니다. 시스템 개선에 따른 점수 상승과 토큰 예산 감소에 따른 정성 품질 저하를 확인했으며, 개별 설계 요소의 효과는 추가 통제 실험이 필요합니다.</p>
+            <p className={styles.evaluationText}>가상사회 실험에서 협력 의사와 실제 행동의 차이, 조직 내 정보 오류와 오류 전파를 관찰했습니다. 이를 바탕으로 독립 검증과 실행 복구 구조를 재무 분석 업무에 적용했습니다. 시스템 개선 과정에서 벤치마크 점수가 상승했으며, 낮은 토큰 상한 조건에서는 정성 점수가 낮게 나타났습니다. 개별 설계 요소의 효과는 추가 통제 실험이 필요합니다.</p>
         </div>
     )
 }
