@@ -7,7 +7,7 @@
     background: #ee9696;
     font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
     --display: 'Abril Fatface', Georgia, serif;
-    --frame-width: min(100% - clamp(40px, 8vw, 140px), 1580px);
+    --frame-width: min(94%, 1600px);
 }
 
 .background {
@@ -42,12 +42,11 @@
 }
 
 .cover {
-    min-height: max(660px, calc(100svh - var(--header-height, 80px)));
+    min-height: 55svh;
     display: grid;
 }
 
 .coverInner, .contactInner {
-    width: var(--frame-width);
     margin-inline: auto;
     position: relative;
 }

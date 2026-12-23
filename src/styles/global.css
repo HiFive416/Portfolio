@@ -78,3 +78,19 @@ figcaption {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* 포트폴리오 공통 콘텐츠 폭 */
+:root {
+    --layout-content-width: min(94%, 1600px);
+    --layout-frame-width: min(97%, 1720px);
+}
+
+.w1600 {
+    width: var(--layout-content-width);
+    margin-inline: auto;
+}
+
+.w1720 {
+    width: var(--layout-frame-width);
+    margin-inline: auto;
+}

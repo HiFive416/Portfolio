@@ -41,7 +41,7 @@ function AnimatedCaption({ text }: { text: string }) {
 export function PortfolioCover() {
     return <section id="hero" className={styles.cover}>
         <Background />
-        <div className={styles.coverInner}>
+        <div className={`${styles.coverInner} w1600`}>
             <div className={styles.top}>
                 <span>Portfolio</span>
                 <Ornaments />
@@ -89,7 +89,7 @@ export function PortfolioContact() {
 
     return <section id="contact" ref={ref} className={styles.contact}>
         <Background />
-        <div className={styles.contactInner + (visible ? ' ' + styles.visible : '')}>
+        <div className={`${styles.contactInner} w1600${visible ? ' ' + styles.visible : ''}`}>
             <div className={styles.thanks}>
                 <h2>Thank you</h2>
                 <p><b>소통</b>을 중시하며, <b>더 나은 시스템</b>을 만드는<br />AI 개발자 오승아입니다.</p>

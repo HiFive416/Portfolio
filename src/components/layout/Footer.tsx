@@ -5,7 +5,7 @@ import styles from './Footer.module.css'
 function Footer() {
     return (
         <footer className={styles.footer}>
-            <div className={`${styles.inner} container`}>
+            <div className={`${styles.inner} w1720`}>
                 <Link className={styles.brand} to="/" aria-label="HiFive416 메인 페이지">
                     <img src={`${import.meta.env.BASE_URL}common/mylogo.png`} alt="" />
                 </Link>

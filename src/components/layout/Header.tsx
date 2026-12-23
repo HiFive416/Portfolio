@@ -7,7 +7,8 @@ const menuItems = [
     { label: 'About', target: 'about' },
     { label: 'JJAIYA', target: 'jjaiya' },
     { label: 'For Mate', target: 'for-mate' },
-    { label: 'Smart Face Camera', target: 'smart-face-camera' },    { label: 'Contact', target: 'contact' },
+    { label: 'Smart Face Camera', target: 'smart-face-camera' },
+    { label: 'Contact', target: 'contact' },
 ]
 
 function Header() {
@@ -50,7 +51,7 @@ function Header() {
 
     return (
         <header className={styles.header}>
-            <div className={`${styles.inner} container`}>
+            <div className={`${styles.inner} w1720`}>
                 <Link className={styles.brand} to="/" state={{ scrollTo: 'hero' }} onClick={closeMenu}>
                     <img src={`${import.meta.env.BASE_URL}common/mylogo.png`} alt="HiFive416" />
                 </Link>

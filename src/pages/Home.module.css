@@ -3,7 +3,7 @@
     --cover-pink: #ee9696;
     --purple: #8269a8;
     --serif: 'Abril Fatface', Georgia, serif;
-    --width: min(100% - clamp(40px, 10vw, 160px), 1580px);
+    --width: min(94%, 1600px);
     font-family: 'Asta Sans', 'Pretendard', 'Malgun Gothic', sans-serif;
     color: #555;
     background: white;
@@ -176,7 +176,6 @@
 }
 
 .profileInner {
-    width: var(--width);
     margin: auto;
     min-height: min(920px,100vh);
     padding: clamp(60px,7vw,100px) 0;
@@ -281,7 +280,7 @@
 
 .projectInner {
     position: relative;
-    width: min(100% - clamp(40px,8vw,140px),1680px);
+    width: min(94%, 1600px);
     min-height: min(920px,100vh);
     display: grid;
     grid-template-columns: minmax(0,43fr) minmax(0,57fr);
@@ -725,7 +724,7 @@
 }
 
 .summaryInner {
-    width: min(100% - clamp(40px,8vw,140px), 1550px);
+    width: min(94%, 1600px);
     margin: auto;
 }
 
@@ -1009,4 +1008,104 @@
     .researchGrid article:last-child {
         grid-column: 1 / -1;
     }
+}
+
+/* 간결한 메인 프로젝트와 기술 스택 */
+.compactProjects, .compactSkills { padding: clamp(55px, 6vw, 90px) 0; background: #fbfbfd; }
+.compactSkills { background: #fff; }
+.compactInner { margin: auto; }
+.compactInner > h2 { color: var(--purple); font: clamp(40px, 4vw, 64px)/1 var(--serif); margin: 0 0 35px; }
+.compactCard { --card-accent: #87650b; --card-bg: #f8f4e9; --card-line: #ded4b9; display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 44px; border-top: 1px solid #dedbe2; padding: 38px 0; }
+.compactGreen { --card-accent: #447947; --card-bg: #eff5ed; --card-line: #c5d9c4; }
+.compactCategory { color: var(--card-accent); font-size: 13px; font-weight: 600; }
+.compactCard h3 { font-size: 36px; margin: 8px 0; }
+.compactCard p { line-height: 1.6; }
+.compactMeta, .compactNote { font-size: 13px; color: #666; margin: 10px 0; }
+.compactTags { display: flex; gap: 7px; flex-wrap: wrap; padding: 0; margin: 14px 0 22px; list-style: none; }
+.compactTags li, .compactTags span { padding: 5px 9px; background: #fff; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; }
+.compactCard h4 { font-size: 16px; margin: 14px 0 8px; }
+.compactProblems { list-style: none; margin: 0; padding: 0; }
+.compactProblems li { display: grid; grid-template-columns: minmax(120px, 32%) 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid #e6e2e8; font-size: 14px; }
+.compactProblems span { color: #5b5660; }
+.compactImage { display: grid; place-items: center; aspect-ratio: 16/9; background: var(--card-bg); border: 1px solid var(--card-line); color: var(--card-accent); overflow: hidden; }
+.compactImage img { width: 100%; height: 100%; object-fit: contain; }
+.compactMetrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compactMetrics > div { background: var(--card-bg); border: 1px solid var(--card-line); padding: 14px; }
+.compactMetrics strong { display: block; color: var(--card-accent); font-size: clamp(22px, 2vw, 30px); }
+.compactMetrics span { font-size: 13px; }
+.compactLinks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; font-size: 14px; }
+.compactLinks a:first-child { color: #fff; background: var(--card-accent); padding: 10px 15px; border-radius: 4px; }
+.compactSkillRow { display: grid; grid-template-columns: 190px 1fr; gap: 15px; padding: 14px 0; border-top: 1px solid #e4e1e6; }
+@media (max-width: 720px) { .compactCard { grid-template-columns: 1fr; gap: 20px; } .compactLinks { grid-column: auto; } .compactSkillRow { grid-template-columns: 1fr; gap: 5px; } .compactProblems li { grid-template-columns: 1fr; gap: 3px; } }
+
+/* 문제 해결 행에서 해당 상세 내용으로 이동 */
+.compactProblems li { display: block; padding: 0; }
+.compactProblems li a { display: grid; grid-template-columns: minmax(120px, 32%) minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; color: inherit; text-decoration: none; }
+.compactProblems li a:hover { background: var(--card-bg); }
+.compactProblems li a:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 2px; }
+.compactProblems .compactArrow { color: var(--card-accent); transition: transform 0.2s ease; }
+.compactProblems a:hover .compactArrow { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .compactProblems .compactArrow { transition: none; } }
+@media (max-width: 720px) { .compactProblems li a { grid-template-columns: minmax(0, 1fr) auto; } .compactProblems li a strong { grid-column: 1; } .compactProblems li a > span:not(.compactArrow) { grid-column: 1; } .compactProblems li a .compactArrow { grid-column: 2; grid-row: 1 / 3; } }
+
+
+/* 메인 프로젝트: 타이틀, 모니터 목업, 버튼 정렬 */
+.compactProjects .compactInner > h2 {
+    text-align: center;
+    margin-bottom: 135px;
+}
+
+.compactVisual {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    min-width: 0;
+}
+
+.compactMonitor {
+    width: min(100%, 670px);
+    margin: 0 auto;
+}
+
+.compactMonitorScreen {
+    color: var(--card-accent);
+    background: var(--card-bg);
+    font-size: 14px;
+}
+
+.compactMonitorScreen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.compactLinks {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+}
+
+@media (max-width: 720px) {
+    .compactProjects .compactInner > h2 { margin-bottom: 75px; }
+    .compactVisual, .compactLinks { grid-column: auto; grid-row: auto; }
+}
+
+
+/* 프로젝트 성과는 왼쪽, 모니터는 오른쪽 중앙 */
+.compactCard {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+}
+
+.compactResults {
+    margin-top: 32px;
+}
+
+.compactVisual {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 720px) {
+    .compactCard { grid-template-columns: minmax(0, 1fr); }
 }

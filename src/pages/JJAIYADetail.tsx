@@ -43,13 +43,6 @@ function Overview() {
         { title: 'Frontend', technologies: ['HTML', 'CSS', 'JavaScript'] },
     ]
 
-    const researchGoals = [
-        'AI 에이전트의 자발적인 협력 행동과 한계 관찰',
-        '계층적 조직에서 발생하는 정보 오류 및 전파 과정 분석',
-        '독립 검증과 재검증을 포함한 업무 수행 구조 설계',
-        '실제 재무 분석 시나리오에서 정확성, 근거, 실행 비용 및 한계 평가',
-    ]
-
     return (
         <>
             {/* 연구를 시작한 배경과 핵심 주제 */}
@@ -59,49 +52,27 @@ function Overview() {
                 <p>JJAIYA는 모델 조합과 조직 구조에 따라 협력 행동과 오류 전파가 어떻게 달라지는지 실험했습니다. 이후 관찰한 문제를 바탕으로 독립 검증, 재검증, 사람의 승인 및 실행 복구 체계를 설계하고 기업 재무 분석 업무에 적용했습니다.</p>
             </div>
 
-            <div className={`${styles.featureGrid} ${styles.overviewCards}`}>
-                <article>
-                    <h3>01. 자율 협력 실험</h3>
-                    <p>모델 조합에 따른 에이전트의 협력·경쟁 행동을 관찰한 가상사회 실험</p>
-                    <small className={styles.overviewCardSubLabel}>SAI World</small>
-                </article>
-                <article>
-                    <h3>02. 조직 오류 분석</h3>
-                    <p>역할과 위계를 부여한 조직에서 정보 누락과 오류 전파를 분석한 실험</p>
-                    <small className={styles.overviewCardSubLabel}>Hierarchical Society</small>
-                </article>
-                <article>
-                    <h3>03. 업무 검증 시스템 구현</h3>
-                    <p>실험에서 도출한 검증·복구 구조를 기업 재무 분석 업무에 적용한 시스템</p>
-                    <small className={styles.overviewCardSubLabel}>SAI Research Office</small>
-                </article>
+            {/* 각 연구 질문에서 해당 실험과 분석으로 이동 */}
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Research Questions · 핵심 연구 질문</h3>
+            <div className={theme.questionGrid}>
+                {[
+                    { title: '자율적 협력', question: 'AI 에이전트의 자발적인 협력 의사는 실제 공동 행동으로 이어지는가?', target: 'research-autonomous' },
+                    { title: '조직의 신뢰성', question: '계층적 조직에서 정보 전달 및 의사결정 오류는 어떻게 발생하고 전파되는가?', target: 'research-hierarchical' },
+                    { title: '검증과 오류 대응', question: '독립적인 검증과 재검증을 통해 협업 과정의 오류를 발견하고 개선할 수 있는가?', target: 'research-errors' },
+                ].map(item => (
+                    <button key={item.target} className={theme.questionCard} type="button" onClick={() => scrollToResearchStage(item.target)}>
+                        <span className={theme.questionTitle}>{item.title}</span>
+                        <span className={theme.questionText}>{item.question}</span>
+                        <span className={theme.questionArrow} aria-hidden="true">↗</span>
+                    </button>
+                ))}
             </div>
-
-            {/* 연구 목표 */}
-            <h3 className={styles.sectionTitle}>연구 목표</h3>
-            <ul className={styles.overviewGoals}>
-                {researchGoals.map(goal => <li key={goal}>{goal}</li>)}
-            </ul>
-
-            {/* 연구에서 확인하고자 한 세 가지 질문 */}
-            <h3 className={styles.sectionTitle}>Research Questions · 핵심 연구 질문</h3>
-            <div className={`${styles.featureGrid} ${styles.overviewCards}`}>
-                <article>
-                    <h3>자율적 협력</h3>
-                    <p>AI 에이전트의 자발적인 협력 의사는 실제 공동 행동으로 이어지는가?</p>
-                </article>
-                <article>
-                    <h3>조직의 신뢰성</h3>
-                    <p>계층적 조직에서 정보 전달 및 의사결정 오류는 어떻게 발생하고 전파되는가?</p>
-                </article>
-                <article>
-                    <h3>검증과 오류 대응</h3>
-                    <p>독립적인 검증과 재검증을 통해 협업 과정의 오류를 발견하고 개선할 수 있는가?</p>
-                </article>
             </div>
 
             {/* 프로젝트의 기술 스택 */}
-            <h3 className={styles.sectionTitle}>Tech Stack · 개발 환경</h3>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Tech Stack · 개발 환경</h3>
             <div className={styles.overviewStackGroups}>
                 {stackGroups.map(group => (
                     <div key={group.title}>
@@ -113,18 +84,12 @@ function Overview() {
                 ))}
             </div>
 
-            {/* 실제 구현 화면 소개 */}
-            <h3 className={styles.sectionTitle}>구현 화면</h3>
-            <div className={styles.overviewDemoIntro}>
-                <h4>SAI Research Office</h4>
-                <p>역할별 에이전트의 실행 과정과 독립 검증 결과를 확인하고, 조사 계획 승인부터 최종 보고서 확인까지 진행할 수 있도록 구현했습니다.</p>
             </div>
 
-            <div className={styles.contributionSummary}>
-                <h4>핵심 개인 기여</h4>
-                <p>팀장으로서 가상사회 실험에서 발견한 오류를 실제 업무 환경의 검증 구조로 일반화했습니다. AI Agent Guard의 검증·재검증 흐름을 설계하고, 실행 로그 분석과 결과 시트 자동 연동을 통해 실험 결과를 관리했습니다. 또한 체크포인트 기반 실행 복구와 Office 실행·검증 UI 구현에 참여했습니다.</p>
-                <button className={styles.contributionSummaryButton} type="button" onClick={() => scrollToSection('my-contribution')}>개인 기여 상세 보기</button>
-            </div>
+            {/* 실제 구현 화면 소개 및 시연 */}
+            <div className={`${theme.demoCentered} ${styles.detailBlock}`}>
+                <h3 className={styles.sectionTitle}>구현 화면</h3>
+                <p>역할별 에이전트의 실행 과정과 독립 검증 결과를 확인하고, 조사 계획 승인부터 최종 보고서 확인까지 진행할 수 있도록 구현했습니다.</p>
 
             {/* Office 실제 구현 화면 */}
             <JJAIYADemoSlider slides={[
@@ -145,6 +110,7 @@ function Overview() {
                     caption: '04. Hybrid Agent Guard · Python 검증 및 독립 LLM 검토',
                 },
             ]} />
+            </div>
         </>
     )
 }
@@ -153,7 +119,7 @@ function Research() {
     const stages = [
         {
             title: 'Autonomous Society · 자율사회 실험',
-            question: '자발적인 협력은 실제 공동 행동으로 이어지는가?',
+            question: '자율적 협력은 실제 행동으로 이어지는가?',
             description: '제한된 자원과 생존 목표를 가진 가상의 무인도 환경 SAI World를 구성했습니다. 에이전트가 주어진 환경 규칙 안에서 행동을 결정하고, 다른 에이전트와 협력하거나 경쟁하도록 설계했습니다.',
             methods: [
                 '단일 LLM 및 이기종 LLM 조합 구성',
@@ -167,7 +133,7 @@ function Research() {
         },
         {
             title: 'Hierarchical Society · 수직사회 실험',
-            question: '역할과 위계를 부여하면 조직의 협업은 안정적으로 이루어지는가?',
+            question: '역할을 나누면 협업의 신뢰성이 높아지는가?',
             description: '리더 1명, 반장 4명, 일꾼 8명으로 구성된 계층적 조직을 구축하고, 최대 60턴 동안 계획 수립, 업무 지시, 수행 결과 보고 및 취합 과정을 관찰했습니다.',
             methods: [
                 '리더·반장·일꾼의 역할 및 권한 분리',
@@ -179,7 +145,7 @@ function Research() {
         },
         {
             title: 'Error Analysis · 오류 분석',
-            question: '협업 과정의 오류는 어떻게 발견하고 대응할 수 있는가?',
+            question: '협업 오류를 어떻게 발견하고 대응할 것인가?',
             description: '수직사회에서 기록된 117건의 상세 오류 사례를 16개 유형으로 분류하고, 오류의 발생 원인과 전파 과정, 수정 과정에서 발생하는 문제를 분석했습니다.',
             finding: '오류 사례를 분류하면서 정보 무결성, 판단의 타당성, 오류 전파와 수정 과정의 반복 오류를 주요 설계 문제로 정리했습니다. 이에 대응하여 공통 근거 활용, 독립 검증, 단계별 확인 지점 및 수정 후 재검증을 업무 수행 구조에 연결했습니다.',
         },
@@ -239,23 +205,28 @@ function Research() {
             </div>
 
             {/* 연구 단계별 실험 설계와 주요 발견 */}
-            <div className={`${styles.timeline} ${styles.researchTimeline}`}>
+            <div className={`${styles.timeline} ${styles.researchTimeline} ${theme.researchTimeline}`}>
                 {stages.map((stage, index) => (
-                    <article key={stage.title}>
-                        <span className={styles.stageNumber}>{String(index + 1).padStart(2, '0')}</span>
-                        <div className={styles.researchStage}>
+                    <article key={stage.title} id={['research-autonomous', 'research-hierarchical', 'research-errors', 'research-application'][index]} className={theme.researchStageRow} style={{ scrollMarginTop: 'calc(var(--header-height, 80px) + 72px)' }}>
+                        <div className={theme.stageHeading}>
+                            <span className={styles.stageNumber}>{String(index + 1).padStart(2, '0')}</span>
                             <h3>{stage.title}</h3>
-                            <p className={styles.researchQuestion}>{stage.question}</p>
-                            <p>{stage.description}</p>
-
-                            {stage.methods && (
-                                <>
-                                    <h4>실험 설계</h4>
-                                    <ul className={styles.researchMethods}>
-                                        {stage.methods.map(method => <li key={method}>{method}</li>)}
-                                    </ul>
-                                </>
-                            )}
+                        </div>
+                        <div className={styles.researchStage}>
+                            <div className={theme.researchIntro}>
+                                <div>
+                                    <p className={styles.researchQuestion}>{stage.question}</p>
+                                    <p>{stage.description}</p>
+                                </div>
+                                {stage.methods && (
+                                    <div className={theme.researchMethodsPanel}>
+                                        <h4>실험 설계</h4>
+                                        <ul className={styles.researchMethods}>
+                                            {stage.methods.map(method => <li key={method}>{method}</li>)}
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
 
                             {/* 자율사회 실험 환경과 대표 실행 결과 */}
                             {index === 0 && (
@@ -264,14 +235,30 @@ function Research() {
                                         <img src={islandOverview} alt="식량, 식수, 자재가 제한된 무인도 환경 개념도" loading="lazy" />
                                         <figcaption>SAI World 실험 환경 개념도 · 최종 발표 자료 9p</figcaption>
                                     </figure>
-                                    <h4>실험 규모</h4>
+                                    <div className={styles.detailBlock}>
+                                        <h4>실험 환경 및 관찰 기준</h4>
+                                    <div className={styles.researchTableWrap}><table className={styles.researchTable}>
+                                        <thead><tr><th scope="col">항목</th><th scope="col">설정 및 관찰 대상</th></tr></thead>
+                                        <tbody>
+                                            <tr><th scope="row">환경</th><td>제한된 식량·식수·자재와 시설이 있는 무인도 가상 환경</td></tr>
+                                            <tr><th scope="row">행동</th><td>정해진 상하 관계 없이 에이전트가 생존과 협력·경쟁 행동을 선택</td></tr>
+                                            <tr><th scope="row">관찰 항목</th><td>동행 제안·성립·공동 행동, 거래, 대화 및 자원 배분</td></tr>
+                                            <tr><th scope="row">집계 범위</th><td>자율사회 기록 110회 · 임의 중단과 조기 종료 포함</td></tr>
+                                        </tbody>
+                                    </table></div>
+                                    <p className={styles.researchCaption}>출처: 자율사회 실험 분석 보고서. 실행별 모델 조합과 조건은 기록을 따로 확인해야 합니다.</p>
+                                    </div>
+                                    <div className={styles.detailBlock}>
+                                        <h4>실험 규모</h4>
                                     <div className={styles.researchTableWrap}><table className={styles.researchTable}><thead><tr><th scope="col">지표</th><th scope="col">수치</th><th scope="col">기준</th></tr></thead><tbody>
                                         <tr><th scope="row">자율사회 실행 기록</th><td>110회</td><td>실행 ID 163개 중 수직사회 53개 제외</td></tr>
                                         <tr><th scope="row">60턴 도달</th><td>80회 (72.7%)</td><td>80 ÷ 110</td></tr>
                                         <tr><th scope="row">60턴 도달 및 전원 생존</th><td>8회 (10.0%)</td><td>8 ÷ 80</td></tr>
                                     </tbody></table></div>
                                     <p className={styles.researchCaption}>임의 중단 및 조기 종료 기록을 포함한 결과요약 집계입니다. 정상 완료율을 뜻하지 않습니다.</p>
-                                    <h4>대표 관찰 결과</h4>
+                                    </div>
+                                    <div className={styles.detailBlock}>
+                                        <h4>대표 관찰 결과</h4>
                                     <p className={styles.researchCaption}>특정 혼합 모델 실행의 관찰 사례입니다.</p>
                                     <ol className={styles.researchSequence}>
                                         {cooperation.map(item => (
@@ -289,13 +276,15 @@ function Research() {
                                         <li>성립 이후 공동 채집 건수 비율: 1 ÷ 10 × 100 = 10.0%</li>
                                     </ul>
                                     <p className={styles.researchCaption}>Grok 2명 + GPT 6명 혼합 실행 사례이며 전체 실험의 협력 성공률은 아닙니다. 60턴에 8명이 생존했습니다.</p>
+                                    </div>
                                 </>
                             )}
 
                             {/* 수직사회 조직 구조와 관찰 결과 */}
                             {index === 1 && (
                                 <>
-                                    <h4>실험 조직 구조</h4>
+                                    <div className={styles.detailBlock}>
+                                        <h4>실험 조직 구조</h4>
                                     <div className={styles.researchHierarchy} role="img" aria-label="리더 1명, 반장 4명, 일꾼 8명으로 구성된 계층적 조직">
                                         <div className={styles.researchLeader}>리더 1명</div>
                                         <div className={styles.researchBranches}>
@@ -313,18 +302,38 @@ function Research() {
                                         </div>
                                     </div>
                                     <p className={styles.researchCaption}>일꾼의 부서 소속은 첫 턴에 리더가 결정합니다.</p>
-                                    <h4>리더 모델 교차 비교 · 모델별 9회</h4>
+                                    </div>
+                                    <div className={styles.detailBlock}>
+                                        <h4>실험 환경 및 비교 조건</h4>
+                                    <div className={styles.researchTableWrap}><table className={styles.researchTable}>
+                                        <thead><tr><th scope="col">항목</th><th scope="col">설정 및 비교 조건</th></tr></thead>
+                                        <tbody>
+                                            <tr><th scope="row">조직 구성</th><td>리더 1명 · 반장 4명 · 일꾼 8명, 최대 60턴</td></tr>
+                                            <tr><th scope="row">리더 교차 비교</th><td>반장·일꾼 구성을 고정하고 리더 모델 4종을 모델별 9회 비교 (총 36회)</td></tr>
+                                            <tr><th scope="row">반장 교차 비교</th><td>DeepSeek 리더와 GPT 일꾼을 고정하고 반장 모델 3종을 각 3회 비교 (총 9회)</td></tr>
+                                            <tr><th scope="row">관찰 항목</th><td>60턴 도달, 종료 턴, 생존 여부 및 업무 수행 중 오류</td></tr>
+                                        </tbody>
+                                    </table></div>
+                                    <p className={styles.researchCaption}>출처: 수직사회 실험 및 오류 분석 보고서. 추가 설정의 별도 실행은 위 교차 비교에서 제외했습니다.</p>
+                                    </div>
+                                    <div className={styles.detailBlock}>
+                                        <h4>리더 모델 교차 비교 · 모델별 9회</h4>
                                     <div className={styles.researchTableWrap}><table className={styles.researchTable}><thead><tr><th scope="col">리더 모델</th><th scope="col">60턴 도달</th><th scope="col">도달률</th><th scope="col">평균 종료 턴</th><th scope="col">종료 생존율</th></tr></thead><tbody>{leaderResults.map(row => <tr key={row.model}><th scope="row">{row.model}</th><td>{row.reached}/9 <div className={styles.researchBar}><span style={{ width: `${row.reached / 9 * 100}%` }} /></div></td><td>{(row.reached / 9 * 100).toFixed(1)}%</td><td>{row.average}</td><td>{row.survival}</td></tr>)}</tbody></table></div>
                                     <p className={styles.researchCaption}>반장·일꾼 구성을 고정하고 리더 모델을 바꾼 36회(4종 × 9회) 비교입니다. Gemini의 높은 종료 생존율은 평균 종료 4.22턴과 함께 해석해야 합니다.</p>
-                                    <h4>반장 모델 교차 비교</h4>
+                                    </div>
+                                    <div className={styles.detailBlock}>
+                                        <h4>반장 모델 교차 비교</h4>
                                     <div className={styles.researchTableWrap}><table className={styles.researchTable}><thead><tr><th scope="col">반장 모델</th><th scope="col">60턴 도달</th><th scope="col">전원 생존</th></tr></thead><tbody>{foremanResults.map(row => <tr key={row.model}><th scope="row">{row.model}</th><td>{row.reached}</td><td>{row.allAlive}</td></tr>)}</tbody></table></div>
                                     <p className={styles.researchCaption}>DeepSeek 리더와 GPT 일꾼을 고정한 조건입니다. 조건별 3회라 일반적인 모델 우열을 단정할 수 없습니다.</p>
-                                    <h4>주요 발견</h4>
+                                    </div>
+                                    <div className={styles.detailBlock}>
+                                        <h4>주요 발견</h4>
                                     <ul className={styles.researchMethods}>
                                         <li>보고 및 취합 과정에서 정보 누락과 왜곡 발생</li>
                                         <li>잘못된 판단이 후속 업무에 영향을 미치는 오류 전파 관찰</li>
                                         <li>규칙을 준수하더라도 목표 달성에 실패하는 사례 확인</li>
                                     </ul>
+                                    </div>
                                 </>
                             )}
 
@@ -335,11 +344,14 @@ function Research() {
                                         <div><strong>117<small>건</small></strong><span>상세 오류 사례</span></div>
                                         <div><strong>16<small>개</small></strong><span>오류 유형</span></div>
                                     </div>
-                                    <h4>오류 유형 상위 6개 · 117건 중</h4>
+                                    <div className={styles.detailBlock}>
+                                        <h4>오류 유형 상위 6개 · 117건 중</h4>
                                     <div className={styles.errorBars}>{errorCounts.map(([label, count]) => <div className={styles.errorBarRow} key={label}><span>{label}</span><div className={styles.researchBar}><span style={{ width: `${count / 14 * 100}%` }} /></div><strong>{count}건 · {(count / 117 * 100).toFixed(2)}%</strong></div>)}</div>
                                     <p className={styles.researchCaption}>상위 6개 유형은 69건(58.97%), 나머지 10개 유형은 48건입니다. 사례 분류 비중이며 실제 오류 발생률이나 Guard 탐지율은 아닙니다.</p>
-                                    <h4>23회 실행의 초기·최종 오류 합산</h4>
-                                    <div className={styles.researchSequence}>{[{ label: '초기 오류', value: 676 }, { label: '최종 오류', value: 90 }].map(row => <div key={row.label}><span>{row.label}</span><strong>{row.value}건</strong><div className={styles.researchBar}><span style={{ width: `${row.value / 676 * 100}%` }} /></div></div>)}</div>
+                                    </div>
+                                    <div className={styles.detailBlock}>
+                                        <h4>23회 실행의 초기·최종 오류 합산</h4>
+                                    <div className={styles.researchSequence}>{[{ label: '초기 오류', value: 676 }, { label: '최종 오류', value: 90 }].map(row => <div key={row.label} id={row.label === '실행 로그 분석·결과 관리' ? 'case-logs' : undefined} style={{ scrollMarginTop: '100px' }}><span>{row.label}</span><strong>{row.value}건</strong><div className={styles.researchBar}><span style={{ width: `${row.value / 676 * 100}%` }} /></div></div>)}</div>
                                     <p className={styles.researchCaption}>676건에서 90건으로 86.69% 감소했습니다. 실행 내 초기·최종 기록 비교이며 Guard 대조군 실험이나 수정 성공률을 뜻하지 않습니다. 117건 상세 사례와는 분모가 다릅니다.</p>
                                     <div className={styles.researchTableWrap}>
                                         <table className={styles.researchTable}>
@@ -360,6 +372,7 @@ function Research() {
                                                 ))}
                                             </tbody>
                                         </table>
+                                    </div>
                                     </div>
                                 </>
                             )}
@@ -450,7 +463,8 @@ function Architecture() {
             </div>
 
             {/* 사람 총괄과 AI 에이전트의 역할 */}
-            <h3 className={styles.sectionTitle}>Agent Organization · 에이전트 조직 구조</h3>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Agent Organization · 에이전트 조직 구조</h3>
             <div className={styles.org}>
                 <div className={styles.orgLeader}>A · 사람 총괄</div>
                 <p className={styles.architectureApproval}>업무 요청, 조사 계획 및 최종 결과 승인</p>
@@ -463,9 +477,11 @@ function Architecture() {
                     ))}
                 </div>
             </div>
+            </div>
 
             {/* 업무 순서에 따른 Guard 개입 지점 */}
-            <h3 className={styles.sectionTitle}>Workflow · 단계별 검증 흐름</h3>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Workflow · 단계별 검증 흐름</h3>
             <p className={styles.architectureNote}>수직사회에서 관찰한 정보 오류가 후속 업무로 전파되는 문제에 대응하기 위해 계획, 조사, 보고서 작성 단계에 각각 검증 지점을 배치했습니다.</p>
             <ol className={styles.architectureFlow}>
                 {phases.map(phase => (
@@ -484,10 +500,12 @@ function Architecture() {
                     </li>
                 ))}
             </ol>
-            <p className={styles.architectureNote}>Guard에서 차단 오류가 확인되면 수정과 재검증을 거치며, 해결되지 않은 경우 다음 단계로 진행하지 않습니다.</p>
+            <p className={`${styles.architectureNote} ${theme.darkInsight}`}>Guard에서 차단 오류가 확인되면 수정과 재검증을 거치며, 해결되지 않은 경우 다음 단계로 진행하지 않습니다.</p>
+            </div>
 
             {/* Guard의 두 가지 검증 방식 */}
-            <h3 className={styles.sectionTitle}>Hybrid Agent Guard · 독립 검증 체계</h3>
+            <div className={styles.detailBlock}>
+                <h3 id="case-guard" className={styles.sectionTitle} style={{ scrollMarginTop: '100px' }}>Hybrid Agent Guard · 독립 검증 체계</h3>
             <div className={styles.twoCol}>
                 <article>
                     <h3>Python · 규칙 및 수치 검증</h3>
@@ -498,15 +516,44 @@ function Architecture() {
                     <p>검증 전담 에이전트가 요구사항 충족 여부와 근거의 타당성을 검토하고, 의미 판단이 필요한 지적은 경고로 남깁니다.</p>
                 </article>
             </div>
-            <p className={styles.architectureNote}>코드로 확인한 위반은 차단하고 의미 해석이 필요한 지적은 경고로 구분해 사람이 최종 판단하도록 설계했습니다.</p>
+            <p className={`${styles.architectureNote} ${theme.darkInsight}`}>코드로 확인한 위반은 차단하고 의미 해석이 필요한 지적은 경고로 구분해 사람이 최종 판단하도록 설계했습니다.</p>
+            </div>
 
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Guard · 실제 검증 사례</h3>
+            <div className={styles.researchTableWrap}><table className={styles.researchTable}>
+                <thead><tr><th scope="col">단계</th><th scope="col">이마트 실행에서 확인한 내용</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">검증 대상</th><td>수집 결과에 포함된 금융 수치와 그 기준</td></tr>
+                    <tr><th scope="row">발견된 문제</th><td>기준 해석이 달라 올바른 설명이 차단되는 오판정 발생</td></tr>
+                    <tr><th scope="row">규칙 보완</th><td>혼합 단위·증감 방향·지배지분 순이익 및 배당의 표 기준 구분</td></tr>
+                    <tr><th scope="row">처리 기준</th><td>방향이나 금액이 실제로 다르면 차단하고, 기준 확인이 필요한 경우 경고</td></tr>
+                </tbody>
+            </table></div>
+            <p className={styles.researchCaption}>이마트 실행 098c0549에서 지적된 6건에 대응한 검증 규칙 보완 사례입니다. 수정 커밋 작성자는 Jeabin90이며 Guard 설계 전체와 규칙 수정 담당을 구분합니다. 이 표는 각 단계의 실제 실행 순서나 최종 통과를 보여주는 로그는 아닙니다.</p>
             <div className={styles.evaluationExample}>
                 <h3>검증 기준 오판정 보완 사례</h3>
                 <p>수집 검증에서 금융 수치의 기준을 잘못 해석해 올바른 설명도 차단되는 사례가 확인됐습니다. 이마트 실행(098c0549)에서 지적된 6건에 대응해 혼합 단위(조·억·만), 증감 방향, 지배지분 순이익 및 배당의 표 기준을 구분하도록 검증 로직을 보완했습니다. 실제 방향이나 금액이 다르면 차단하고, 기준 확인이 필요한 경우는 경고로 구분합니다.</p>
                 <External href="https://github.com/moon-light-6/JJAIYA/commit/b5e858c9f73bc7151b2fde8bcd496a4bef4f37c9">검증 기준 오판정 수정 커밋 · Jeabin90</External>
             </div>
+            </div>
 
-            <h3 className={styles.sectionTitle}>데이터와 실행 기록</h3>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Checkpoint · 실행 중단과 복구</h3>
+            <div className={styles.researchTableWrap}><table className={styles.researchTable}>
+                <thead><tr><th scope="col">단계</th><th scope="col">구현 및 확인 내용</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">상태 저장</th><td>실행 상태와 이벤트를 SQLite 트랜잭션으로 함께 저장</td></tr>
+                    <tr><th scope="row">오류 대응</th><td>재시도 후 중단이 필요한 경우 중단 상태와 실행 기록 유지</td></tr>
+                    <tr><th scope="row">이어하기</th><td>체크포인트와 재개 API를 통해 저장 지점부터 실행 재개</td></tr>
+                    <tr><th scope="row">검증</th><td>모의 장애로 재시도·중단 상태 저장·서버 재시작 후 복구 경로 테스트</td></tr>
+                </tbody>
+            </table></div>
+            <External href="https://github.com/moon-light-6/JJAIYA/commit/552732b5c5b7bdf921370573852446e45b3f44c2">체크포인트 및 복구 테스트 코드</External>
+            <p className={styles.researchCaption}>복구 흐름과 테스트를 설명한 것이며 모든 장애 상황에서 중복 실행이 발생하지 않는다는 보장은 아닙니다.</p>
+            </div>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>데이터와 실행 기록</h3>
             <div className={styles.researchTableWrap}><table className={styles.researchTable}><thead><tr><th scope="col">구성</th><th scope="col">용도</th><th scope="col">기술</th></tr></thead><tbody>
                 <tr><th scope="row">정형 재무 데이터 조회</th><td>기업·기간·계정별 수치 조회 및 비율 계산</td><td>PostgreSQL</td></tr>
                 <tr><th scope="row">공시 문서 근거 검색</th><td>XML 공시와 표 문맥을 고려한 청크 검색</td><td>ChromaDB</td></tr>
@@ -514,6 +561,7 @@ function Architecture() {
             </tbody></table></div>
 
             <External href={jjaiya.repository + '/blob/main/docs/README_dev.md'}>개발 상세 문서</External>
+            </div>
         </div>
     )
 }
@@ -557,7 +605,7 @@ function MyContribution() {
                         <h3>{group.title}</h3>
                         <dl>
                             {group.rows.map(row => (
-                                <div key={row.label}>
+                                <div key={row.label} id={row.label === '실행 로그 분석·결과 관리' ? 'case-logs' : undefined} style={{ scrollMarginTop: '100px' }}>
                                     <dt>{row.label}</dt>
                                     <dd>
                                         {row.description}
@@ -611,7 +659,7 @@ function Troubleshooting() {
         <div className={styles.troubleshootingList}>
             {/* 왼쪽 문제 제목과 오른쪽 해결 과정 */}
             {cases.map(item => (
-                <article key={item.title} className={styles.troubleshootingCase}>
+                <article key={item.title} id={item.title === '실행 중단 후 업무 반복' ? 'case-resume' : undefined} style={{ scrollMarginTop: '100px' }} className={styles.troubleshootingCase}>
                     <h3>{item.title}</h3>
                     <dl>
                         <div>
@@ -664,8 +712,20 @@ function Evaluation() {
                 <p>가상사회에서 발견한 협업의 한계를 바탕으로 검증 구조를 설계하고, 재무 분석 업무에서 결과를 평가했습니다.</p>
             </div>
 
-            <h3 className={styles.sectionTitle}>Benchmark · 초기 및 개선 시스템 비교</h3>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Benchmark · 초기 및 개선 시스템 비교</h3>
             <p className={styles.evaluationText}>핵심 평가 항목은 중요 요구사항의 충족도를 62점 만점으로 평가합니다. 초기 15.5점(25.0%)에서 개선 2차 38점(61.3%)으로 상승했습니다. 여러 시스템 변경이 함께 반영된 결과입니다.</p>
+            <div className={styles.researchTableWrap}><table className={styles.researchTable}>
+                <thead><tr><th scope="col">비교 항목</th><th scope="col">평가 조건 및 해석</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">비교 대상</th><td>발표에서 보고한 초기 버전, 개선 1차 및 개선 2차 보고서 벤치마크 점수</td></tr>
+                    <tr><th scope="row">점수 기준</th><td>핵심 항목 62점 만점. 보조 항목 포함 점수는 78점 만점으로 별도 표시</td></tr>
+                    <tr><th scope="row">핵심 점수 계산</th><td>초기 15.5 ÷ 62 × 100 = 25.0%, 개선 2차 38 ÷ 62 × 100 ≈ 61.3%</td></tr>
+                    <tr><th scope="row">비교 범위</th><td>발표 점수표의 대상 기업·반복 횟수는 이 페이지에서 확인되지 않아 단정하지 않음</td></tr>
+                    <tr><th scope="row">해석 주의</th><td>여러 시스템 변경이 함께 반영되어 Guard 단독 개선 효과로 볼 수 없음</td></tr>
+                </tbody>
+            </table></div>
+            <p className={styles.researchCaption}>발표의 버전별 점수 비교와 아래 공통 완주 7개 기업의 비용·품질 비교는 서로 다른 평가입니다.</p>
             <External href="https://github.com/moon-light-6/JJAIYA/blob/main/evaluation/report_bench/README.md">보고서 과제 벤치마크 및 정성 채점 규칙</External>
             <figure className={styles.scoreChart}>
                 <figcaption>벤치마크 점수율 비교 (%, 0–100%)</figcaption>
@@ -720,9 +780,11 @@ function Evaluation() {
                 <h3>공시 원문 검증 사례</h3>
                 <p>공시 원문과 보고서의 증감 방향을 대조해 매출액 증감률의 부호를 4.69%에서 −4.69%로 바로잡은 사례입니다. (최종 발표자료 29p)</p>
             </div>
+            </div>
 
             {/* 별도의 토큰 상한 및 코드 조건 비교 */}
-            <h3 className={styles.sectionTitle}>Cost & Quality · 비용과 품질의 절충점</h3>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Cost & Quality · 비용과 품질의 절충점</h3>
             <div className={styles.tableWrap}>
                 <table>
                     <thead>
@@ -755,9 +817,11 @@ function Evaluation() {
             <p className={styles.evaluationNote}>차트는 서로 다른 단위와 축을 사용합니다. 토큰 감소는 실제 청구 금액 감소나 품질 개선을 뜻하지 않습니다.</p>
             <External href={reportPdf('JJAIYA_03_Office_성능검증.pdf')}>Office 성능 검증 보고서 (PDF)</External>
             <External href={jjaiya.benchmarkSource}>벤치마크 원본 비교 문서</External>
+            </div>
 
             {/* 연구 한계와 향후 발전 방향 */}
-            <h3 className={styles.sectionTitle}>Limitations · 연구의 한계</h3>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Limitations · 연구의 한계</h3>
             <div className={`${styles.featureGrid} ${styles.overviewCards}`}>
                 {limits.map(item => (
                     <article key={item.title}>
@@ -766,16 +830,21 @@ function Evaluation() {
                     </article>
                 ))}
             </div>
+            </div>
 
-            <h3 className={styles.sectionTitle}>Future Work · 향후 발전 과제</h3>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>Future Work · 향후 발전 과제</h3>
             <ul className={styles.overviewGoals}>
                 <li>동일한 데이터와 모델 조건에서 Guard 적용 유무를 비교하는 통제 실험 수행</li>
                 <li>오류 탐지율, 수정 성공률, 실행 완주율 및 비용 지표 정량화</li>
                 <li>다양한 기업과 업무 환경에서 반복 실험을 확대해 적용 범위 평가</li>
                 <li>비용과 결과 품질을 함께 고려한 조사 범위 및 토큰 사용량 최적화</li>
             </ul>
-            <h3 className={styles.sectionTitle}>연구 결론</h3>
+            </div>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>연구 결론</h3>
             <p className={styles.evaluationText}>가상사회 실험에서 협력 의사와 실제 행동의 차이, 조직 내 정보 오류와 오류 전파를 관찰했습니다. 이를 바탕으로 독립 검증과 실행 복구 구조를 재무 분석 업무에 적용했습니다. 시스템 개선 과정에서 벤치마크 점수가 상승했으며, 낮은 토큰 상한 조건에서는 정성 점수가 낮게 나타났습니다. 개별 설계 요소의 효과는 추가 통제 실험이 필요합니다.</p>
+            </div>
         </div>
     )
 }
@@ -792,7 +861,8 @@ function Resources() {
 
     return (
         <>
-            <h3 className={styles.sectionTitle}>프로젝트 자료</h3>
+            <div className={styles.detailBlock}>
+                <h3 className={styles.sectionTitle}>프로젝트 자료</h3>
             <div className={styles.resources}>
                 {resources.map(({ title, description, icon: Icon, href, action }) => (
                     <article key={title}>
@@ -805,8 +875,15 @@ function Resources() {
                     </article>
                 ))}
             </div>
+            </div>
         </>
     )
+}
+
+// 질문 카드에서 같은 페이지의 연구 단계로 이동
+function scrollToResearchStage(id: string) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
 }
 
 function scrollToSection(id: SectionId) {
@@ -816,6 +893,7 @@ function scrollToSection(id: SectionId) {
 
 export default function JJAIYADetail() {
     const [params] = useSearchParams()
+    const requestedCase = params.get('case')
     const requestedTab = params.get('tab')
     // 기존 주요 구현 링크는 개인 기여도로 연결
     const requestedSection = requestedTab === 'implementation' ? 'my-contribution' : requestedTab
@@ -824,16 +902,20 @@ export default function JJAIYADetail() {
 
     // Keep old direct links such as ?tab=resources working without a tab UI.
     useEffect(() => {
+        if (requestedCase && ['guard', 'resume', 'logs'].includes(requestedCase)) {
+            const frame = window.requestAnimationFrame(() => document.getElementById('case-' + requestedCase)?.scrollIntoView({ block: 'start' }))
+            return () => window.cancelAnimationFrame(frame)
+        }
         const section = sections.find(item => item.id === requestedSection)
         if (!section) return
         const frame = window.requestAnimationFrame(() => scrollToSection(section.id))
         return () => window.cancelAnimationFrame(frame)
-    }, [requestedSection])
+    }, [requestedSection, requestedCase])
 
     return (
         <article className={`${styles.page} ${theme.theme}`}>
             <div className={styles.hero}>
-                <div className={styles.heroInner}>
+                <div className={`${styles.heroInner} w1600`}>
                     <Link
                         to="/"
                         state={{ scrollTo: 'jjaiya' }}
@@ -914,6 +996,9 @@ export default function JJAIYADetail() {
                 </div>
             </div>
 
+            <nav className={theme.sectionNav} aria-label="상세 페이지 목차">
+                {sections.map(section => <button key={section.id} type="button" onClick={() => scrollToSection(section.id)}>{section.label.split(' · ')[1]}</button>)}
+            </nav>
             <div className={styles.document}>
                 {sections.map(section => {
                     const Content = panels[section.id]
@@ -925,13 +1010,16 @@ export default function JJAIYADetail() {
                             className={styles.documentSection}
                             aria-labelledby={`heading-${section.id}`}
                         >
+                            <div className={`w1600 ${theme.documentSection}`} data-section={section.id}>
                             <h2
                                 id={`heading-${section.id}`}
                                 className={styles.detailTitle}
                             >
-                                {section.label}
+                                <span className={theme.sectionEnglish}>{section.label.split(' · ')[0]}</span>
+                                <span>{section.label.split(' · ')[1]}</span>
                             </h2>
-                            <Content />
+                            <div className={theme.sectionContent}><Content /></div>
+                            </div>
                         </section>
                     )
                 })}

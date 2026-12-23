@@ -36,7 +36,7 @@ function Reveal({ children, className }: { children: React.ReactNode; className?
 function Profile() {
     return (
         <section id="about" className={styles.profile}>
-            <div className={styles.profileInner}>
+            <div className={`${styles.profileInner} w1600`}>
                 {/* 왼쪽: 프로필 사진과 자기소개 */}
                 <Reveal className={styles.profileLeft}>
                     <div className={styles.portrait}>
@@ -350,8 +350,31 @@ function ProjectPreview({ project, index }: { project: PortfolioProject; index: 
     )
 }
 
+// 메인 프로젝트 요약
+function CompactProjects() {
+    const items = [
+        { id: 'jjaiya', title: 'JJAIYA', category: 'AI AGENT / LLM RESEARCH', description: '멀티 에이전트 협업 오류를 분석하고 독립 검증과 장애 복구를 재무 분석 업무에 적용한 연구', meta: '2026.11 – 2026.12 · 6인 팀 · 팀장 / 시스템 개선 / 프론트엔드', tech: ['Python', 'LangChain', 'LangGraph', 'FastAPI', 'PostgreSQL', 'ChromaDB'], problems: [['협업 과정의 오류', '독립 검증 및 재검증 흐름 설계', 'guard'], ['실행 중단', '체크포인트 기반 복구 기능 구현', 'resume'], ['실험 기록 관리', '실행 로그 분석과 결과 시트 자동 연동', 'logs']], metrics: [['117건', '협업 오류 사례 분석'], ['25% → 61.3%', '재무 분석 핵심 문항 점수']], note: '팀 연구 결과 · 평가 조건은 상세 페이지 참조', image: jjaiya.screenshot, repo: 'https://github.com/moon-light-6/JJAIYA' },
+        { id: 'for-mate', title: 'For Mate', category: 'COMPUTER VISION / IMAGE RETRIEVAL', description: '동물 이미지의 개체별 특징을 활용해 실종·발견 동물의 유사 후보를 찾는 서비스', meta: '2026.08 – 2026.09 · 6인 팀 · CV 서빙 연동 / 매칭 백엔드 / 프론트엔드', tech: ['Python', 'PyTorch', 'DINOv2', 'FastAPI', 'PostgreSQL', 'pgvector', 'React'], problems: [['임베딩 공간 혼용', '모델 버전과 종별 벡터 공간 분리', 'embedding'], ['후보 순위 정리', '여러 사진의 후보 집계 및 순위 후처리', 'ranking'], ['매칭 대상 누락', '발견 제보 임베딩 및 알림 연동', 'found']], metrics: [['91.6%', '개 Recall@5'], ['82.8%', '고양이 Recall@5']], note: '팀 모델 평가 · 종별 정답 383개체와 방해 이미지 3,000장', image: forMate.cover, repo: 'https://github.com/team-formate/for_mate' },
+    ]
+    return <section id="projects" className={styles.compactProjects}><div className={`${styles.compactInner} w1600`}>
+        <h2>Projects</h2>{items.map(item => <article key={item.id} id={item.id} className={item.id === 'jjaiya' ? styles.compactCard : `${styles.compactCard} ${styles.compactGreen}`}>
+            <div><p className={styles.compactCategory}>{item.category}</p><h3>{item.title}</h3><p>{item.description}</p><p className={styles.compactMeta}>{item.meta}</p><ul className={styles.compactTags}>{item.tech.map(t => <li key={t}>{t}</li>)}</ul><h4>핵심 문제 해결</h4><ul className={styles.compactProblems}>{item.problems.map(([problem, solution, target]) => <li key={problem}><Link to={`/projects/${item.id}?case=${target}`} aria-label={`${problem} 상세 보기`}><strong>{problem}</strong><span>{solution}</span><span className={styles.compactArrow} aria-hidden="true">↗</span></Link></li>)}</ul><div className={styles.compactResults}><h4>팀 연구 성과</h4><div className={styles.compactMetrics}>{item.metrics.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div><p className={styles.compactNote}>{item.note}</p></div></div>
+            <div className={styles.compactVisual}><div className={`${styles.monitor} ${styles.compactMonitor}`}><img className={styles.monitorFrame} src={oldAssets + '/mockup-pc.png'} alt="" /><div className={`${styles.monitorScreen} ${styles.compactMonitorScreen}`}>{item.image ? <img src={item.image} alt={`${item.title} 구현 화면`} /> : <span>서비스 화면 추가 예정</span>}</div></div></div>
+            <div className={styles.compactLinks}><Link to={`/projects/${item.id}`}>프로젝트 상세보기 ↗</Link><a href={item.repo} target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        </article>)}
+    </div></section>
+}
+
+// 기술 스택은 프로젝트 경험 및 GitHub 프로필 기준
+function CompactSkills() {
+    const groups = [['AI / Computer Vision', 'PyTorch · OpenCV · YOLO · DINOv2 · scikit-learn'], ['LLM / AI Agent', 'LangChain · LangGraph'], ['Web', 'HTML · CSS · JavaScript · TypeScript · React · Vite · FastAPI · Node.js · Express'], ['Database', 'PostgreSQL · pgvector · MongoDB · SQLite · ChromaDB'], ['Tools', 'Git · GitHub · Figma']]
+    return <section id="skills" className={styles.compactSkills}><div className={`${styles.compactInner} w1600`}><h2>Skills</h2><p>주요 기술</p><div className={styles.compactTags}>{['Python', 'PyTorch', 'OpenCV', 'YOLO', 'FastAPI', 'React'].map(t => <span key={t}>{t}</span>)}</div>{groups.map(([name, list]) => <div className={styles.compactSkillRow} key={name}><strong>{name}</strong><span>{list}</span></div>)}</div></section>
+}
+
 // 메인 페이지: 커버, 프로필, 프로젝트 목록 및 마무리 화면
 function Home() {
+    void ProjectPreview
+    void projects
     const location = useLocation()
 
     // 내부 링크로 이동할 때 지정된 섹션까지 스크롤
@@ -372,26 +395,9 @@ function Home() {
             {/* Hero: 메인 커버와 헤드라인 */}
             <PortfolioCover />
 
-            {/* About: 프로필 및 이력 */}
+            <CompactProjects />
+            <CompactSkills />
             <Profile />
-
-            {/* Main Projects: 주요 프로젝트 목록 */}
-            <section id="projects" aria-label="Main Projects">
-                {projects.map((project, index) => (
-                    <ProjectPreview key={project.id} project={project} index={index} />
-                ))}
-            </section>
-
-            {/* Dev Log: 기술 블로그 소개 */}
-            <section id="dev-log" className={styles.devLogSection}>
-                <Reveal className={styles.devLogInner}>
-                    <div className={styles.devLog}>
-                        <h2>Dev Log</h2>
-                        <p>학습 과정과 개발 경험을 기술 블로그에 기록합니다.</p>
-                        <a href={blog} target="_blank" rel="noreferrer">Visit Blog <ArrowUpRight /></a>
-                    </div>
-                </Reveal>
-            </section>
 
             {/* Contact: 페이지 마지막 인사와 연락처 링크 */}
             <PortfolioContact />

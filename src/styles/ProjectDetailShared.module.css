@@ -1,3 +1,23 @@
+/* 내용 단락: 제목·본문·표·출처를 하나로 묶고 단락 간 간격을 통일 */
+.detailBlock {
+    display: flow-root;
+    min-width: 0;
+}
+
+.detailBlock:not(:first-child) {
+    margin-top: 60px;
+}
+
+.documentSection .detailBlock > :last-child {
+    margin-bottom: 0;
+    margin-top:0;
+}
+
+.detailBlock > .sectionTitle,
+.researchStage .detailBlock > h4 {
+    margin-top: 0;
+}
+
 /* 프로젝트 상세 공통 레이아웃 */
 .page {
     --ink: #2c2927;
@@ -15,7 +35,6 @@
 }
 
 .heroInner {
-    width: min(100% - clamp(40px,9vw,150px), 1280px);
     margin: auto;
 }
 
@@ -413,7 +432,7 @@
 .sectionTitle {
     font-size: 25px;
     font-weight: 700;
-    margin: 44px 0 18px;
+    margin: 65px 0 15px;
 }
 
 .workflow {
@@ -775,7 +794,7 @@
     .troubleshootingCase {
         grid-template-columns: 1fr;
         gap: 18px;
-        padding: 28px 0;
+        padding: 48px 0;
     }
 
     .troubleshootingCase dl > div {
@@ -1036,7 +1055,7 @@
 .documentSection {
     box-sizing: border-box;
     padding-block: clamp(48px,7vw,96px);
-    padding-inline: max(clamp(20px, 4.5vw, 75px), calc((100% - 1100px) / 2));
+    padding-inline: 0;
     scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
@@ -1507,7 +1526,7 @@
 }
 
 .researchTableWrap {
-    margin: 22px 0;
+    margin: 22px 0 10px;
     overflow-x: auto;
 }
 
@@ -1537,7 +1556,8 @@
 }
 
 /* 배경이 적용된 연구 과정: 표와 인사이트 컬러 */
-.documentSection:nth-child(even) .researchTimeline .researchTable thead {
+.documentSection:nth-child(even) .researchTable thead,
+.documentSection:nth-child(even) .tableWrap thead {
     background: var(--table-head-strong);
 }
 
