@@ -1,14 +1,20 @@
+// 실제 화면: Vite의 배포 base 경로를 사용합니다.
+const screenshots = import.meta.env.BASE_URL + 'images/ForMate/'
+
 // For Mate 팀 연구와 개인 구현 내용을 구분해 관리
 export const forMate = {
     repository: 'https://github.com/team-formate/for_mate',
-    // public 폴더에 파일을 넣은 뒤 경로를 지정
-    cover: null as string | null,
+    // 대표 화면은 AI 매칭 후보 결과를 사용합니다.
+    cover: screenshots + 'slide06.jpg',
     presentation: null as string | null,
     screens: [
-        { title: '실종 공고 등록', description: '사진과 실종 정보를 입력하는 화면', path: null as string | null },
-        { title: '발견 제보', description: '발견 위치와 사진을 등록하는 화면', path: null as string | null },
-        { title: 'AI 매칭 후보', description: '유사도 순위와 후보별 사진을 비교하는 화면', path: null as string | null },
-        { title: '매칭 알림', description: '새로운 후보 알림과 매칭 이력을 확인하는 화면', path: null as string | null },
+        { title: '서비스 메인', description: '실종동물 찾기 및 발견 제보 서비스', path: screenshots + 'slide01.jpg' },
+        { title: '실종 공고 등록', description: '여러 사진과 동물 정보를 입력하는 화면', path: screenshots + 'slide02.jpg' },
+        { title: '보호동물 조회', description: '공공데이터에서 보호동물을 조회하는 화면', path: screenshots + 'slide03.jpg' },
+        { title: '발견 제보 상세', description: '발견 사진과 위치, 동물 정보를 확인하는 화면', path: screenshots + 'slide04.jpg' },
+        { title: 'AI 매칭 요청', description: '등록한 실종동물을 선택하고 검색을 요청하는 화면', path: screenshots + 'slide05.jpg' },
+        { title: 'AI 매칭 결과', description: '이미지 유사도와 후보 순위를 비교하는 화면', path: screenshots + 'slide06.jpg' },
+        { title: '매칭 결과 관리', description: '마이페이지에서 매칭된 후보를 다시 확인하는 화면', path: screenshots + 'slide07.jpg' },
     ],
     questions: [
         { title: '같은 개체를 찾을 수 있을까?', text: '품종이 비슷한 동물 사이에서 개체별 시각 특징을 구분하는 방법을 탐색했습니다.' },

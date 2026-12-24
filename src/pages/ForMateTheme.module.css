@@ -1,4 +1,4 @@
-/* 프로젝트 색상 */
+/* For Mate: 공용 상세 레이아웃의 프로젝트별 녹색 팔레트 */
 .theme {
     --table-head-strong: #c4ddc2;
     --accent: #367633;
@@ -9,4 +9,1435 @@
     --border: #c3dcc2;
     --muted: #5e815c;
     --on-dark: #b9e0b7;
+    --detail-background: #f1f7f0;
+    --detail-background-alt: #f7faf6;
+    --detail-guard-background: #e8f3e5;
+    --detail-tag-background: #e4eee0;
+    --detail-connector: #84a97b;
+    --detail-connector-alt: #75986f;
+    --detail-border: #cdddc8;
+    --detail-card-border: #d6e2d2;
+    --detail-tag: #477f40;
+    --detail-caption-accent: #487744;
+    --detail-heading-accent: #3d713b;
+    --detail-on-dark: #b3dcaa;
+    --detail-on-dark-strong: #c5e5b7;
+    --detail-dark: #25332a;
+}
+
+/* 공용 페이지 목차 및 섹션 제목 */
+.sectionNav {
+    position: sticky;
+    top: var(--header-height, 80px);
+    z-index: 20;
+    display: flex;
+    overflow-x: auto;
+    padding: 15px max(3%, calc((100% - 1600px) / 2));
+    background: #fff;
+    white-space: nowrap;
+}
+
+.sectionNav button {
+    color: #4c554b;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-weight: 600;
+}
+
+.sectionNav button:hover,
+.sectionNav button:focus-visible {
+    color: var(--accent);
+}
+
+.theme.theme .sectionNumber {
+    border-color: #93b68a;
+    color: var(--accent);
+}
+
+.sectionContent {
+    width: 100%;
+    min-width: 0;
+}
+
+.theme .introRule {
+    background: var(--detail-connector);
+}
+
+.theme .stackHeading {
+    color: var(--detail-heading-accent);
+}
+
+.theme .techTags span:not([class]) {
+    border-color: var(--detail-border);
+}
+
+.stackGroups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 36px;
+}
+
+/* 대표 서비스의 구성 개념도 — 시연 이미지와 명확히 구분 */
+.serviceFlow,
+.compactFlow {
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+    background: var(--detail-background);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-lg);
+    padding: clamp(22px, 3vw, 40px);
+}
+
+.compactFlow {
+    background: #283a2d;
+    border-color: #536a51;
+    color: #fff;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--detail-radius-md);
+}
+
+.serviceFlowHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.serviceFlowHeader > strong {
+    font-size: clamp(20px, 2.2vw, 31px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--accent);
+}
+
+.serviceFlowHeader > span {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.compactFlow .serviceFlowHeader > strong,
+.compactFlow .serviceFlowHeader > span {
+    color: var(--detail-on-dark-strong);
+}
+
+.serviceSteps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 27px;
+}
+
+.serviceStep {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-sm);
+    color: var(--accent);
+    padding: 20px 16px;
+}
+
+.serviceStep b {
+    color: #263629;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+.serviceStep p {
+    margin-top: 5px;
+    color: #5b685a;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.serviceArrow {
+    position: absolute;
+    right: -25px;
+    top: 50%;
+    width: 21px;
+    transform: translateY(-50%);
+    color: var(--detail-connector);
+}
+
+.compactFlow .serviceSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.compactFlow .serviceStep {
+    background: #34493a;
+    border-color: #4b6650;
+    border-radius: var(--detail-radius-sm);
+    color: var(--detail-on-dark);
+    gap: 7px;
+    padding: 13px;
+}
+
+.compactFlow .serviceStep b {
+    color: #fff;
+    font-size: 14px;
+}
+
+.compactFlow .serviceStep p {
+    color: #d2decf;
+    font-size: 12px;
+}
+
+.compactFlow .serviceArrow {
+    display: none;
+}
+
+.serviceFlow figcaption,
+.compactFlow figcaption {
+    font-size: 12px;
+    text-align: right;
+    color: var(--muted);
+}
+
+.compactFlow figcaption {
+    color: #b3c6ae;
+}
+
+/* 02. 연구 질문 자동 흐름과 그라데이션 */
+.theme .overview .questionPanel h3 {
+    color: #203326;
+}
+
+.theme .overview .questionPanel p {
+    color: #4a5b4a;
+}
+
+.theme .floatingQuestion {
+    border-color: var(--detail-card-border);
+}
+
+.theme .floatingQuestion strong {
+    color: #263629;
+}
+
+.questionConnector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 70px;
+    color: var(--accent);
+}
+
+.questionConnector span {
+    width: 1px;
+    flex: 1;
+    background: linear-gradient(#c7ddc0, #65945d);
+}
+
+.researchAnswer {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    min-height: 190px;
+    width: 100%;
+    overflow: hidden;
+    padding: 35px 15px 45px;
+}
+
+.answerGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, 920px);
+    height: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, #8dc98765 0%, #b3d8ab43 35%, #d5e9d519 55%, transparent 76%);
+    pointer-events: none;
+}
+
+.answerCopy {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    display: grid;
+    gap: 8px;
+}
+
+.theme .overview .answerCopy p {
+    color: var(--accent);
+    font-weight: 750;
+    font-size: 15px;
+}
+
+.answerCopy h4 {
+    color: #223c26;
+    font-size: clamp(23px, 2.8vw, 36px);
+    line-height: 1.42;
+    font-weight: 750;
+    word-break: keep-all;
+}
+
+.demoShowcase {
+    display: grid;
+    gap: 22px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.centerHeading {
+    text-align: center;
+    display: grid;
+    gap: 7px;
+}
+
+.centerHeading h3 {
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.centerHeading p,
+.scopeNote {
+    font-size: 15px;
+    color: #566351;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+.scopeNote {
+    display: block;
+    font-size: 14px;
+}
+
+/* 03. 연구 과정 및 확장 상세 */
+.researchFlow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    padding: clamp(22px, 3vw, 36px);
+    background: var(--detail-background);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-lg);
+}
+
+.researchFlowItem {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-sm);
+    background: #fff;
+    line-height: 1.4;
+}
+
+.researchFlowItem:last-child {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.researchFlowItem > span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e7f1e4;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.researchFlowItem svg {
+    position: absolute;
+    right: -25px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--detail-connector);
+}
+
+.stageCards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 21px;
+}
+
+.stageCards article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 19px 0 0;
+    border-top: 2px solid var(--detail-border);
+}
+
+.stageCards article.selected {
+    border-color: var(--accent);
+}
+
+.stepTag {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: var(--detail-radius-sm);
+    background: var(--detail-tag-background);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.stageCards h4,
+.innerBlock h4,
+.architectureBlock h3 {
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.stageCards p {
+    font-size: 16px;
+    color: #4d594a;
+    line-height: 1.6;
+}
+
+.stageCards button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    width: 100%;
+    gap: 10px;
+    background: white;
+    padding: 10px 12px;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-sm);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.stageCards button:hover,
+.stageCards button[aria-expanded='true'] {
+    background: var(--detail-tag-background);
+}
+
+.stageDetail {
+    display: grid;
+    grid-template-columns: minmax(170px, 0.25fr) minmax(0, 1fr);
+    gap: 32px;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-lg);
+    background: #fff;
+    padding: clamp(22px, 3vw, 40px);
+    scroll-margin-top: var(--detail-anchor-offset);
+}
+
+.stageDetail[hidden] {
+    display: none;
+}
+
+.stageDetailHeading,
+.stageBody,
+.innerBlock {
+    display: grid;
+    gap: 15px;
+    align-content: start;
+    min-width: 0;
+}
+
+.stageBody {
+    gap: 25px;
+}
+
+.stageDetailHeading h3 {
+    font-size: 23px;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+.stageDetailHeading p,
+.stageBody p,
+.innerBlock p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #4f594d;
+    word-break: keep-all;
+}
+
+.bulletList {
+    display: grid;
+    gap: 8px;
+    padding-left: 21px;
+    list-style: disc;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #435340;
+}
+
+.insightBox {
+    display: grid;
+    gap: 9px;
+    background: var(--detail-background);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-md);
+    padding: 20px;
+}
+
+.insightBox h4 {
+    color: var(--accent);
+    font-weight: 750;
+    font-size: 18px;
+}
+
+/* 04. 시스템 구조, 매칭 경로와 데이터 역할 */
+.architectureContent,
+.contributionContent {
+    display: grid;
+    gap: 24px;
+}
+
+.architectureBlock {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+    padding: clamp(23px, 3.5vw, 43px);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-lg);
+    background: var(--detail-background-alt);
+}
+
+.architectureBlock > p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #53624f;
+}
+
+.systemDiagram {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0;
+    padding: clamp(20px, 3vw, 38px);
+    background: #fff;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-md);
+}
+
+.clientNode,
+.serverNode,
+.systemNode {
+    width: min(100%, 420px);
+    display: grid;
+    gap: 6px;
+    text-align: center;
+    padding: 18px 22px;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-sm);
+    background: var(--detail-background);
+}
+
+.serverNode {
+    color: #fff;
+    background: #386f3b;
+    border-color: #386f3b;
+}
+
+.clientNode > span,
+.systemNode > span,
+.serverNode > span {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.clientNode strong,
+.serverNode strong,
+.systemNode strong {
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.clientNode p,
+.serverNode p,
+.systemNode p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.serverNode > span {
+    color: #d6eed0;
+}
+
+.verticalLine {
+    height: 32px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+}
+
+.branchLine {
+    position: relative;
+    width: min(50%, 460px);
+    height: 34px;
+    border-bottom: 1px solid var(--detail-connector);
+}
+
+.branchLine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--detail-connector);
+}
+
+.systemBranches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 920px);
+    gap: 26px;
+    padding-top: 20px;
+}
+
+.systemBranches::before,
+.systemBranches::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    height: 20px;
+    width: 1px;
+    background: var(--detail-connector);
+}
+
+.systemBranches::before {
+    left: 25%;
+}
+.systemBranches::after {
+    left: 75%;
+}
+
+.systemNode {
+    width: 100%;
+}
+
+.systemNote {
+    margin-top: 22px;
+    text-align: center;
+    color: #53654f;
+    font-size: 14px;
+}
+
+.workflowGrid,
+.rankGrid,
+.limitGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.workflowGrid article,
+.rankGrid article,
+.limitGrid article {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-md);
+}
+
+.workflowGrid h4,
+.rankGrid h4,
+.limitGrid h5 {
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.workflowGrid p,
+.rankGrid p,
+.limitGrid p {
+    font-size: 15px;
+    color: #4f5a4b;
+    line-height: 1.6;
+}
+
+.workflowGrid ol {
+    display: grid;
+    gap: 7px;
+    padding-left: 21px;
+    list-style: decimal;
+    color: #365d36;
+    font-size: 15px;
+}
+
+.rankGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.formula {
+    display: grid;
+    gap: 10px;
+    padding: clamp(18px, 2.5vw, 32px);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-md);
+    background: #e6f0e2;
+    line-height: 1.65;
+    word-break: keep-all;
+    color: #365236;
+}
+
+.formula > span {
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--accent);
+}
+
+.formula strong {
+    font-size: clamp(19px, 2vw, 27px);
+}
+
+.formula p {
+    font-size: 15px;
+}
+
+.dataLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) 45px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+}
+
+.storeList {
+    display: grid;
+    gap: 12px;
+}
+
+.storeList article {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 17px;
+    align-items: start;
+    padding: 19px;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-md);
+    background: #fff;
+}
+
+.storeLogo {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    background: var(--detail-background);
+    border-radius: var(--detail-radius-sm);
+    color: var(--accent);
+}
+
+.storeLogo img {
+    width: 33px;
+    height: 33px;
+    object-fit: contain;
+}
+
+.storeList h4 {
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+.storeList p,
+.dataOutcome p {
+    margin-top: 9px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4f5d4c;
+}
+
+.dataArrow {
+    display: grid;
+    justify-items: center;
+    color: var(--accent);
+}
+
+.dataOutcome {
+    padding: 22px;
+}
+
+.dataOutcome h4 {
+    font-size: clamp(23px, 2.6vw, 38px);
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+/* 05. 개인 기여 */
+.contributionSet {
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-lg);
+    padding: clamp(22px, 3vw, 34px);
+    background: #fff;
+}
+
+.contributionSet h3 {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid var(--detail-border);
+    padding: 0 0 19px;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.personIcon {
+    display: grid;
+    place-items: center;
+    width: 41px;
+    height: 41px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--accent);
+    color: #fff;
+}
+
+.contributionSet dl > div {
+    display: grid;
+    grid-template-columns: minmax(160px, 24%) minmax(0, 1fr);
+    gap: 24px;
+    padding: 23px 0;
+    border-bottom: 1px solid var(--detail-border);
+}
+
+.contributionSet dl > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.contributionSet dt {
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.contributionSet dd {
+    display: grid;
+    gap: 9px;
+}
+
+.contributionSet dd > strong {
+    font-size: clamp(19px, 1.75vw, 23px);
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.contributionSet dd > p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #4f594e;
+}
+
+.linkGroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 18px;
+    font-size: 13px;
+}
+
+/* 06. 공용 문제 해결 카드의 녹색 테마 */
+.theme .problemPair .problemCard {
+    background: #f1f3ef;
+    border-color: #dce4d8;
+}
+
+.theme .problemPair .solutionCard {
+    border-color: var(--detail-border);
+}
+
+.theme .problemPair .problemArrow,
+.theme .problemPair p strong {
+    color: var(--accent);
+}
+
+/* 07. 결과 및 근거 */
+.metricGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.metricGrid article {
+    display: grid;
+    gap: 13px;
+    align-content: start;
+    min-width: 0;
+    padding: clamp(20px, 2.8vw, 28px);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-md);
+    background: #fff;
+}
+
+.metricGrid article > span,
+.galleryCard > div > span {
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    font-weight: 750;
+}
+
+.metricGrid h4 {
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.metricBarBlock {
+    display: grid;
+    gap: 7px;
+}
+
+.metricBarBlock > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.metricBarBlock b {
+    font-size: 15px;
+}
+
+.metricBarBlock strong {
+    color: var(--accent);
+    font-size: clamp(24px, 2.2vw, 35px);
+    letter-spacing: -0.035em;
+    font-weight: 800;
+}
+
+.metricTrack {
+    height: 11px;
+    background: #edf2eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.metricTrack span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #437d43;
+}
+
+.metricTrack span.catBar {
+    background: #88b980;
+}
+
+.galleryCard {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 25px;
+    padding: clamp(22px, 3vw, 34px);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-lg);
+    background: var(--detail-background);
+}
+
+.galleryCard h4 {
+    font-weight: 750;
+    font-size: 22px;
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+.galleryCard p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4e5f4b;
+}
+
+.galleryStats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.galleryStats > div {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    background: #fff;
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-sm);
+    padding: 15px;
+    min-width: 0;
+}
+
+.galleryStats strong {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: clamp(17px, 1.75vw, 23px);
+    font-weight: 750;
+    color: var(--accent);
+}
+
+.galleryStats small {
+    font-size: 12px;
+    color: #64725f;
+}
+
+.evidenceDetails {
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-lg);
+    background: #fff;
+    overflow: hidden;
+    padding: 0 clamp(18px, 2.5vw, 32px);
+}
+
+.evidenceDetails summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 19px 0;
+    color: var(--accent);
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.evidenceDetails summary::-webkit-details-marker {
+    display: none;
+}
+
+.evidenceDetails[open] summary svg {
+    transform: rotate(180deg);
+}
+
+.evidenceBody {
+    display: grid;
+    gap: 27px;
+    border-top: 1px solid var(--detail-border);
+    padding: 26px 0;
+}
+
+/* 최종 결론과 실제 기능은 하나의 다크 영역으로 연결 */
+.researchFindings {
+    width: 100%;
+    margin-top: clamp(42px, 6vw, 88px);
+    padding: clamp(52px, 6vw, 88px) 0;
+    background: var(--detail-dark);
+    color: #fff;
+    overflow: hidden;
+}
+
+.findingsHeader {
+    display: grid;
+    gap: 12px;
+    text-align: center;
+    margin: 0 auto 32px;
+}
+
+.findingsHeader > span,
+.findingsGrid article > span {
+    color: var(--detail-on-dark);
+    font-weight: 750;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+}
+
+.findingsHeader p,
+.findingsGrid p {
+    color: #e0e8dd;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.findingsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.findingsGrid article {
+    display: grid;
+    gap: 11px;
+    align-content: start;
+    padding-top: 18px;
+    border-top: 1px solid #92b28b;
+    min-width: 0;
+}
+
+.findingsGrid h4 {
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 750;
+    color: #fff;
+}
+
+.findingsCaveat {
+    font-size: 14px;
+    margin-top: 22px;
+    color: #c5d2c1;
+}
+
+.theme .conclusionBridge {
+    color: var(--detail-on-dark-strong);
+}
+
+.theme .conclusionBridge svg:nth-child(3) {
+    filter: drop-shadow(0 0 9px #a8d09d77);
+}
+
+.findingsConclusion {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 3.5vw, 50px) 12px;
+    text-align: center;
+}
+
+.findingsConclusion::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, 900px);
+    height: 100%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, #a8d09d2b, #a8d09d11 40%, transparent 75%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.findingsConclusion h3 {
+    max-width: 1120px;
+    color: #fff;
+    font-size: clamp(25px, 3.3vw, 44px);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+}
+
+.theme .findingsConclusion h3 em {
+    color: var(--detail-on-dark-strong);
+}
+
+.finalGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.7vw, 24px);
+}
+
+.finalCard {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    padding: clamp(21px, 2.4vw, 34px);
+    background: #304035;
+    border: 1px solid #4e6850;
+    border-radius: var(--detail-radius-lg);
+}
+
+.finalMain {
+    grid-row: span 2;
+    padding: 16px;
+}
+
+.finalMain > div {
+    padding: 0 8px 8px;
+}
+
+.finalCard > div {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+}
+
+.finalCard > div > span {
+    justify-self: start;
+    font-size: 12px;
+    font-weight: 750;
+    color: var(--detail-on-dark-strong);
+    background: #3b513d;
+    border: 1px solid #688765;
+    border-radius: var(--detail-radius-sm);
+    padding: 5px 11px;
+}
+
+.finalCard h4 {
+    font-size: clamp(19px, 1.7vw, 24px);
+    font-weight: 750;
+    line-height: 1.4;
+    color: #fff;
+}
+
+.finalCard p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #d8e4d4;
+}
+
+/* 실제 서비스 화면: 브라우저 UI를 숨기고 필요한 기능 영역만 확대 */
+.screenshot {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 2.19;
+    overflow: hidden;
+    background: #f7f8f1;
+}
+
+.screenshot.screenshot > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+.heroScreenshot {
+    border: 1px solid #536a51;
+    border-radius: var(--detail-radius-lg);
+}
+
+.mainPreview,
+.featurePreview,
+.embeddingPreview {
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--detail-radius-md);
+}
+
+.mainPreview {
+    border: 1px solid #536a51;
+    border-radius: var(--detail-radius-md);
+}
+
+.featurePreview,
+.embeddingPreview {
+    aspect-ratio: 2.15;
+    background: #f7f8f1;
+}
+
+.featurePreview {
+    display: grid;
+    place-items: center;
+}
+
+.embeddingPreview {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr) 12px minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 8px 24px;
+    color: #315e36;
+}
+
+.embeddingPreview > div {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    min-width: 0;
+    text-align: center;
+}
+
+.embeddingPreview > div svg {
+    width: clamp(16px, 2vw, 25px);
+    height: auto;
+}
+
+.embeddingPreview > svg {
+    width: 12px;
+    height: auto;
+    color: #6c9165;
+}
+
+.embeddingPreview b {
+    font-size: clamp(10px, 0.85vw, 13px);
+    line-height: 1.25;
+}
+
+.embeddingPreview small,
+.embeddingPreview figcaption {
+    color: #54704f;
+    font-size: clamp(9px, 0.75vw, 11px);
+    line-height: 1.25;
+}
+
+.embeddingPreview figcaption {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+}
+
+.finalMain {
+    justify-content: center;
+}
+
+/* 반응형: 4단계 흐름, 데이터 다이어그램과 카드 */
+@media (max-width: 1000px) {
+    .sectionNav {
+        justify-content: flex-start !important;
+    }
+    .serviceSteps,
+    .researchFlow,
+    .stageCards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .serviceArrow,
+    .researchFlowItem svg {
+        display: none;
+    }
+    .finalGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .finalMain {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+    }
+    .galleryCard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .workflowGrid {
+        gap: 12px;
+    }
+    .dataLayout {
+        grid-template-columns: minmax(0, 1fr) 28px minmax(0, 0.9fr);
+        gap: 10px;
+    }
+    .storeList article {
+        grid-template-columns: 46px minmax(0, 1fr);
+        padding: 15px;
+        gap: 12px;
+    }
+    .storeLogo {
+        width: 46px;
+        height: 46px;
+    }
+}
+
+@media (max-width: 700px) {
+    .stackGroups,
+    .stageDetail,
+    .dataLayout,
+    .workflowGrid,
+    .rankGrid,
+    .metricGrid,
+    .limitGrid,
+    .findingsGrid,
+    .finalGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .stageDetail {
+        gap: 20px;
+    }
+    .dataArrow {
+        transform: rotate(90deg);
+    }
+    .dataOutcome {
+        padding: 10px 0;
+        text-align: center;
+    }
+    .storeList article {
+        grid-template-columns: 46px minmax(0, 1fr);
+    }
+    .contributionSet dl > div {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 20px 0;
+    }
+    .finalMain {
+        display: flex;
+        grid-column: auto;
+    }
+    .findingsConclusion h3 br,
+    .answerCopy h4 br {
+        display: none;
+    }
+    .systemDiagram {
+        padding: 18px;
+    }
+    .systemBranches {
+        gap: 10px;
+    }
+    .systemNode {
+        padding: 12px 9px;
+    }
+    .systemNode strong {
+        font-size: 15px;
+    }
+    .systemNode p {
+        font-size: 13px;
+    }
+    .researchAnswer {
+        min-height: 0;
+        padding: 28px 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .serviceStep {
+        padding: 12px 9px;
+    }
+    .researchFlow {
+        padding: 13px;
+        gap: 10px;
+    }
+    .researchFlowItem {
+        padding: 10px 7px;
+        gap: 6px;
+        font-size: 14px;
+    }
+    .stageCards {
+        gap: 12px;
+    }
+    .stageCards h4 {
+        font-size: 17px;
+    }
+    .stageCards p {
+        font-size: 14px;
+    }
+    .stageCards button {
+        font-size: 12px;
+        padding: 8px;
+    }
+    .galleryStats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .architectureBlock {
+        padding: 18px;
+    }
 }

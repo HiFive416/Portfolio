@@ -1,8 +1,10 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import styles from '../styles/ProjectSliderShared.module.css'
+import layout from '../styles/ProjectDetailLayout.module.css'
+import ForMateScreenshot from './ForMateScreenshot'
 
 type DemoSlide = {
-    src: string | null
+    src: string
     caption: string
 }
 
@@ -12,19 +14,33 @@ export default function ForMateMatchedSlider({ slides }: { slides: DemoSlide[] }
     const [skipTransition, setSkipTransition] = useState(false)
     const touchStart = useRef<number | null>(null)
     const total = slides.length
+    const [hovered, setHovered] = useState(false)
+    const [focusWithin, setFocusWithin] = useState(false)
+    const [autoPlay, setAutoPlay] = useState(true)
+    const paused = hovered || focusWithin || !autoPlay
+
+    // 자동 슬라이드: 마우스/키보드 조작 중에는 멈추고, 모션 감소 설정을 존중합니다.
+    useEffect(() => {
+        if (paused || total < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const timer = window.setInterval(() => {
+            setSkipTransition(false)
+            setPosition((previous) => (previous === 0 || previous === total + 1 ? previous : previous + 1))
+        }, 4500)
+        return () => window.clearInterval(timer)
+    }, [paused, total])
 
     if (!total) return null
 
     // 양 끝에 복제 화면을 배치해 끊김 없이 순환
     const loopSlides = [slides[total - 1], ...slides, slides[0]]
-    const activeIndex = ((position - 1) % total + total) % total
+    const activeIndex = (((position - 1) % total) + total) % total
 
     // 마지막과 처음을 연결하는 슬라이드 이동
     function moveSlide(direction: number) {
         if (total < 2) return
 
         setSkipTransition(false)
-        setPosition(previous => {
+        setPosition((previous) => {
             if (previous === 0 || previous === total + 1) return previous
 
             const next = previous + direction
@@ -52,14 +68,23 @@ export default function ForMateMatchedSlider({ slides }: { slides: DemoSlide[] }
     }
 
     return (
-        <figure className={styles.demoSlider} aria-label="For Mate 구현 화면">
+        <figure
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocusCapture={() => setFocusWithin(true)}
+            onBlurCapture={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusWithin(false)
+            }}
+            className={styles.demoSlider}
+            aria-label="For Mate 구현 화면"
+        >
             {/* 구현 화면 및 이동 버튼 */}
             <div
-                className={styles.viewport}
-                onTouchStart={event => {
+                className={`${styles.viewport} ${layout.demoViewport}`}
+                onTouchStart={(event) => {
                     touchStart.current = event.touches[0].clientX
                 }}
-                onTouchEnd={event => {
+                onTouchEnd={(event) => {
                     if (touchStart.current === null) return
 
                     const distance = touchStart.current - event.changedTouches[0].clientX
@@ -78,15 +103,14 @@ export default function ForMateMatchedSlider({ slides }: { slides: DemoSlide[] }
                         transform: `translateX(-${position * 100}%)`,
                         transition: skipTransition ? 'none' : undefined,
                     }}
-                    onTransitionEnd={event => {
-                        if (event.target === event.currentTarget && event.propertyName === 'transform') finishLoop()
+                    onTransitionEnd={(event) => {
+                        if (event.target === event.currentTarget && event.propertyName === 'transform')
+                            finishLoop()
                     }}
                 >
                     {loopSlides.map((slide, index) => (
                         <div className={styles.slide} key={index} aria-hidden={index !== activeIndex + 1}>
-                            {slide.src
-                                ? <img src={slide.src} alt={slide.caption} draggable={false} />
-                                : <div className={styles.slidePlaceholder}>구현 화면 추가 예정</div>}
+                            <ForMateScreenshot src={slide.src} alt={slide.caption} />
                         </div>
                     ))}
                 </div>
@@ -124,9 +148,19 @@ export default function ForMateMatchedSlider({ slides }: { slides: DemoSlide[] }
                     />
                 ))}
             </div>
-            <figcaption className={styles.caption} aria-live="polite">
+            <button
+                type="button"
+                className={layout.autoPlayControl}
+                aria-pressed={!autoPlay}
+                onClick={() => setAutoPlay((previous) => !previous)}
+            >
+                {autoPlay ? '자동 재생 정지' : '자동 재생 시작'}
+            </button>
+            <figcaption className={styles.caption} aria-live={paused ? 'polite' : 'off'}>
                 {slides[activeIndex].caption}
-                <span>{activeIndex + 1} / {slides.length}</span>
+                <span>
+                    {activeIndex + 1} / {slides.length}
+                </span>
             </figcaption>
         </figure>
     )

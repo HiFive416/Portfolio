@@ -7,6 +7,7 @@ import { projects, type PortfolioProject } from '../data/projects'
 import { jjaiya } from '../data/jjaiya'
 import { forMate } from '../data/forMate'
 import ForMateMatchedSummary from './ForMateMatchedSummary'
+import ForMateScreenshot from './ForMateScreenshot'
 import jjaiyaTheme from './JJAIYATheme.module.css'
 import forMateTheme from './ForMateTheme.module.css'
 import styles from './Home.module.css'
@@ -269,7 +270,7 @@ function ProjectPreview({ project, index }: { project: PortfolioProject; index: 
                                 {isJJAIYA ? (
                                     <img className={styles.realScreenshot} src={jjaiya.screenshot} alt="JJAIYA Office 실제 첫 화면" />
                                 ) : isForMate && forMate.cover ? (
-                                    <img className={styles.realScreenshot} src={forMate.cover} alt="For Mate 서비스 화면" />
+                                    <ForMateScreenshot src={forMate.cover} crop="cover" alt="For Mate AI 매칭 결과 화면" />
                                 ) : (
                                     <div className={styles.screenContent}>
                                         <p>{project.category}</p>
@@ -417,7 +418,7 @@ const compactProjectItems = [
         slogan: ['동물의 시각적 특징으로', '실종동물의 유사 후보를 찾다.'],
         description:
             '동물 이미지에서 개체별 특징을 검색하고, 실종·발견 제보와 연결해 사용자가 유사 후보를 비교할 수 있도록 구현한 서비스입니다.',
-        period: '2026.08 – 2026.09 · 6인 팀',
+        period: '2026.08 – 2026.09 · 5인 팀',
         role: '매칭 백엔드 · CV 서빙 연동 · 프론트엔드',
         tech: ['Python', 'PyTorch', 'DINOv2', 'FastAPI', 'PostgreSQL', 'pgvector', 'React'],
         metricsTitle: '팀 모델 평가',
@@ -484,16 +485,16 @@ function CompactProjectVisual({ item }: { item: (typeof compactProjectItems)[num
         return (
             <figure className={projectStyles.screenVisual} aria-label={`${item.title} 실제 구현 화면`}>
                 <div className={projectStyles.screenWrap}>
-                    <img
-                        src={item.image}
-                        alt={
-                            isJJAIYA
-                                ? '에이전트 조직도와 작업 상태, 검증 결과 및 이벤트 기록'
-                                : 'For Mate 실제 서비스 화면'
-                        }
-                        loading="lazy"
-                        decoding="async"
-                    />
+                    {isJJAIYA ? (
+                        <img
+                            src={item.image}
+                            alt="에이전트 조직도와 작업 상태, 검증 결과 및 이벤트 기록"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    ) : (
+                        <ForMateScreenshot src={item.image} crop="cover" alt="For Mate AI 매칭 결과 화면" />
+                    )}
                 </div>
                 <figcaption>
                     <span>{isJJAIYA ? 'SAI Research Office' : item.title}</span>
@@ -530,6 +531,32 @@ function CompactProjectVisual({ item }: { item: (typeof compactProjectItems)[num
             <figcaption>실제 시스템 구조를 바탕으로 정리한 개념도</figcaption>
         </figure>
     )
+}
+
+// 상세 페이지 공개 전에는 이동 링크를 제거하고 준비 상태를 안내합니다.
+function CompactProjectDetailLink({ pending, to, className, label, children }: {
+    pending: boolean
+    to: string
+    className: string
+    label: string
+    children: React.ReactNode
+}) {
+    if (pending) {
+        return (
+            <div
+                className={`${className} ${projectStyles.pendingLink}`}
+                role="link"
+                aria-disabled="true"
+                aria-label={`${label} · 준비 중입니다`}
+                tabIndex={0}
+            >
+                {children}
+                <span className={projectStyles.pendingTooltip} aria-hidden="true">준비 중입니다</span>
+            </div>
+        )
+    }
+
+    return <Link className={className} to={to} aria-label={label}>{children}</Link>
 }
 
 // 메인 프로젝트: 소개, 연구 결과, 개인 기여 및 상세 페이지 연결
@@ -671,11 +698,12 @@ function CompactProjects() {
                                     </div>
                                     <div className={projectStyles.contributionGrid}>
                                         {item.contributions.map((contribution) => (
-                                            <Link
+                                            <CompactProjectDetailLink
                                                 key={contribution.target}
+                                                pending={item.id === 'for-mate'}
                                                 className={projectStyles.contribution}
                                                 to={`/projects/${item.id}?case=${contribution.target}`}
-                                                aria-label={`${contribution.title} 상세 보기`}
+                                                label={`${contribution.title} 상세 보기`}
                                             >
                                                 <span className={projectStyles.topic}>{contribution.keyword}</span>
                                                 <h5>{contribution.title}</h5>
@@ -683,7 +711,7 @@ function CompactProjects() {
                                                 <span className={projectStyles.caseLink}>
                                                     자세히 보기 <span aria-hidden="true">↗</span>
                                                 </span>
-                                            </Link>
+                                            </CompactProjectDetailLink>
                                         ))}
                                     </div>
                                 </section>
@@ -697,9 +725,14 @@ function CompactProjects() {
                                     >
                                         GitHub <span aria-hidden="true">↗</span>
                                     </a>
-                                    <Link className={projectStyles.detailLink} to={`/projects/${item.id}`}>
+                                    <CompactProjectDetailLink
+                                        pending={item.id === 'for-mate'}
+                                        className={projectStyles.detailLink}
+                                        to={`/projects/${item.id}`}
+                                        label={`${item.title} 프로젝트 상세보기`}
+                                    >
                                         프로젝트 상세보기 <span aria-hidden="true">↗</span>
-                                    </Link>
+                                    </CompactProjectDetailLink>
                                 </div>
                             </div>
                         </article>

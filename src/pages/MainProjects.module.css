@@ -479,6 +479,70 @@
 .detailLink:hover {
     opacity: 0.8;
 }
+/* 공개 준비 중인 상세 링크: 클릭 이동 없이 마우스·키보드 안내 */
+.pendingLink {
+    position: relative;
+    cursor: not-allowed;
+}
+
+.detailLink.pendingLink {
+    background: #e7ede5;
+    color: #647362;
+    border-color: #d2dfcf;
+}
+
+.detailLink.pendingLink:hover {
+    opacity: 1;
+}
+
+.contribution.pendingLink:hover {
+    transform: none;
+}
+
+.pendingLink:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.pendingTooltip {
+    position: absolute;
+    z-index: 2;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    display: block;
+    width: max-content;
+    padding: 8px 13px;
+    border-radius: 8px;
+    color: #fff;
+    background: #303b30;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.pendingTooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #303b30;
+}
+
+.pendingLink:hover .pendingTooltip,
+.pendingLink:focus .pendingTooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
 /* 화면이 좁아지면 카드 너비를 확보하기 위해 목차를 상단으로 이동 */
 @media (max-width: 1120px) {
     .projectsInner {
@@ -575,7 +639,8 @@
         flex-wrap: wrap;
         justify-content: stretch;
     }
-    .projectActions a {
+    .projectActions a,
+    .projectActions .pendingLink {
         flex: 1 1 auto;
         white-space: nowrap;
     }
