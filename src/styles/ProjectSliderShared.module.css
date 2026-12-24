@@ -7,7 +7,7 @@
     position: relative;
     overflow: hidden;
     border: 1px solid #ddd;
-    border-radius: 8px;
+    border-radius: var(--detail-radius-lg, 8px);
     background: var(--surface);
     touch-action: pan-y;
 }
@@ -119,7 +119,7 @@
 .caption span {
     display: block;
     margin-top: 4px;
-    font-size: 12px;
+    font-size: var(--type-caption);
 }
 
 @media (max-width: 750px) {

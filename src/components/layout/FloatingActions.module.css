@@ -41,13 +41,18 @@
     flex: 0 0 calc(var(--button-size) - 2px);
     height: 100%;
 }
-.icon svg { width: 23px; height: 23px; stroke-width: 2.4; }
+
+.icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 2.4;
+}
 .label {
     display: block;
     flex-shrink: 0;
     padding-right: 19px;
     opacity: 0;
-    font-size: 14px;
+    font-size: var(--type-body);
     font-weight: 650;
     transform: translateX(5px);
     transition: opacity 150ms ease, transform 180ms ease;
@@ -60,7 +65,11 @@
     outline: 2px solid var(--button-rose);
     outline-offset: 4px;
 }
-.button:focus-visible .label { opacity: 1; transform: translateX(0); }
+
+.button:focus-visible .label {
+    opacity: 1;
+    transform: translateX(0);
+}
 @media (hover: hover) and (pointer: fine) {
     .button:hover {
         width: 178px;
@@ -68,7 +77,10 @@
         border-color: var(--button-rose);
         color: white;
     }
-    .button:hover .label { opacity: 1; transform: translateX(0); }
+    .button:hover .label {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 @media (max-width: 768px) {
     .actions {
@@ -77,8 +89,14 @@
         bottom: max(16px, env(safe-area-inset-bottom));
         gap: 8px;
     }
-    .icon svg { width: 21px; height: 21px; }
+    .icon svg {
+        width: 21px;
+        height: 21px;
+    }
 }
 @media (prefers-reduced-motion: reduce) {
-    .button, .label { transition: none; }
+    .button,
+    .label {
+        transition: none;
+    }
 }

@@ -5,7 +5,7 @@
     overflow: hidden;
     color: #fff;
     background: #ee9696;
-    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+    font-family: var(--font-body);
     --display: 'Abril Fatface', Georgia, serif;
     --frame-width: min(94%, 1600px);
 }
@@ -32,13 +32,23 @@
 }
 
 @keyframes gradFlow {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
 }
 
 @keyframes upDown {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(-150px, 150px); }
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(-150px, 150px);
+    }
 }
 
 .cover {
@@ -85,9 +95,20 @@
     background: linear-gradient(45deg, #fff, transparent);
 }
 
-.ornaments span:nth-child(2) { animation-delay: .3s; }
-.ornaments span:nth-child(3) { animation-delay: .5s; }
-.top .ornaments { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+.ornaments span:nth-child(2) {
+    animation-delay: .3s;
+}
+
+.ornaments span:nth-child(3) {
+    animation-delay: .5s;
+}
+
+.top .ornaments {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
 
 .slogan {
     margin-top: clamp(75px, 14vh, 150px);
@@ -120,10 +141,22 @@
     animation: upIn 1s both;
 }
 
-.slogan h1 span:nth-child(1) { animation-delay: .1s; }
-.slogan h1 span:nth-child(2) { animation-delay: .4s; }
-.slogan h1 span:nth-child(3) { animation-delay: .7s; }
-.slogan b, .thanks b { font-weight: 600; }
+.slogan h1 span:nth-child(1) {
+    animation-delay: .1s;
+}
+
+.slogan h1 span:nth-child(2) {
+    animation-delay: .4s;
+}
+
+.slogan h1 span:nth-child(3) {
+    animation-delay: .7s;
+}
+
+.slogan b,
+.thanks b {
+    font-weight: 600;
+}
 
 .bottom {
     margin-top: auto;
@@ -133,9 +166,18 @@
     align-items: flex-end;
 }
 
-.bottom .ornaments span { animation-name: leftIn; animation-delay: .5s; }
-.bottom .ornaments span:nth-child(2) { animation-delay: .7s; }
-.bottom .ornaments span:nth-child(3) { animation-delay: .9s; }
+.bottom .ornaments span {
+    animation-name: leftIn;
+    animation-delay: .5s;
+}
+
+.bottom .ornaments span:nth-child(2) {
+    animation-delay: .7s;
+}
+
+.bottom .ornaments span:nth-child(3) {
+    animation-delay: .9s;
+}
 
 .coverContact, .finalContact {
     animation: rightIn 1s .3s both;
@@ -148,14 +190,17 @@
     margin: 0 0 10px;
 }
 
-.contactLinks { display: grid; gap: 5px; }
+.contactLinks {
+    display: grid;
+    gap: 5px;
+}
 
 .contactLinks a {
     display: flex;
     align-items: center;
     gap: 7px;
     color: #fff;
-    font-size: clamp(15px, 1.2vw, 18px);
+    font-size: clamp(var(--type-body), 1.2vw, 18px);
     line-height: 1.35;
     opacity: .85;
     text-decoration: none;
@@ -180,7 +225,10 @@
     color: #fff;
 }
 
-.scroll svg { animation: scrollHint 1.6s ease-in-out infinite; width: 20px; }
+.scroll svg {
+    animation: scrollHint 1.6s ease-in-out infinite;
+    width: 20px;
+}
 
 .contactInner {
     padding: clamp(90px, 10vw, 150px) 0 60px;
@@ -191,8 +239,13 @@
     transform: translateY(25px);
 }
 
-.visible .thanks { animation: upIn 1s both; }
-.visible .finalContact { animation: rightIn 1s .3s both; }
+.visible .thanks {
+    animation: upIn 1s both;
+}
+
+.visible .finalContact {
+    animation: rightIn 1s .3s both;
+}
 
 .thanks h2 {
     font: 400 clamp(52px, 5vw, 95px)/1 var(--display);
@@ -214,7 +267,10 @@
     width: fit-content;
 }
 
-.finalContact h3 { position: relative; display: inline-block; }
+.finalContact h3 {
+    position: relative;
+    display: inline-block;
+}
 .finalContact h3 img {
     position: absolute;
     width: 40px;
@@ -224,30 +280,119 @@
     animation: plane 2s ease-out infinite;
 }
 
-.finalContact small { display: block; margin-top: 7px; opacity: .85; }
+.finalContact small {
+    display: block;
+    margin-top: 7px;
+    opacity: .85;
+}
 
 @keyframes plane {
-    0%, 75%, 100% { right: -45px; }
-    50% { right: -60px; }
+    0%,
+    75%,
+    100% {
+        right: -45px;
+    }
+    50% {
+        right: -60px;
+    }
 }
-@keyframes scaleIn { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
-@keyframes textIn { from { opacity: 0; transform: translateY(50%); } to { opacity: 1; transform: translateY(0); } }
-@keyframes upIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes rightIn { from { opacity: 0; transform: translateX(-15px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes leftIn { from { opacity: 0; transform: translateX(15px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes scrollHint { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes textIn {
+    from {
+        opacity: 0;
+        transform: translateY(50%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes upIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rightIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes leftIn {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scrollHint {
+    0%,
+    100% {
+        transform: translateY(-2px);
+    }
+    50% {
+        transform: translateY(4px);
+    }
+}
 
 @media (max-width: 700px) {
-    .cover { min-height: max(580px, calc(100svh - var(--header-height, 80px))); }
-    .top .ornaments { display: none; }
-    .slogan { margin-top: clamp(70px, 13vh, 120px); }
-    .slogan h1 { font-size: clamp(29px, 6.2vw, 44px); }
-    .bottom .ornaments { gap: 8px; }
-    .bottom .ornaments span { width: 18px; }
-    .bottom .ornaments span:first-child { width: 22px; }
-    .background img { left: -80%; }
-    .thanks p { margin-bottom: 45px; }
-    .finalContact { margin-right: 35px; }
+    .cover {
+        min-height: max(580px, calc(100svh - var(--header-height, 80px)));
+    }
+    .top .ornaments {
+        display: none;
+    }
+    .slogan {
+        margin-top: clamp(70px, 13vh, 120px);
+    }
+    .slogan h1 {
+        font-size: clamp(29px, 6.2vw, 44px);
+    }
+    .bottom .ornaments {
+        gap: 8px;
+    }
+    .bottom .ornaments span {
+        width: 18px;
+    }
+    .bottom .ornaments span:first-child {
+        width: 22px;
+    }
+    .background img {
+        left: -80%;
+    }
+    .thanks p {
+        margin-bottom: 45px;
+    }
+    .finalContact {
+        margin-right: 35px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -256,5 +401,9 @@
     .visible .thanks, .visible .finalContact, .finalContact h3 img, .scroll svg {
         animation: none;
     }
-    .thanks, .finalContact { opacity: 1; transform: none; }
+    .thanks,
+    .finalContact {
+        opacity: 1;
+        transform: none;
+    }
 }

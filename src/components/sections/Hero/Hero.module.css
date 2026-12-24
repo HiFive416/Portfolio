@@ -182,7 +182,7 @@
 
 .intro p {
     color: var(--color-text-secondary);
-    font-size: clamp(0.9rem, 1.6vw, 1.125rem);
+    font-size: 17pt;
 }
 
 .scrollLink {
@@ -258,7 +258,7 @@
     place-items: center;
     color: var(--color-white);
     background: var(--color-accent);
-    font-size: 12px;
+    font-size: 17pt;
     line-height: 1;
 }
 
@@ -324,7 +324,7 @@
     .keyword {
         min-height: 34px;
         padding: 7px 14px;
-        font-size: 0.68rem;
+        font-size: 17pt;
     }
 
     .python {
@@ -390,7 +390,7 @@
 
     .keyword {
         padding-inline: var(--space-3);
-        font-size: 0.62rem;
+        font-size: 17pt;
     }
 
     .title {

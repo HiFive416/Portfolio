@@ -1,7 +1,79 @@
-.page { width: min(calc(100% - 48px),1100px); margin: auto; padding: 65px 0 100px; color: #555; }
-.page > a { color: var(--project-color,#8269a8); }
-.page header { padding: 55px 0 35px; border-bottom: 1px solid #ddd; }
-.page header h1 { color: var(--project-color); font-weight: 800; font-size: clamp(40px,7vw,90px); line-height: 1.15; }
-.page header p { font-size: clamp(16px,2vw,22px); }
-.meta { display: flex; flex-wrap: wrap; gap: 36px; padding: 28px 0; border-bottom: 1px solid #ddd; }.meta div { display: flex; flex-direction: column; gap: 6px; }.meta b { color: var(--project-color); }
-.page section { margin-top: 60px; }.page h2 { color: var(--project-color); font: 34px 'Abril Fatface',Georgia,serif; margin-bottom: 18px; }.page li { list-style: disc; margin: 8px 0 8px 20px; }.flow { display: flex; flex-wrap: wrap; gap: 12px; }.flow span { border: 1px solid var(--project-color); border-radius: 6px; padding: 12px 18px; }.repo { display: inline-block; padding: 12px 22px; border: 1px solid currentColor; border-radius: 50px; margin-top: 40px; }
+.page {
+    width: min(calc(100% - 48px),1100px);
+    margin: auto;
+    padding: 65px 0 100px;
+    color: #555;
+}
+
+.page > a {
+    color: var(--project-color,#8269a8);
+}
+
+.page header {
+    padding: 55px 0 35px;
+    border-bottom: 1px solid #ddd;
+}
+
+.page header h1 {
+    color: var(--project-color);
+    font-weight: 800;
+    font-size: clamp(40px,7vw,90px);
+    line-height: 1.15;
+}
+
+.page header p {
+    font-size: clamp(var(--type-body),2vw, 22px);
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+    padding: 28px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.meta b {
+    color: var(--project-color);
+}
+
+.page section {
+    margin-top: 60px;
+}
+
+.page h2 {
+    color: var(--project-color);
+    font: 34px 'Abril Fatface',Georgia,serif;
+    margin-bottom: 18px;
+}
+
+.page li {
+    list-style: disc;
+    margin: 8px 0 8px 20px;
+}
+
+.flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.flow span {
+    border: 1px solid var(--project-color);
+    border-radius: 6px;
+    padding: 12px 18px;
+}
+
+.repo {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid currentColor;
+    border-radius: 50px;
+    margin-top: 40px;
+}

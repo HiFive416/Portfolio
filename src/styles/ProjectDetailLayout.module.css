@@ -1,0 +1,3054 @@
+/* 프로젝트 상세 페이지 공용 레이아웃. 프로젝트별 강조색은 각 Theme.module.css에서 관리합니다. */
+
+/* 상세 페이지 문서 레이아웃 및 공통 제목 */
+.detailPage {
+    color: var(--ink);
+    background: #fff;
+    --detail-anchor-offset: calc(var(--header-height, 80px) + 72px);
+    --detail-radius-lg: 32px;
+    --detail-radius-md: 26px;
+    --detail-radius-sm: 20px;
+}
+
+.detailPage .sectionNav {
+    justify-content: center;
+    gap: clamp(20px, 3vw, 44px);
+    border-bottom: 1px solid #dedbd3;
+    font-size: 15px;
+    box-shadow: none;
+}
+
+.detailPage .contentSection {
+    padding: clamp(68px, 7vw, 108px) 0;
+    background: #fff;
+    border-bottom: 1px solid #e9e6df;
+    scroll-margin-top: var(--detail-anchor-offset);
+}
+
+.detailPage .contentSection:nth-child(even) {
+    background: var(--detail-background-alt, var(--surface));
+}
+
+.detailPage .sectionInner {
+    display: block;
+    width: min(90%, 1400px);
+    margin: auto;
+}
+
+.detailPage .sectionHeading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    line-height: 1.3;
+    margin: 0 0 40px;
+    font-weight: 600;
+    color: #757067;
+    letter-spacing: 0;
+}
+
+.detailPage .sectionNumber {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 29px;
+    border: 1px solid #b9aa80;
+    border-radius: var(--detail-radius-sm);
+    font-variant-numeric: tabular-nums;
+    color: #80600b;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.detailPage .sectionHeading .sectionEnglish {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    margin: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.detailPage .sectionHeading > span:last-child::before {
+    content: '·';
+    margin: 0 12px 0 0;
+    color: #aca28c;
+}
+
+.detailPage .sectionLead h3 {
+    color: #242321;
+    font-size: clamp(34px, 4.25vw, 60px);
+    line-height: 1.18;
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    word-break: keep-all;
+}
+
+.detailPage em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.sectionLead > p {
+    max-width: 950px;
+    font-size: clamp(16px, 1.35vw, 20px);
+    line-height: 1.65;
+    color: #514f49;
+    word-break: keep-all;
+    margin-top: 16px;
+}
+
+.detailPage .sectionLead {
+    margin: 0 0 38px;
+}
+
+.detailPage .resourcesSection {
+    padding: 60px 0;
+}
+
+.researchSummary .sectionLead {
+    margin: 0;
+}
+
+.architectureContent > .sectionLead {
+    margin: 0;
+}
+
+.evaluationContent > .sectionLead {
+    margin: 0;
+}
+
+/* 01. 프로젝트 소개와 사용 기술 */
+.detailPage .introSlogan {
+    color: #242321;
+    font-size: clamp(34px, 4.25vw, 60px);
+    line-height: 1.18;
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    word-break: keep-all;
+}
+
+.introRule {
+    width: 100%;
+    height: 1px;
+    background: #b4ac9b;
+}
+
+.introLead {
+    max-width: 950px;
+    font-size: clamp(16px, 1.35vw, 20px);
+    line-height: 1.65;
+    color: #514f49;
+    word-break: keep-all;
+}
+
+.stackHeading {
+    font-size: 14px;
+    font-weight: 700;
+    color: #8c7543;
+    letter-spacing: 0.045em;
+}
+
+.techTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.techTags span {
+    padding: 7px 17px;
+    border: 1px solid #d2cbbb;
+    border-radius: 100px;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+    background: #fff;
+    color: #4c4a45;
+}
+
+.techTags .primary {
+    background: var(--detail-tag, var(--accent));
+    color: white;
+    border-color: var(--detail-tag, var(--accent));
+}
+
+.introContent {
+    display: grid;
+    gap: 32px;
+}
+
+.introCopy {
+    display: grid;
+    gap: 25px;
+}
+
+.stackBlock {
+    display: grid;
+    gap: 12px;
+}
+
+.stackBlock .stackHeading {
+    margin: 0;
+}
+
+/* 02. 연구 질문 자동 흐름 및 구현 화면 */
+.questionPanel {
+    position: relative;
+    overflow: hidden;
+    background: #242321;
+    color: white;
+    border-radius: var(--detail-radius-lg);
+    padding: clamp(35px, 4.6vw, 70px) clamp(20px, 4vw, 55px) 0;
+    text-align: center;
+    isolation: isolate;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+}
+
+.questionHeadline h3 {
+    font-size: clamp(28px, 3.7vw, 48px);
+    line-height: 1.28;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    word-break: keep-all;
+    color: white;
+}
+
+.questionHeadline p {
+    max-width: 900px;
+    margin: 18px auto 32px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #dfdcd4;
+    word-break: keep-all;
+}
+
+.questionConnector {
+    height: 64px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #e5c775;
+}
+
+.questionConnector span {
+    display: block;
+    width: 1px;
+    flex: 1;
+    background: linear-gradient(#bbb49f55, #e5c775);
+}
+
+.researchAnswer {
+    position: relative;
+    min-height: 190px;
+    padding: 38px 20px 47px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    isolation: isolate;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.answerGlow {
+    z-index: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(100%, 960px);
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, #e6bd5038 0%, #e6bd501c 35%, transparent 72%);
+    pointer-events: none;
+}
+
+.answerCopy p {
+    color: #f8de93;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.answerCopy h4 {
+    font-size: clamp(21px, 2.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: keep-all;
+    color: white;
+}
+
+.demoShowcase {
+    max-width: 1140px;
+    margin: 54px auto 0;
+    display: block;
+    text-align: center;
+}
+
+.demoCopy h3 {
+    font-weight: 750;
+    font-size: 24px;
+    margin: 0 0 7px;
+}
+
+.demoCopy p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: #555;
+    word-break: keep-all;
+}
+
+.demoShowcase figure {
+    margin-top: 22px;
+}
+
+.detailPage .overviewSection {
+    background: var(--detail-background, var(--surface));
+    overflow: hidden;
+    color: #242321;
+}
+
+.detailPage .overviewSection .questionPanel {
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    border-radius: 0;
+    color: #242321;
+}
+
+.detailPage .overviewSection .questionHeadline {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.detailPage .overviewSection .questionHeadline h3 {
+    color: #26231d;
+    font-size: clamp(29px, 3.65vw, 50px);
+}
+
+.detailPage .overviewSection .questionHeadline p {
+    color: #59564d;
+    margin: 17px auto 35px;
+}
+
+.questionMarquee {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+    min-width: 0;
+    max-width: 100%;
+}
+
+.questionLane {
+    overflow: hidden;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.questionTrack {
+    width: max-content;
+    display: flex;
+    flex-shrink: 0;
+    animation: questionMotion 38s linear infinite;
+    will-change: transform;
+}
+
+.reverseLane .questionTrack {
+    animation-direction: reverse;
+    animation-duration: 45s;
+}
+
+.questionLane:hover .questionTrack {
+    animation-play-state: paused;
+}
+
+.questionGroup {
+    display: flex;
+    gap: 13px;
+    padding-right: 13px;
+    flex-shrink: 0;
+}
+
+.floatingQuestion {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+    width: clamp(255px, 26vw, 355px);
+    min-height: 102px;
+    text-align: left;
+    padding: 16px 19px;
+    background: #fff;
+    border: 1px solid var(--detail-card-border, var(--border));
+    border-radius: var(--detail-radius-md);
+    color: #2e2c26;
+    box-shadow: 0 2px 6px #3a2b0a03;
+    word-break: keep-all;
+}
+
+.floatingQuestion > span {
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--detail-caption-accent, var(--accent));
+    font-weight: 700;
+}
+
+.floatingQuestion strong {
+    font-size: 16px;
+    line-height: 1.48;
+    font-weight: 650;
+    color: #3d392e;
+}
+
+.detailPage .overviewSection .questionConnector {
+    height: 70px;
+    color: #b8953d;
+}
+
+.detailPage .overviewSection .questionConnector span {
+    background: linear-gradient(#e5d6aa, #a47e16);
+}
+
+.detailPage .overviewSection .researchAnswer {
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 190px;
+    border-radius: 0;
+    padding: 40px 20px 58px;
+}
+
+.detailPage .overviewSection .answerGlow {
+    background: radial-gradient(ellipse at center, #e6bd5073 0%, #eacb7542 32%, #eacb7512 53%, transparent 75%);
+}
+
+.detailPage .overviewSection .answerCopy {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 960px;
+    min-width: 0;
+    text-align: center;
+}
+
+.detailPage .overviewSection .answerCopy p {
+    color: var(--accent);
+}
+
+.detailPage .overviewSection .answerCopy h4 {
+    color: #30291b;
+    font-size: clamp(23px, 2.8vw, 35px);
+    line-height: 1.42;
+}
+
+.detailPage .overviewSection .demoShowcase {
+    margin: 0 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.detailPage .overviewSection .demoCopy p {
+    color: #56534b;
+}
+
+.detailPage .overviewSection .demoShowcase .demoViewport {
+    background: #fff;
+    border-color: #d9d0bb;
+    border-radius: var(--detail-radius-lg);
+}
+
+.overviewContent {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    width: 100%;
+}
+
+.autoPlayControl {
+    display: block;
+    margin: 0 auto 8px;
+    padding: 4px 8px;
+    border-radius: var(--detail-radius-sm);
+    color: var(--muted);
+    font-size: var(--type-caption, 14px);
+    line-height: 1.4;
+}
+
+.autoPlayControl:hover {
+    color: var(--accent);
+}
+
+.autoPlayControl:focus-visible {
+    color: var(--accent);
+}
+
+/* 03. 연구 과정 및 상세 실험 펼치기 */
+.researchFlow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    background: #f5f2e9;
+    border: 1px solid #e0d8c6;
+    border-radius: var(--detail-radius-lg);
+    padding: 33px 40px;
+    margin-bottom: 28px;
+}
+
+.researchFlowItem {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    border: 1px solid #cdbb91;
+    background: white;
+    border-radius: var(--detail-radius-sm);
+    min-height: 66px;
+    padding: 15px;
+    font-size: 16px;
+    word-break: keep-all;
+}
+
+.researchFlowItem:last-child {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.researchFlowItem > span {
+    font-size: 13px;
+    border-radius: 50%;
+    font-weight: 750;
+    color: var(--accent);
+    background: #f5efdf;
+    display: grid;
+    place-items: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+}
+
+.researchFlowItem .flowNext {
+    position: absolute;
+    right: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: #a58f5f;
+}
+
+.stageCards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 21px;
+}
+
+.stageCards article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px 0;
+    border-top: 2px solid #d8ceb5;
+    min-width: 0;
+}
+
+.stageCards article.selected {
+    border-color: var(--accent);
+}
+
+.stepTag {
+    padding: 4px 10px;
+    border-radius: var(--detail-radius-sm);
+    background: #eee6d2;
+    color: #8c6811;
+    font-weight: 750;
+    font-size: 13px;
+}
+
+.stageCards h4 {
+    font-weight: 750;
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 12px 0 10px;
+    word-break: keep-all;
+}
+
+.stageCards p {
+    color: #524f48;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+    margin: 0 0 19px;
+}
+
+.stageCards button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    color: #8d6b18;
+    border: 1px solid #cabc9c;
+    border-radius: var(--detail-radius-sm);
+    padding: 9px 12px;
+    margin-top: auto;
+    width: 100%;
+    background: #fff;
+}
+
+.stageCards button:hover {
+    background: #f0e8d3;
+}
+
+.stageCards button[aria-expanded='true'] {
+    background: #f0e8d3;
+}
+
+.rotate {
+    transform: rotate(180deg);
+}
+
+.detailPage .researchTimeline {
+    margin-top: 0 !important;
+    gap: 0 !important;
+}
+
+.detailPage .stageDetailRow {
+    margin-top: 20px !important;
+    border-top: 1px solid #aa9b73 !important;
+    grid-template-columns: minmax(165px, 230px) minmax(0, 1fr) !important;
+    padding: 40px 0 !important;
+}
+
+.researchSummary {
+    display: grid;
+    gap: 26px;
+}
+
+.researchSummary .researchFlow {
+    margin: 0;
+}
+
+.stageDetailRow[hidden] {
+    display: none !important;
+}
+
+.stageDetailRow {
+    scroll-margin-top: var(--detail-anchor-offset);
+}
+
+/* 04. 시스템 구조 및 에이전트 조직도 */
+.detailPage .architectureSection {
+    background: var(--surface);
+}
+
+.detailPage .architectureSection .architectureBlock {
+    padding: 32px;
+    background: #fff;
+    border: 1px solid var(--detail-border, var(--border));
+    border-radius: var(--detail-radius-lg);
+    margin-top: 22px;
+}
+
+.detailPage .architectureSection .architectureTitle {
+    font-size: 23px !important;
+    color: #302b21;
+    margin-bottom: 18px !important;
+    letter-spacing: -0.025em;
+}
+
+.orgDiagram {
+    padding: 26px;
+    background: #faf8f3;
+    border: 1px solid #e3dbc9;
+    border-radius: var(--detail-radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.orgTop {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #2b2822;
+    color: #fff;
+    padding: 16px 22px;
+    border-radius: var(--detail-radius-sm);
+    max-width: 100%;
+    width: fit-content;
+    min-width: 0;
+}
+
+.orgTop > svg {
+    color: #e1bd5d;
+    flex-shrink: 0;
+}
+
+.orgTop strong {
+    font-weight: 750;
+    font-size: 18px;
+}
+
+.orgTop p {
+    font-size: 14px;
+    color: #e5dfd2;
+    line-height: 1.5;
+}
+
+.orgTop > span {
+    font-size: 11px;
+    color: #e5bf5e;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    border-left: 1px solid #ffffff35;
+    padding-left: 13px;
+    margin-left: 6px;
+}
+
+.orgBranch {
+    width: 81%;
+    height: 34px;
+    border-bottom: 1px solid #b09d70;
+    position: relative;
+}
+
+.orgBranch:before {
+    content: '';
+    height: 34px;
+    width: 1px;
+    background: #b09d70;
+    left: 50%;
+    position: absolute;
+}
+
+.agentNodes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+    width: 100%;
+    padding-top: 23px;
+}
+
+.agentNodes article {
+    min-width: 0;
+    position: relative;
+    padding: 16px 13px;
+    background: white;
+    border: 1px solid #d6caac;
+    border-radius: var(--detail-radius-sm);
+}
+
+.agentNodes article:before {
+    content: '';
+    height: 23px;
+    width: 1px;
+    background: #b09d70;
+    top: -24px;
+    left: 50%;
+    position: absolute;
+}
+
+.agentNodes article > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.agentNodes article strong {
+    font-size: 16px;
+    font-weight: 750;
+    word-break: keep-all;
+}
+
+.agentNodes p {
+    font-size: 14px;
+    color: #625c50;
+    line-height: 1.55;
+    word-break: keep-all;
+    margin: 10px 0 0;
+}
+
+.agentLetter {
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 750;
+    background: #ece5d3;
+    border-radius: var(--detail-radius-sm);
+    color: #846212;
+    width: 27px;
+    height: 27px;
+    flex: none;
+}
+
+.agentNodes .guardNode {
+    background: #fff9e7;
+    border-color: var(--accent);
+}
+
+.guardNode > div > svg {
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.orgData {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px dashed #c3b38a;
+    background: #f1ebdc;
+    padding: 15px 18px;
+    width: 100%;
+    border-radius: var(--detail-radius-sm);
+    margin: 24px 0 0;
+    font-size: 15px;
+    color: #605337;
+    flex-wrap: wrap;
+}
+
+.orgData svg {
+    color: var(--accent);
+}
+
+.orgData strong {
+    font-weight: 750;
+}
+
+.orgData span {
+    font-size: 14px;
+    color: #736b5a;
+}
+
+.guardEvidence .architectureTitle {
+    margin-bottom: 12px !important;
+}
+
+.architectureContent {
+    display: grid;
+    gap: 22px;
+}
+
+.detailPage .architectureContent > .architectureBlock {
+    margin: 0;
+}
+
+/* 04. 업무 흐름과 단계별 Hybrid Agent Guard */
+.guardCardTitle {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.guardCardTitle svg {
+    color: var(--accent);
+    width: 22px;
+    flex: none;
+}
+
+.guardCardTitle h4 {
+    font-size: 18px;
+    font-weight: 750;
+    color: #40351b;
+}
+
+.guardOutcomes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+.guardOutcomes article {
+    display: grid;
+    grid-template-columns: 22px auto;
+    align-items: center;
+    gap: 7px 10px;
+    border: 1px solid currentColor;
+    border-radius: var(--detail-radius-sm);
+    padding: 14px;
+    font-size: 15px;
+    background: white;
+}
+
+.guardOutcomes article svg {
+    width: 19px;
+}
+
+.guardOutcomes strong {
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.guardOutcomes span {
+    grid-column: 2;
+    color: #4b4b46;
+    font-size: 14px;
+}
+
+.guardOutcomes .passed {
+    color: #487359;
+}
+
+.guardOutcomes .warned {
+    color: var(--accent);
+}
+
+.guardOutcomes .blocked {
+    color: #a74434;
+}
+
+.phaseGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    margin: 0;
+    padding: 3px 0 0;
+}
+
+.phaseCard {
+    display: grid;
+    grid-template-rows: auto minmax(104px, auto) 24px 1fr 24px auto;
+    border: 1px solid #dacfaf;
+    background: #faf8f2;
+    border-radius: var(--detail-radius-md);
+    padding: 18px;
+    min-width: 0;
+    position: relative;
+}
+
+.phaseHeader {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.phaseHeader > span {
+    font-size: 13px;
+    font-weight: 750;
+    border: 1px solid #cab987;
+    color: #8a6911;
+    background: #fff;
+    padding: 4px 8px;
+    border-radius: var(--detail-radius-sm);
+}
+
+.phaseHeader h4 {
+    font-size: 21px;
+    font-weight: 750;
+    color: #312d22;
+}
+
+.phaseHeader .phaseNext {
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    right: -42px;
+    top: 6px;
+    color: #a58d53;
+    z-index: 2;
+}
+
+.phaseSteps {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.phaseTask {
+    background: white;
+    border: 1px solid #e1d9c3;
+    padding: 10px 12px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 550;
+    text-align: center;
+    color: #4a463a;
+    border-radius: var(--detail-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: keep-all;
+}
+
+.phaseConnector {
+    width: 1px;
+    height: 24px;
+    background: #b5a171;
+    justify-self: center;
+    position: relative;
+}
+
+.phaseConnector::after {
+    content: '';
+    position: absolute;
+    left: -3px;
+    bottom: 0;
+    width: 7px;
+    height: 7px;
+    border-bottom: 1px solid #b5a171;
+    border-right: 1px solid #b5a171;
+    transform: rotate(45deg);
+}
+
+.phaseGuard {
+    border: 1px solid #b89a4b;
+    border-radius: var(--detail-radius-md);
+    background: #fffdf5;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+}
+
+.phaseGuardTitle {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    color: #88660e;
+}
+
+.phaseGuardTitle > svg {
+    flex: none;
+}
+
+.phaseGuardTitle span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.phaseGuardTitle h5 {
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.3;
+    word-break: keep-all;
+    margin-top: 3px;
+}
+
+.phaseGuardTarget {
+    font-size: 14px;
+    color: #615128;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e8dec5;
+}
+
+.phaseGuard ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.45;
+    word-break: keep-all;
+    color: #403b30;
+}
+
+.phaseGuard li {
+    position: relative;
+    padding-left: 12px;
+}
+
+.phaseGuard li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ae8c31;
+}
+
+.phaseRetry {
+    margin-top: auto;
+    padding: 8px 9px;
+    border: 1px dashed #d2c099;
+    border-radius: var(--detail-radius-sm);
+    background: #f6f1e2;
+    font-size: 13px;
+    font-weight: 650;
+    color: #705825;
+    word-break: keep-all;
+}
+
+.phaseAfter {
+    background: #fff;
+    border: 1px solid #cdba88;
+    color: #5f4c17;
+    border-radius: var(--detail-radius-sm);
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 11px 9px;
+    word-break: keep-all;
+    align-content: center;
+}
+
+.guardRail {
+    position: relative;
+    height: 36px;
+    margin: 0 16.66%;
+    border-top: 1px solid #baa675;
+    top: 15px;
+    max-height: 36px;
+}
+
+.guardRail::before {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 15px;
+    background: #baa675;
+    top: -16px;
+    left: 0;
+}
+
+.guardRail::after {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 15px;
+    background: #baa675;
+    top: -16px;
+    right: 0;
+}
+
+.guardRail span {
+    position: absolute;
+    left: 50%;
+    top: -16px;
+    width: 1px;
+    height: 51px;
+    background: #baa675;
+}
+
+.sharedGuard {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    border-radius: var(--detail-radius-md);
+    background: var(--detail-background, var(--surface));
+    border: 1px solid #decfae;
+    padding: 26px 28px 22px;
+}
+
+.sharedGuardHeading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 19px;
+    color: #7d611b;
+    scroll-margin-top: var(--detail-anchor-offset);
+}
+
+.sharedGuardHeading > svg {
+    flex: none;
+}
+
+.sharedGuardHeading h4 {
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    color: #3e351c;
+}
+
+.sharedGuardHeading p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #625b4b;
+    margin-top: 4px;
+}
+
+.sharedGuard .guardCardTitle h4 {
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.guardPolicy {
+    border-left: 3px solid #b89843;
+    margin: 20px 0 9px;
+    padding: 10px 14px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #413b2d;
+    background: #fffdf7;
+    word-break: keep-all;
+}
+
+.guardPolicy code {
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+.guardNote {
+    font-size: 14px;
+    color: #6c6557;
+    line-height: 1.55;
+    margin: 10px 0 19px;
+    word-break: keep-all;
+}
+
+.guardActions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.guardCaseButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 11px 18px;
+    border: 1px solid #a98c3e;
+    border-radius: var(--detail-radius-sm);
+    background: white;
+    color: #785c12;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.guardCaseButton:hover {
+    background: #f4e9cb;
+}
+
+.guardEvidence {
+    padding: 29px 0 0;
+    border-top: 1px solid #e2d9c4;
+    margin-top: 26px;
+    scroll-margin-top: var(--detail-anchor-offset);
+}
+
+.detailPage .architectureSection .workflowDetail {
+    padding: 34px clamp(20px, 3.2vw, 42px);
+    background: white;
+}
+
+.comparisonIntro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    align-items: center;
+    gap: 16px 30px;
+    margin: 22px 0 30px;
+    padding: 23px 24px 18px;
+    background: #f4f3f0;
+    border: 1px solid #e5e1d9;
+    border-radius: var(--detail-radius-md);
+}
+
+.compareLabel .beforeLabel {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: var(--detail-radius-sm);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    font-weight: 750;
+    background: #7b766a;
+    color: white;
+}
+
+.afterIntro > span {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: var(--detail-radius-sm);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    font-weight: 750;
+    margin-top: 2px;
+    background: #a58026;
+    color: white;
+    flex: none;
+}
+
+.compareLabel h4 {
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.35;
+    margin: 9px 0 4px;
+    word-break: keep-all;
+    color: #36332d;
+}
+
+.afterIntro h4 {
+    font-weight: 750;
+    line-height: 1.35;
+    word-break: keep-all;
+    margin: 0 0 5px;
+    font-size: 22px;
+    color: #453b22;
+}
+
+.compareLabel p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #645f54;
+    word-break: keep-all;
+}
+
+.afterIntro p {
+    font-size: 15px;
+    line-height: 1.55;
+    word-break: keep-all;
+    color: #6a6253;
+}
+
+.beforeFlow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 29px;
+}
+
+.beforeNode {
+    position: relative;
+    background: #fff;
+    border: 1px solid #d6d3cc;
+    border-radius: var(--detail-radius-sm);
+    min-height: 64px;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    color: #706d66;
+    font-size: 17px;
+    font-weight: 700;
+    word-break: keep-all;
+}
+
+.beforeNode svg {
+    position: absolute;
+    right: -26px;
+    color: #9b9589;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.errorPropagation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    grid-column: 2;
+    font-size: 14px;
+    color: #706a5d;
+    line-height: 1.4;
+    text-align: center;
+    word-break: keep-all;
+}
+
+.errorPropagation svg {
+    flex: none;
+    color: #a78a41;
+}
+
+.afterIntro {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin: 0 0 18px;
+    word-break: keep-all;
+}
+
+.phaseGrid .phaseCard {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    grid-template-rows: auto minmax(100px, auto) 24px 1fr 24px auto;
+}
+
+.phaseGrid .phaseHeader {
+    border-bottom: 1px solid #d8cba7;
+    padding: 0 2px 12px;
+    margin: 0 0 12px;
+    justify-content: center;
+}
+
+.phaseGrid .phaseHeader > span {
+    border: 0;
+    background: var(--detail-tag-background, var(--surface-alt));
+    color: #8b6a1c;
+    font-size: 13px;
+}
+
+.phaseGrid .phaseHeader h4 {
+    font-size: 21px;
+}
+
+.phaseGrid .phaseHeader .phaseNext {
+    right: -24px;
+    top: 5px;
+    color: #b19958;
+    width: 20px;
+}
+
+.phaseGrid .phaseTask {
+    background: #f7f6f1;
+    border: 1px solid #e4dfd1;
+    font-size: 15px;
+    min-height: 42px;
+}
+
+.phaseGrid .phaseGuard {
+    background: var(--detail-guard-background, var(--surface-alt));
+    border: 1px solid #c3a452;
+    padding: 18px 18px 14px;
+    box-shadow: none;
+    gap: 11px;
+}
+
+.phaseGrid .phaseGuardTitle {
+    gap: 10px;
+}
+
+.phaseGrid .phaseGuardTitle > svg {
+    width: 24px;
+    height: 24px;
+}
+
+.phaseGrid .phaseGuardTitle h5 {
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.phaseGrid .phaseGuardTarget {
+    color: #6a604a;
+    font-size: 14px;
+    padding-bottom: 8px;
+}
+
+.phaseGrid .phaseGuard ul {
+    font-size: 15px;
+    gap: 7px;
+}
+
+.phaseGrid .phaseRetry {
+    border: 0;
+    border-top: 1px solid #dfce9d;
+    border-radius: 0;
+    background: transparent;
+    padding: 8px 0 0;
+    margin-top: auto;
+    color: #8b6b1d;
+}
+
+.phaseGrid .phaseAfter {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d0c095;
+    background: #fffdf8;
+}
+
+.sharedGuard .sharedGuardHeading {
+    border-bottom: 1px solid #e2d7b9;
+    padding-bottom: 17px;
+    margin-bottom: 23px;
+    align-items: center;
+}
+
+.sharedGuard .sharedGuardHeading h4 {
+    font-size: 23px;
+}
+
+.guardBranchDiagram {
+    display: grid;
+    grid-template-columns: minmax(175px, 0.7fr) 90px minmax(0, 1.5fr);
+    align-items: stretch;
+    min-height: 220px;
+}
+
+.guardBranchInput {
+    background: #302a1e;
+    color: #f6e6b7;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    border-radius: var(--detail-radius-sm);
+    padding: 24px 15px;
+    min-height: 126px;
+    text-align: center;
+    word-break: keep-all;
+}
+
+.guardBranchInput svg {
+    color: #e6c36d;
+}
+
+.guardBranchInput strong {
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.guardBranchInput span {
+    font-size: 13px;
+    font-weight: 450;
+    color: #e5dac1;
+}
+
+.guardBranchLines {
+    position: relative;
+    min-height: 100%;
+}
+
+.guardBranchLines:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 43%;
+    height: 1px;
+    background: var(--detail-connector-alt, var(--border));
+}
+
+.guardBranchLines:after {
+    content: '';
+    position: absolute;
+    left: 43%;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    background: var(--detail-connector-alt, var(--border));
+}
+
+.guardBranchLines i {
+    position: absolute;
+    left: 43%;
+    right: 0;
+    top: 25%;
+    height: 1px;
+    background: var(--detail-connector-alt, var(--border));
+}
+
+.guardBranchLines i:nth-child(2) {
+    top: 75%;
+}
+
+.guardBranchLines i:after {
+    content: '';
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid var(--detail-connector-alt, var(--border));
+    border-right: 1px solid var(--detail-connector-alt, var(--border));
+    transform: rotate(45deg);
+    position: absolute;
+    right: 0;
+    top: -3px;
+}
+
+.guardBranchChecks {
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    gap: 13px;
+    min-width: 0;
+}
+
+.guardBranchChecks article {
+    background: #fff;
+    border: 1px solid #ded4b9;
+    border-radius: var(--detail-radius-sm);
+    padding: 17px 19px;
+    word-break: keep-all;
+}
+
+.guardBranchChecks h4 {
+    color: #493d20;
+    line-height: 1.3;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.guardBranchChecks p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #524e43;
+}
+
+.guardBranchChecks .guardCardTitle {
+    margin-bottom: 7px;
+}
+
+.outcomeConnector {
+    width: 1px;
+    height: 25px;
+    background: var(--detail-connector-alt, var(--border));
+    margin: 0 auto;
+}
+
+.sharedGuard .guardOutcomes article {
+    padding: 15px;
+    background: #fff;
+}
+
+.sharedGuard .guardOutcomes article:nth-child(1) {
+    border-color: #b7ccbf;
+}
+
+.sharedGuard .guardOutcomes article:nth-child(2) {
+    border-color: #d4c18b;
+}
+
+.sharedGuard .guardOutcomes article:nth-child(3) {
+    border-color: #e1c2b6;
+}
+
+.sharedGuard .guardPolicy {
+    margin-top: 20px;
+}
+
+.sharedGuard .guardNote {
+    margin-bottom: 18px;
+}
+
+/* 04. 데이터 저장소의 역할과 통합 구조 */
+.detailPage .architectureSection .databaseSection {
+    padding: 36px clamp(20px, 3.2vw, 42px);
+    background: white;
+}
+
+.databaseSection .dataConvergence {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) clamp(74px, 9vw, 125px) minmax(0, 0.95fr);
+    align-items: stretch;
+    position: relative;
+    margin: 30px 0 25px;
+    padding: 15px 0;
+    background: transparent;
+}
+
+.dataRoles {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    min-width: 0;
+}
+
+.dataRole {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 19px;
+    align-items: center;
+    padding: 18px 0;
+    min-width: 0;
+}
+
+.dbLogo {
+    height: 57px;
+    width: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dbLogo img {
+    display: block;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.dataRole h4 {
+    font-size: clamp(19px, 1.65vw, 24px);
+    font-weight: 750;
+    line-height: 1.36;
+    letter-spacing: -0.02em;
+    margin: 0 0 9px;
+    color: #302c22;
+    word-break: keep-all;
+}
+
+.dataRole h4 strong {
+    color: var(--detail-heading-accent, var(--accent));
+    font-weight: 800;
+    display: inline-block;
+}
+
+.dataRole p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #5d584d;
+    word-break: keep-all;
+    max-width: 540px;
+}
+
+.convergenceLines {
+    position: relative;
+    margin: 0 12px 0 0;
+    min-height: 100%;
+}
+
+.convergenceLines i {
+    position: absolute;
+    left: 0;
+    width: 54%;
+    height: 0;
+    border-top: 1.5px dashed var(--detail-connector, var(--border));
+    top: calc((100% - 40px) / 6);
+}
+
+.convergenceLines i:nth-child(2) {
+    top: 50%;
+}
+
+.convergenceLines i:nth-child(3) {
+    top: calc(100% - (100% - 40px) / 6);
+}
+
+.convergenceLines b {
+    position: absolute;
+    left: 54%;
+    top: calc((100% - 40px) / 6);
+    bottom: calc((100% - 40px) / 6);
+    width: 0;
+    border-left: 1.5px dashed var(--detail-connector, var(--border));
+}
+
+.convergenceLines span {
+    position: absolute;
+    left: 54%;
+    right: 0;
+    top: 50%;
+    border-top: 1.5px dashed var(--detail-connector, var(--border));
+}
+
+.convergenceLines span:after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: -5px;
+    width: 9px;
+    height: 9px;
+    border-top: 1.5px solid var(--detail-connector, var(--border));
+    border-right: 1.5px solid var(--detail-connector, var(--border));
+    transform: rotate(45deg);
+}
+
+.dataResult {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 15px 2px 15px 9px;
+}
+
+.dataResult h4 {
+    font-size: clamp(23px, 2.6vw, 37px);
+    line-height: 1.43;
+    font-weight: 750;
+    color: #393227;
+    letter-spacing: -0.045em;
+    word-break: keep-all;
+}
+
+.dataResult h4 em {
+    color: var(--accent);
+    font-weight: 800;
+}
+
+.dataResult p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #655c4a;
+    margin-top: 18px;
+    word-break: keep-all;
+    max-width: 350px;
+}
+
+/* 05. 직접 구현 및 공동 기여 */
+.contributionSet {
+    margin-bottom: 30px;
+    background: #fff;
+    border: 1px solid #dcd4c0;
+    border-radius: var(--detail-radius-lg);
+    padding: 28px 32px;
+    margin: 0;
+}
+
+.contributionSet h3 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 13px;
+    font-weight: 750;
+    padding: 0 0 19px;
+    border-bottom: 1px solid #dcd4c0;
+    font-size: 23px;
+    margin: 0;
+    gap: 12px;
+    line-height: 1.3;
+}
+
+.personIcon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #292721;
+    color: white;
+    flex-shrink: 0;
+}
+
+.personIcon svg {
+    height: 20px;
+    width: 20px;
+}
+
+.contributionSet dl > div {
+    display: grid;
+    border-bottom: 1px solid #e5e0d5;
+    grid-template-columns: minmax(160px, 24%) minmax(0, 1fr);
+    gap: 24px;
+    padding: 23px 0;
+    align-items: start;
+    scroll-margin-top: var(--detail-anchor-offset);
+}
+
+.contributionSet dt {
+    font-size: 18px;
+    font-weight: 750;
+    color: #88691d;
+    padding-top: 2px;
+    word-break: keep-all;
+}
+
+.contributionSet dd {
+    color: #292721;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+.contributionSet dd > a {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 9px;
+    font-size: 13px;
+    color: #96751f;
+}
+
+.detailPage .contributionSection {
+    background: #fff;
+}
+
+.contributionLines {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.contributionSet h3 .personIcon {
+    background: #a48126;
+    color: white;
+    width: 41px;
+    height: 41px;
+}
+
+.contributionSet:nth-child(2) h3 .personIcon {
+    background: #5f5744;
+}
+
+.contributionSet dl > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 6px;
+}
+
+.contributionHeadline {
+    display: block;
+    font-size: clamp(19px, 1.75vw, 23px);
+    font-weight: 750;
+    line-height: 1.4;
+    color: #2b2925;
+    letter-spacing: -0.02em;
+}
+
+.contributionDescription {
+    font-size: 16px;
+    font-weight: 400;
+    margin: 9px 0 0;
+    max-width: 1000px;
+    color: #4c4942;
+    line-height: 1.65;
+}
+
+/* 06. 문제 해결 및 체크포인트 */
+.troubleshootCards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.problemPair {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) 34px minmax(0, 1.15fr);
+    align-items: stretch;
+    gap: 18px;
+    scroll-margin-top: var(--detail-anchor-offset);
+}
+
+.problemCard {
+    padding: 26px;
+    border-radius: var(--detail-radius-md);
+    word-break: keep-all;
+    background: #f4f3f0;
+    border: 1px solid #e1ddd3;
+}
+
+.solutionCard {
+    padding: 26px;
+    border-radius: var(--detail-radius-md);
+    word-break: keep-all;
+    background: #fff;
+    border: 1px solid #d6c59c;
+}
+
+.problemLabel {
+    display: inline-flex;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.045em;
+    background: #e7e4dc;
+    color: #625c4f;
+}
+
+.solutionLabel {
+    display: inline-flex;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.045em;
+    background: var(--accent);
+    color: #fff;
+}
+
+.problemPair h3 {
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.4;
+    margin: 11px 0 8px;
+}
+
+.problemPair p {
+    font-size: 16px;
+    color: #535048;
+    line-height: 1.55;
+    margin-bottom: 9px;
+}
+
+.problemPair p strong {
+    font-weight: 750;
+    color: #8c6b17;
+    margin-right: 6px;
+}
+
+.problemArrow {
+    display: grid;
+    place-items: center;
+    color: #a58b47;
+}
+
+.solutionCard > a {
+    font-size: 14px;
+    margin-top: 9px;
+}
+
+.checkpointDetail {
+    padding: 25px 28px;
+    border: 1px solid #d6c59c;
+    border-radius: var(--detail-radius-lg);
+    background: #fffdf7;
+    margin-top: -3px;
+    scroll-margin-top: 150px;
+}
+
+.checkpointDetail .checkpointTitle {
+    font-size: 22px !important;
+    margin-bottom: 11px !important;
+    line-height: 1.35;
+}
+
+.checkpointIntro {
+    font-size: 16px;
+    color: #514e45;
+    line-height: 1.6;
+    margin: 0 0 14px;
+    word-break: keep-all;
+}
+
+.checkpointFlow {
+    background: #f4efdf;
+    border: 1px solid #e1d5b6;
+    padding: 16px;
+    border-radius: var(--detail-radius-md);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 15px 0 21px;
+}
+
+.checkpointFlow span {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 57px;
+    padding: 11px 9px;
+    background: white;
+    border: 1px solid #d5c799;
+    border-radius: var(--detail-radius-sm);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 650;
+    color: #5e4c18;
+    word-break: keep-all;
+}
+
+.checkpointFlow svg {
+    flex: none;
+    width: 18px;
+    color: #ad8c39;
+}
+
+.checkpointDetail > a {
+    margin: 12px 16px 0 0 !important;
+    display: inline-flex;
+}
+
+/* 07. 연구 결과, 근거 및 최종 구현 */
+.resultCards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.resultCards > article {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    background: #fff;
+    border: 1px solid #e0d6bd;
+    border-radius: var(--detail-radius-md);
+    padding: 24px;
+    min-width: 0;
+}
+
+.resultCards article > span {
+    font-size: 12px;
+    color: #8c7540;
+    font-weight: 750;
+    letter-spacing: 0.05em;
+}
+
+.resultCards h4 {
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 700;
+    word-break: keep-all;
+}
+
+.resultCards h4 strong {
+    font-size: clamp(30px, 3vw, 42px);
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    display: inline-block;
+}
+
+.resultCards p {
+    font-size: 15px;
+    color: #4c4a44;
+    line-height: 1.45;
+    word-break: keep-all;
+}
+
+.resultCards small {
+    font-size: 13px;
+    color: #777267;
+    line-height: 1.5;
+    margin-top: auto;
+    word-break: keep-all;
+}
+
+.resultSplit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 112px;
+    color: var(--accent);
+}
+
+.resultSplit b {
+    font-size: 36px;
+    font-weight: 750;
+    line-height: 1;
+}
+
+.resultSplit b:first-child {
+    color: #aaa38c;
+}
+
+.resultBars {
+    height: 112px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 13px;
+    margin: 5px 0;
+}
+
+.resultBars > div {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    min-width: 0;
+    color: #8b743d;
+}
+
+.resultBars i {
+    background: #e5d9b6;
+    display: block;
+    width: 50%;
+    min-height: 12px;
+    border-radius: 3px 3px 0 0;
+}
+
+.resultBars > div:last-child i {
+    background: var(--accent);
+}
+
+.costMini {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    height: 112px;
+}
+
+.costMini > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+    color: #806a35;
+}
+
+.costMini i {
+    display: block;
+    background: #d4c8a5;
+    border-radius: 3px;
+    width: 100%;
+    height: 12px;
+}
+
+.costMini > div:last-child i {
+    background: var(--accent);
+    min-width: 12px;
+}
+
+.evidenceDetails {
+    margin: 8px 0 52px;
+    border: 1px solid #d9d1bd;
+    border-radius: var(--detail-radius-lg);
+    padding: 0 22px;
+    background: #fff;
+}
+
+.evidenceDetails summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+    padding: 15px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #846719;
+}
+
+.evidenceDetails summary::-webkit-details-marker {
+    display: none;
+}
+
+.evidenceDetails[open] {
+    padding-bottom: 30px;
+}
+
+.evidenceDetails[open] summary svg {
+    transform: rotate(180deg);
+}
+
+/* 07. 연구 결과: 화면 전체 폭으로 배경을 연결 */
+
+.detailPage .contentSection.evaluationSection {
+    padding-bottom: 0;
+}
+
+.researchFindings {
+    width: 100%;
+    margin-top: clamp(42px, 6vw, 88px);
+    padding: clamp(52px, 6vw, 88px) 0;
+    background: var(--detail-dark, #25231e);
+    color: #fff;
+    overflow: hidden;
+}
+
+.findingsHeader {
+    max-width: 980px;
+    margin: 0 auto 32px;
+    text-align: center;
+}
+
+.findingsHeader > span {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--detail-on-dark, var(--accent-light));
+    font-weight: 750;
+}
+
+/* 연구 근거에서 최종 결론으로 이어지는 흐름 */
+
+.conclusionBridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 65px;
+    margin: 24px auto 0;
+    color: var(--detail-on-dark-strong, var(--accent-light));
+}
+
+.conclusionBridge svg {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    stroke-width: 1.6;
+}
+
+.conclusionBridge svg + svg {
+    margin-top: -24px;
+}
+
+.conclusionBridge svg:nth-child(1) {
+    opacity: 0.24;
+}
+
+.conclusionBridge svg:nth-child(2) {
+    opacity: 0.53;
+}
+
+.conclusionBridge svg:nth-child(3) {
+    filter: drop-shadow(0 0 9px #e6bd5070);
+}
+
+.findingsConclusion {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: clamp(24px, 3.5vw, 50px) 12px;
+    text-align: center;
+}
+
+.findingsConclusion::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, 860px);
+    height: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, #e6bd5024 0%, #e6bd5014 34%, #e6bd5007 53%, transparent 76%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.findingsConclusionCopy {
+    position: relative;
+    width: 100%;
+    max-width: 1080px;
+    min-width: 0;
+}
+
+.findingsConclusion h3 {
+    font-size: clamp(25px, 3.3vw, 44px);
+    line-height: 1.3;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    color: #fff;
+    margin: 0;
+    word-break: keep-all;
+    text-wrap: balance;
+}
+
+.findingsConclusion h3 em {
+    color: var(--detail-on-dark-strong, var(--accent-light));
+}
+
+.findingsHeader p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #d8d2c6;
+    word-break: keep-all;
+    margin: 12px 0 0;
+}
+
+.findingsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.findingsGrid article {
+    border-top: 1px solid #b49854;
+    padding: 18px 0 0;
+    min-width: 0;
+    word-break: keep-all;
+}
+
+.findingsGrid article > span {
+    font-size: 13px;
+    color: #e4c36b;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+}
+
+.findingsGrid h4 {
+    font-size: 21px;
+    color: #fff;
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+    margin: 9px 0 12px;
+}
+
+.findingsGrid p {
+    font-size: 16px;
+    color: #dbd6ca;
+    line-height: 1.65;
+}
+
+.findingsCaveat {
+    font-size: 14px;
+    color: #bcb4a5;
+    line-height: 1.55;
+    margin: 22px 0 0;
+    word-break: keep-all;
+}
+
+/* 완성된 시스템과 핵심 기능: 대표 카드 1개 + 기능 카드 4개 */
+
+.deliverableGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.7vw, 24px);
+    align-items: stretch;
+}
+
+.deliverableCard {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(23px, 2.2vw, 34px);
+    gap: 25px;
+    background: #302d27;
+    border: 1px solid #51493a;
+    border-radius: var(--detail-radius-lg);
+}
+
+.deliverableMainCard {
+    grid-row: span 2;
+    padding: clamp(12px, 1.2vw, 18px);
+    gap: 20px;
+}
+
+.deliverableVisual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.65;
+    overflow: hidden;
+    background: #1f2124;
+    border-radius: var(--detail-radius-md);
+}
+
+/* 기존 시연 이미지의 실제 조직도·실행 기록 부분만 확대해 표시 */
+
+.deliverableVisual img {
+    position: absolute;
+    display: block;
+    width: 159%;
+    max-width: none;
+    height: auto;
+    left: -57.5%;
+    top: -30%;
+}
+
+.deliverableCopy {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    word-break: keep-all;
+}
+
+.deliverableMainCard .deliverableCopy {
+    padding: 0 clamp(8px, 1.3vw, 18px) clamp(9px, 1.3vw, 18px);
+}
+
+.deliverableTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.deliverableTags span {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--detail-on-dark-strong, var(--accent-light));
+    background: #403827;
+    border: 1px solid #6d5933;
+    border-radius: var(--detail-radius-sm);
+}
+
+.deliverableCopy h4 {
+    font-size: clamp(19px, 1.6vw, 24px);
+    line-height: 1.4;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin: 0;
+}
+
+.deliverableCopy p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #dbd6ca;
+    margin: 0;
+}
+
+.evaluationContent {
+    display: grid;
+    gap: 28px;
+}
+
+.evaluationContent > .resultCards {
+    margin: 0;
+}
+
+.evaluationContent > .evidenceDetails {
+    margin: 0;
+}
+
+@keyframes questionMotion {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 1000px) {
+    .phaseGrid {
+        gap: 17px;
+    }
+    .phaseCard {
+        padding: 13px;
+    }
+    .phaseHeader .phaseNext {
+        right: -32px;
+        width: 17px;
+    }
+    .phaseGuard {
+        padding: 13px;
+    }
+    .deliverableGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .deliverableMainCard {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+    }
+}
+
+@media (max-width: 950px) {
+    .detailPage .sectionNav {
+        justify-content: flex-start;
+    }
+    .questionHeadline p br {
+        display: none;
+    }
+    .researchFlow {
+        gap: 24px;
+        padding: 22px;
+    }
+    .researchFlowItem {
+        padding: 11px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .researchFlowItem .flowNext {
+        right: -23px;
+    }
+    .stageCards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .agentNodes {
+        grid-template-columns: repeat(3, 1fr);
+        padding-top: 0;
+    }
+    .orgBranch {
+        height: 20px;
+        width: 75%;
+        border: 0;
+    }
+    .orgBranch:before {
+        height: 20px;
+    }
+    .agentNodes article:before {
+        display: none;
+    }
+    .comparisonIntro {
+        gap: 14px 20px;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+    }
+    .beforeFlow {
+        gap: 24px;
+    }
+    .beforeNode svg {
+        right: -23px;
+        width: 17px;
+    }
+    .phaseGrid {
+        gap: 19px;
+    }
+    .phaseGrid .phaseGuard {
+        padding: 13px;
+    }
+    .phaseGrid .phaseGuardTitle h5 {
+        font-size: 18px;
+    }
+    .phaseGrid .phaseHeader .phaseNext {
+        right: -18px;
+        width: 16px;
+    }
+    .guardBranchDiagram {
+        grid-template-columns: minmax(140px, 0.7fr) 55px minmax(0, 1.5fr);
+    }
+    .sharedGuard {
+        padding: 20px;
+    }
+    .databaseSection .dataConvergence {
+        grid-template-columns: minmax(0, 1.3fr) 64px minmax(0, 0.9fr);
+    }
+    .dataRole {
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 13px;
+    }
+    .dbLogo {
+        width: 44px;
+        height: 44px;
+    }
+    .dbLogo img {
+        width: 44px;
+        height: 44px;
+    }
+    .dataRole p {
+        font-size: 15px;
+    }
+    .dataResult p {
+        font-size: 14px;
+    }
+    .resultCards {
+        gap: 12px;
+    }
+    .resultCards > article {
+        padding: 18px;
+    }
+    .findingsGrid {
+        gap: 18px;
+    }
+    .findingsGrid h4 {
+        font-size: 19px;
+    }
+    .findingsGrid p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+    .questionMarquee {
+        mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+    }
+    .floatingQuestion {
+        width: 265px;
+        min-height: 91px;
+        padding: 13px 16px;
+    }
+    .detailPage .overviewSection .researchAnswer {
+        padding: 34px 7px 35px;
+        min-height: 150px;
+    }
+    .detailPage .overviewSection .questionHeadline h3 br {
+        display: none;
+    }
+    .phaseGrid {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+    .phaseCard {
+        grid-template-rows: auto auto 18px 1fr 18px auto;
+        padding: 17px;
+    }
+    .phaseConnector {
+        height: 18px;
+    }
+    .phaseHeader .phaseNext {
+        display: none;
+    }
+    .guardRail {
+        height: 25px;
+        max-height: 25px;
+        border: 0;
+        top: 0;
+    }
+    .guardRail:before {
+        display: none;
+    }
+    .guardRail:after {
+        display: none;
+    }
+    .guardRail span {
+        top: 0;
+        height: 25px;
+    }
+    .sharedGuard {
+        padding: 15px;
+    }
+    .sharedGuardHeading h4 {
+        font-size: 20px;
+    }
+    .sharedGuardHeading > svg {
+        width: 20px;
+    }
+    .guardActions {
+        align-items: stretch;
+        gap: 12px;
+        flex-direction: column;
+    }
+    .guardPolicy {
+        font-size: 15px;
+    }
+    .detailPage .architectureSection .workflowDetail {
+        padding: 18px;
+    }
+    .comparisonIntro {
+        grid-template-columns: 1fr;
+        padding: 15px;
+        gap: 12px;
+        margin: 19px 0 23px;
+    }
+    .comparisonIntro .beforeFlow {
+        gap: 23px;
+    }
+    .beforeNode {
+        min-height: 47px;
+        padding: 9px;
+        font-size: 15px;
+    }
+    .errorPropagation {
+        grid-column: 1;
+        font-size: 12px;
+        justify-content: flex-start;
+        text-align: left;
+    }
+    .compareLabel h4 {
+        font-size: 18px;
+    }
+    .afterIntro h4 {
+        font-size: 18px;
+    }
+    .compareLabel p {
+        font-size: 14px;
+    }
+    .afterIntro p {
+        font-size: 14px;
+    }
+    .afterIntro {
+        gap: 9px;
+    }
+    .afterIntro > span {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+    .phaseGrid .phaseCard {
+        grid-template-rows: auto auto 18px 1fr 18px auto;
+    }
+    .phaseGrid .phaseHeader {
+        justify-content: flex-start;
+    }
+    .phaseGrid .phaseHeader .phaseNext {
+        display: none;
+    }
+    .phaseGrid .phaseConnector {
+        height: 18px;
+    }
+    .sharedGuard .sharedGuardHeading h4 {
+        font-size: 20px;
+    }
+    .guardBranchDiagram {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        gap: 0;
+    }
+    .guardBranchInput {
+        min-height: 94px;
+        padding: 17px 14px;
+    }
+    .guardBranchInput svg {
+        width: 23px;
+        height: 23px;
+    }
+    .guardBranchInput strong {
+        font-size: 17px;
+    }
+    .guardBranchLines {
+        height: 24px;
+        min-height: 24px;
+    }
+    .guardBranchLines i {
+        display: none;
+    }
+    .guardBranchLines:before {
+        display: none;
+    }
+    .guardBranchLines:after {
+        left: 50%;
+        height: 24px;
+        top: 0;
+    }
+    .guardBranchChecks {
+        gap: 10px;
+    }
+    .guardBranchChecks article {
+        padding: 15px;
+    }
+    .detailPage .architectureSection .databaseSection {
+        padding: 18px;
+    }
+    .databaseSection .dataConvergence {
+        grid-template-columns: 1fr;
+        margin: 20px 0 15px;
+        gap: 0;
+        padding: 0;
+    }
+    .dataRoles {
+        gap: 0;
+        grid-template-rows: none;
+    }
+    .dataRole {
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 13px;
+        border-bottom: 1px solid #e7e1d2;
+        padding: 17px 0;
+        align-items: start;
+    }
+    .dataRole h4 {
+        font-size: 19px;
+        line-height: 1.35;
+        margin-bottom: 7px;
+    }
+    .dataRole p {
+        font-size: 15px;
+        line-height: 1.55;
+    }
+    .convergenceLines {
+        height: 34px;
+        margin: 0;
+    }
+    .convergenceLines i {
+        display: none;
+    }
+    .convergenceLines b {
+        display: none;
+    }
+    .convergenceLines span {
+        left: 50%;
+        top: 0;
+        right: auto;
+        height: 29px;
+        width: 1px;
+        border-top: 0;
+        border-left: 1.5px dashed var(--detail-connector, var(--border));
+    }
+    .convergenceLines span:after {
+        top: auto;
+        bottom: 0;
+        right: -4px;
+        transform: rotate(135deg);
+    }
+    .dataResult {
+        padding: 10px 2px 4px;
+        text-align: center;
+        align-items: center;
+    }
+    .dataResult h4 {
+        font-size: 26px;
+        line-height: 1.36;
+    }
+    .dataResult p {
+        margin-top: 12px;
+    }
+    .contributionSet {
+        padding: 20px;
+    }
+    .contributionSet h3 {
+        font-size: 21px;
+        padding-bottom: 15px;
+    }
+    .contributionSet dl > div {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 19px 0;
+    }
+    .contributionSet dt {
+        font-size: 15px;
+    }
+    .contributionHeadline {
+        font-size: 19px;
+    }
+    .checkpointDetail {
+        padding: 20px;
+    }
+    .checkpointFlow {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        gap: 8px;
+    }
+    .checkpointFlow span {
+        min-height: 42px;
+    }
+    .checkpointFlow svg {
+        align-self: center;
+        transform: rotate(90deg);
+    }
+    .findingsGrid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .findingsConclusion h3 {
+        line-height: 1.35;
+    }
+    .findingsConclusion h3 br {
+        display: none;
+    }
+    .findingsGrid article {
+        padding-top: 13px;
+    }
+    .findingsGrid h4 {
+        font-size: 19px;
+        margin: 6px 0 8px;
+    }
+    .findingsGrid p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 650px) {
+    .detailPage .sectionInner {
+        width: 92%;
+    }
+    .detailPage .contentSection {
+        padding: 56px 0;
+    }
+    .detailPage .sectionHeading {
+        margin-bottom: 29px !important;
+        gap: 9px;
+    }
+    .sectionLead h3 br {
+        display: none;
+    }
+    .detailPage .sectionNav {
+        padding-left: 4%;
+        gap: 20px;
+        font-size: 14px;
+    }
+    .introSlogan br {
+        display: none;
+    }
+    .questionPanel {
+        padding: 32px 16px 0;
+    }
+    .questionHeadline h3 br {
+        display: none;
+    }
+    .questionHeadline p {
+        font-size: 15px;
+    }
+    .researchAnswer {
+        padding: 30px 5px 38px;
+        min-height: 140px;
+    }
+    .answerCopy h4 {
+        font-size: 20px;
+    }
+    .stageCards {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .researchFlow {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+    .researchFlowItem {
+        flex-direction: row;
+        align-items: center;
+        font-size: 14px;
+        justify-content: flex-start;
+    }
+    .researchFlowItem .flowNext {
+        display: none;
+    }
+    .detailPage .stageDetailRow {
+        grid-template-columns: 1fr !important;
+    }
+    .detailPage .architectureSection .architectureBlock {
+        padding: 18px;
+    }
+    .orgDiagram {
+        padding: 15px;
+    }
+    .orgTop {
+        padding: 13px;
+        gap: 9px;
+    }
+    .orgTop > span {
+        display: none;
+    }
+    .agentNodes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+    .agentNodes article {
+        padding: 12px;
+    }
+    .agentNodes article strong {
+        font-size: 14px;
+    }
+    .guardOutcomes {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+    .contributionSet dl > div {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+    .problemPair {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .problemArrow svg {
+        transform: rotate(90deg);
+    }
+    .resultCards {
+        grid-template-columns: 1fr;
+    }
+    .resultCards > article {
+        padding: 23px;
+    }
+    .evidenceDetails {
+        padding: 0 15px;
+    }
+    .evidenceDetails summary {
+        font-size: 14px;
+    }
+    .deliverableGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .deliverableMainCard {
+        grid-column: auto;
+        display: flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .questionTrack {
+        animation: none !important;
+        transform: none !important;
+        will-change: auto;
+        width: 100%;
+        display: block;
+        flex-shrink: 1;
+    }
+    .questionMarquee {
+        overflow: visible;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+    .questionLane {
+        overflow: visible;
+    }
+    .questionGroup {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-right: 0;
+    }
+    .questionGroup[aria-hidden='true'] {
+        display: none;
+    }
+    .floatingQuestion {
+        width: auto;
+    }
+}

@@ -1,6 +1,6 @@
 :root {
     font-family: var(--font-body);
-    font-size: var(--font-size-body);
+    font-size: 100%;
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-body);
     letter-spacing: var(--letter-spacing-normal);
@@ -13,6 +13,7 @@
 }
 
 body {
+    font-size: var(--font-size-body);
     min-height: 100vh;
     min-height: 100svh;
     overflow-x: hidden;

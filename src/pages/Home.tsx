@@ -1,5 +1,5 @@
 import { PortfolioCover, PortfolioContact } from './LegacyPortfolioFrame'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
@@ -10,6 +10,7 @@ import ForMateMatchedSummary from './ForMateMatchedSummary'
 import jjaiyaTheme from './JJAIYATheme.module.css'
 import forMateTheme from './ForMateTheme.module.css'
 import styles from './Home.module.css'
+import projectStyles from './MainProjects.module.css'
 
 // 공통 링크와 기존 포트폴리오 이미지 경로
 const github = 'https://github.com/HiFive416'
@@ -350,25 +351,439 @@ function ProjectPreview({ project, index }: { project: PortfolioProject; index: 
     )
 }
 
-// 메인 프로젝트 요약
+// 메인 프로젝트의 연구 성과와 개인 기여
+const compactProjectItems = [
+    {
+        id: 'jjaiya',
+        title: 'JJAIYA',
+        category: 'AI AGENT / LLM RESEARCH',
+        slogan: ['AI 에이전트의 협업을', '검증 가능한 업무 시스템으로.'],
+        description:
+            '멀티 에이전트 협업 과정의 오류를 분석하고, 독립 검증과 실행 복구를 실제 재무 분석 업무에 적용한 연구입니다.',
+        period: '2026.11 – 2026.12 · 6인 팀 · 팀장',
+        role: 'Agent Guard 설계 · 실행 복구 · 프론트엔드',
+        tech: ['Python', 'LangChain', 'LangGraph', 'FastAPI', 'PostgreSQL', 'ChromaDB'],
+        metricsTitle: '팀 연구 성과',
+        metrics: [
+            {
+                value: '+36.3%p',
+                label: '핵심 문항 점수율 변화',
+                note: '25.0% → 61.3% · 여러 시스템 변경 반영',
+            },
+            {
+                value: '117건',
+                label: '협업 오류 사례 분석',
+                note: '수직사회 실험에서 기록한 오류',
+            },
+            {
+                value: '2 → 0건',
+                label: '차단 이슈 재검증',
+                note: '특정 복구 사례 기준',
+            },
+            {
+                value: '약 20% ↓',
+                label: '모델 조합별 토큰 비교',
+                note: '대표 조합과 고성능 조합 비교',
+            },
+        ],
+        note: '팀 연구 결과이며 개별 설계 요소의 효과는 추가 통제 실험이 필요합니다.',
+        contributions: [
+            {
+                keyword: 'Agent Guard',
+                title: '오류가 전파되기 전에 검증',
+                description: '독립 검증 및 재검증 흐름을 설계하고 통합했습니다.',
+                target: 'guard',
+            },
+            {
+                keyword: 'Execution Recovery',
+                title: '중단된 실행을 이어서 복구',
+                description: '체크포인트 기반 상태 저장 및 실행 재개를 구현했습니다.',
+                target: 'resume',
+            },
+            {
+                keyword: 'Experiment Logs',
+                title: '실험 기록을 분석 가능한 데이터로',
+                description: '실행 로그 분석과 결과 시트 자동 연동을 구현했습니다.',
+                target: 'logs',
+            },
+        ],
+        image: import.meta.env.BASE_URL + 'images/JJAIYA/slide03.png',
+        repo: jjaiya.repository,
+    },
+    {
+        id: 'for-mate',
+        title: 'For Mate',
+        category: 'COMPUTER VISION / IMAGE RETRIEVAL',
+        slogan: ['동물의 시각적 특징으로', '실종동물의 유사 후보를 찾다.'],
+        description:
+            '동물 이미지에서 개체별 특징을 검색하고, 실종·발견 제보와 연결해 사용자가 유사 후보를 비교할 수 있도록 구현한 서비스입니다.',
+        period: '2026.08 – 2026.09 · 6인 팀',
+        role: '매칭 백엔드 · CV 서빙 연동 · 프론트엔드',
+        tech: ['Python', 'PyTorch', 'DINOv2', 'FastAPI', 'PostgreSQL', 'pgvector', 'React'],
+        metricsTitle: '팀 모델 평가',
+        metrics: [
+            {
+                value: '84.1%',
+                label: '개 Recall@1',
+                note: '첫 번째 후보에 정답 개체 포함',
+            },
+            {
+                value: '91.6%',
+                label: '개 Recall@5',
+                note: '상위 5개 후보에 정답 개체 포함',
+            },
+            {
+                value: '76.8%',
+                label: '고양이 Recall@1',
+                note: '첫 번째 후보에 정답 개체 포함',
+            },
+            {
+                value: '82.8%',
+                label: '고양이 Recall@5',
+                note: '상위 5개 후보에 정답 개체 포함',
+            },
+        ],
+        note: '팀 모델 평가 · 종별 정답 383개체와 방해 이미지 3,000장 · 개인 구현 성과와 구분',
+        contributions: [
+            {
+                keyword: 'Embedding Version',
+                title: '서로 다른 벡터 공간의 혼용 방지',
+                description: '모델 버전과 종별 벡터 공간을 분리하도록 설계했습니다.',
+                target: 'embedding',
+            },
+            {
+                keyword: 'Candidate Ranking',
+                title: '여러 사진의 후보를 개체 단위로',
+                description: '후보를 집계하고 중복과 순위를 정리하는 후처리를 개선했습니다.',
+                target: 'ranking',
+            },
+            {
+                keyword: 'Matching Integration',
+                title: '발견 제보까지 검색 결과에 연결',
+                description: '발견 제보 임베딩과 매칭 조회·알림을 연동했습니다.',
+                target: 'found',
+            },
+        ],
+        image: forMate.cover,
+        repo: forMate.repository,
+    },
+]
+
+// 프로젝트 대표 이미지와 For Mate 매칭 파이프라인
+const matchingFlow = [
+    { title: '실종·발견 동물 사진', description: '여러 이미지 입력' },
+    { title: 'RT-DETR · DINOv2', description: '동물 영역 검출 · 특징 벡터 추출' },
+    { title: 'pgvector · 후보 검색', description: '종별·모델별 유사 벡터 조회' },
+    { title: '개체 단위 후보 정리', description: '중복 제거 · 순위 후처리 · 결과 확인' },
+]
+
+function CompactProjectVisual({ item }: { item: (typeof compactProjectItems)[number] }) {
+    if (item.image) {
+        const isJJAIYA = item.id === 'jjaiya'
+
+        return (
+            <figure className={projectStyles.screenVisual} aria-label={`${item.title} 실제 구현 화면`}>
+                <div className={projectStyles.screenWrap}>
+                    <img
+                        src={item.image}
+                        alt={
+                            isJJAIYA
+                                ? '에이전트 조직도와 작업 상태, 검증 결과 및 이벤트 기록'
+                                : 'For Mate 실제 서비스 화면'
+                        }
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </div>
+                <figcaption>
+                    <span>{isJJAIYA ? 'SAI Research Office' : item.title}</span>
+                    <span>{isJJAIYA ? '실제 구현 화면 · 예시 데이터' : '실제 구현 화면'}</span>
+                </figcaption>
+            </figure>
+        )
+    }
+
+    return (
+        <figure className={projectStyles.flowVisual} aria-label="For Mate 연구 및 매칭 시스템 구조">
+            <div className={projectStyles.flowHeading}>
+                <strong>Image Retrieval Pipeline</strong>
+                <span>팀 모델 연구 · 서비스 연결</span>
+            </div>
+            <ol className={projectStyles.flowSteps}>
+                {matchingFlow.map((step, index) => (
+                    <li key={step.title}>
+                        <div
+                            className={`${projectStyles.flowCard} ${index === matchingFlow.length - 1 ? projectStyles.flowLast : ''}`}
+                        >
+                            <span className={projectStyles.flowMark}>{String(index + 1).padStart(2, '0')}</span>
+                            <div>
+                                <b>{step.title}</b>
+                                <small>{step.description}</small>
+                            </div>
+                        </div>
+                        {index < matchingFlow.length - 1 && (
+                            <div className={projectStyles.flowConnector} aria-hidden="true" />
+                        )}
+                    </li>
+                ))}
+            </ol>
+            <figcaption>실제 시스템 구조를 바탕으로 정리한 개념도</figcaption>
+        </figure>
+    )
+}
+
+// 메인 프로젝트: 소개, 연구 결과, 개인 기여 및 상세 페이지 연결
 function CompactProjects() {
-    const items = [
-        { id: 'jjaiya', title: 'JJAIYA', category: 'AI AGENT / LLM RESEARCH', description: '멀티 에이전트 협업 오류를 분석하고 독립 검증과 장애 복구를 재무 분석 업무에 적용한 연구', meta: '2026.11 – 2026.12 · 6인 팀 · 팀장 / 시스템 개선 / 프론트엔드', tech: ['Python', 'LangChain', 'LangGraph', 'FastAPI', 'PostgreSQL', 'ChromaDB'], problems: [['협업 과정의 오류', '독립 검증 및 재검증 흐름 설계', 'guard'], ['실행 중단', '체크포인트 기반 복구 기능 구현', 'resume'], ['실험 기록 관리', '실행 로그 분석과 결과 시트 자동 연동', 'logs']], metrics: [['117건', '협업 오류 사례 분석'], ['25% → 61.3%', '재무 분석 핵심 문항 점수']], note: '팀 연구 결과 · 평가 조건은 상세 페이지 참조', image: jjaiya.screenshot, repo: 'https://github.com/moon-light-6/JJAIYA' },
-        { id: 'for-mate', title: 'For Mate', category: 'COMPUTER VISION / IMAGE RETRIEVAL', description: '동물 이미지의 개체별 특징을 활용해 실종·발견 동물의 유사 후보를 찾는 서비스', meta: '2026.08 – 2026.09 · 6인 팀 · CV 서빙 연동 / 매칭 백엔드 / 프론트엔드', tech: ['Python', 'PyTorch', 'DINOv2', 'FastAPI', 'PostgreSQL', 'pgvector', 'React'], problems: [['임베딩 공간 혼용', '모델 버전과 종별 벡터 공간 분리', 'embedding'], ['후보 순위 정리', '여러 사진의 후보 집계 및 순위 후처리', 'ranking'], ['매칭 대상 누락', '발견 제보 임베딩 및 알림 연동', 'found']], metrics: [['91.6%', '개 Recall@5'], ['82.8%', '고양이 Recall@5']], note: '팀 모델 평가 · 종별 정답 383개체와 방해 이미지 3,000장', image: forMate.cover, repo: 'https://github.com/team-formate/for_mate' },
-    ]
-    return <section id="projects" className={styles.compactProjects}><div className={`${styles.compactInner} w1600`}>
-        <h2>Projects</h2>{items.map(item => <article key={item.id} id={item.id} className={item.id === 'jjaiya' ? styles.compactCard : `${styles.compactCard} ${styles.compactGreen}`}>
-            <div><p className={styles.compactCategory}>{item.category}</p><h3>{item.title}</h3><p>{item.description}</p><p className={styles.compactMeta}>{item.meta}</p><ul className={styles.compactTags}>{item.tech.map(t => <li key={t}>{t}</li>)}</ul><h4>핵심 문제 해결</h4><ul className={styles.compactProblems}>{item.problems.map(([problem, solution, target]) => <li key={problem}><Link to={`/projects/${item.id}?case=${target}`} aria-label={`${problem} 상세 보기`}><strong>{problem}</strong><span>{solution}</span><span className={styles.compactArrow} aria-hidden="true">↗</span></Link></li>)}</ul><div className={styles.compactResults}><h4>팀 연구 성과</h4><div className={styles.compactMetrics}>{item.metrics.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div><p className={styles.compactNote}>{item.note}</p></div></div>
-            <div className={styles.compactVisual}><div className={`${styles.monitor} ${styles.compactMonitor}`}><img className={styles.monitorFrame} src={oldAssets + '/mockup-pc.png'} alt="" /><div className={`${styles.monitorScreen} ${styles.compactMonitorScreen}`}>{item.image ? <img src={item.image} alt={`${item.title} 구현 화면`} /> : <span>서비스 화면 추가 예정</span>}</div></div></div>
-            <div className={styles.compactLinks}><Link to={`/projects/${item.id}`}>프로젝트 상세보기 ↗</Link><a href={item.repo} target="_blank" rel="noreferrer">GitHub ↗</a></div>
-        </article>)}
-    </div></section>
+    const [activeProject, setActiveProject] = useState(compactProjectItems[0].id)
+
+    // 스크롤 위치를 기준으로 현재 보고 있는 프로젝트를 메뉴에 표시
+    useEffect(() => {
+        let frame = 0
+
+        function updateActiveProject() {
+            const threshold = Math.max(120, window.innerHeight * 0.28)
+            let current = compactProjectItems[0].id
+
+            for (const item of compactProjectItems) {
+                const target = document.getElementById(item.id)
+                if (target && target.getBoundingClientRect().top <= threshold) {
+                    current = item.id
+                }
+            }
+
+            setActiveProject(current)
+        }
+
+        function scheduleUpdate() {
+            window.cancelAnimationFrame(frame)
+            frame = window.requestAnimationFrame(updateActiveProject)
+        }
+
+        updateActiveProject()
+        window.addEventListener('scroll', scheduleUpdate, { passive: true })
+        window.addEventListener('resize', scheduleUpdate)
+
+        return () => {
+            window.cancelAnimationFrame(frame)
+            window.removeEventListener('scroll', scheduleUpdate)
+            window.removeEventListener('resize', scheduleUpdate)
+        }
+    }, [])
+
+    // HashRouter의 경로를 변경하지 않고 프로젝트 영역으로 이동
+    function moveToProject(id: string) {
+        const target = document.getElementById(id)
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+    }
+
+    return (
+        <section id="projects" className={projectStyles.projects} aria-labelledby="main-projects-heading">
+            <div className={`w1720 ${projectStyles.projectsInner}`}>
+                {/* 프로젝트 목차: 데스크톱에서는 스크롤을 따라가는 좌측 메뉴 */}
+                <aside className={projectStyles.projectsSidebar}>
+                    <h2 id="main-projects-heading">대표 프로젝트</h2>
+                    <nav className={projectStyles.projectNav} aria-label="대표 프로젝트 바로가기">
+                        {compactProjectItems.map((item) => (
+                            <button
+                                key={item.id}
+                                type="button"
+                                className={projectStyles.projectNavItem}
+                                aria-current={activeProject === item.id ? 'location' : undefined}
+                                aria-controls={item.id}
+                                onClick={() => moveToProject(item.id)}
+                            >
+                                {item.title}
+                            </button>
+                        ))}
+                    </nav>
+                </aside>
+
+                <div className={projectStyles.projectList}>
+                    {compactProjectItems.map((item) => (
+                        <article
+                            key={item.id}
+                            id={item.id}
+                            className={`${projectStyles.project} ${item.id === 'for-mate' ? projectStyles.forMate : ''}`}
+                            aria-labelledby={`project-title-${item.id}`}
+                        >
+                            {/* 프로젝트 대표 소개와 시연 화면 */}
+                            <div className={projectStyles.projectHero}>
+                                <div className={projectStyles.projectIntro}>
+                                    <div className={projectStyles.projectName}>
+                                        <p className={projectStyles.category}>{item.category}</p>
+                                        <h3 id={`project-title-${item.id}`}>{item.title}</h3>
+                                    </div>
+                                    <div className={projectStyles.projectMessage}>
+                                        <h4>
+                                            {item.slogan[0]}
+                                            <br /> <em>{item.slogan[1]}</em>
+                                        </h4>
+                                        <p>{item.description}</p>
+                                    </div>
+                                    <dl className={projectStyles.projectMeta}>
+                                        <div>
+                                            <dt>기간 · 인원</dt>
+                                            <dd>{item.period}</dd>
+                                        </div>
+                                        <div>
+                                            <dt>담당 역할</dt>
+                                            <dd>{item.role}</dd>
+                                        </div>
+                                    </dl>
+                                    <ul className={projectStyles.techTags} aria-label="사용 기술">
+                                        {item.tech.map((tech) => (
+                                            <li key={tech}>
+                                                <SkillBadge
+                                                    name={tech}
+                                                    iconOverride={tech === 'ChromaDB' ? 'chroma' : undefined}
+                                                />
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                <div className={projectStyles.projectVisual}>
+                                    <CompactProjectVisual item={item} />
+                                </div>
+                            </div>
+
+                            {/* 팀 연구 결과와 개인 구현 영역을 분리 */}
+                            <div className={projectStyles.projectDetail}>
+                                <section className={projectStyles.results} aria-label={item.metricsTitle}>
+                                    <div className={projectStyles.sectionTitle}>
+                                        <h4>{item.metricsTitle}</h4>
+                                    </div>
+                                    <div className={projectStyles.metrics}>
+                                        {item.metrics.map((metric) => (
+                                            <div className={projectStyles.metric} key={metric.label}>
+                                                <strong>{metric.value}</strong>
+                                                <b>{metric.label}</b>
+                                                <p>{metric.note}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <p className={projectStyles.evidenceNote}>{item.note}</p>
+                                </section>
+
+                                <section className={projectStyles.ownership} aria-label="개인 기여 및 문제 해결">
+                                    <div className={projectStyles.sectionTitle}>
+                                        <h4>개인 기여 · 문제 해결</h4>
+                                    </div>
+                                    <div className={projectStyles.contributionGrid}>
+                                        {item.contributions.map((contribution) => (
+                                            <Link
+                                                key={contribution.target}
+                                                className={projectStyles.contribution}
+                                                to={`/projects/${item.id}?case=${contribution.target}`}
+                                                aria-label={`${contribution.title} 상세 보기`}
+                                            >
+                                                <span className={projectStyles.topic}>{contribution.keyword}</span>
+                                                <h5>{contribution.title}</h5>
+                                                <p>{contribution.description}</p>
+                                                <span className={projectStyles.caseLink}>
+                                                    자세히 보기 <span aria-hidden="true">↗</span>
+                                                </span>
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </section>
+
+                                <div className={projectStyles.projectActions}>
+                                    <a
+                                        className={projectStyles.repoLink}
+                                        href={item.repo}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        GitHub <span aria-hidden="true">↗</span>
+                                    </a>
+                                    <Link className={projectStyles.detailLink} to={`/projects/${item.id}`}>
+                                        프로젝트 상세보기 <span aria-hidden="true">↗</span>
+                                    </Link>
+                                </div>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
+    )
+}
+
+// 프로젝트와 Skills에서 동일한 기술 배지 사용
+const skillIcons: Record<string, string> = {
+    Python: 'python',
+    PyTorch: 'pytorch',
+    OpenCV: 'opencv',
+    YOLO: 'ultralytics',
+    'scikit-learn': 'scikitlearn',
+    LangChain: 'langchain',
+    LangGraph: 'langgraph',
+    HTML: 'html5',
+    CSS: 'css',
+    JavaScript: 'javascript',
+    TypeScript: 'typescript',
+    React: 'react',
+    Vite: 'vite',
+    FastAPI: 'fastapi',
+    'Node.js': 'nodedotjs',
+    Express: 'express',
+    PostgreSQL: 'postgresql',
+    MongoDB: 'mongodb',
+    SQLite: 'sqlite',
+    Git: 'git',
+    GitHub: 'github',
+    Figma: 'figma',
+}
+
+function SkillBadge({ name, iconOverride }: { name: string; iconOverride?: string }) {
+    const icon = iconOverride ?? skillIcons[name]
+    return (
+        <span className={styles.skillBadge}>
+            {icon && (
+                <img
+                    src={`${import.meta.env.BASE_URL}main/skills/${icon}.svg`}
+                    alt=""
+                    aria-hidden="true"
+                />
+            )}
+            {name}
+        </span>
+    )
 }
 
 // 기술 스택은 프로젝트 경험 및 GitHub 프로필 기준
 function CompactSkills() {
-    const groups = [['AI / Computer Vision', 'PyTorch · OpenCV · YOLO · DINOv2 · scikit-learn'], ['LLM / AI Agent', 'LangChain · LangGraph'], ['Web', 'HTML · CSS · JavaScript · TypeScript · React · Vite · FastAPI · Node.js · Express'], ['Database', 'PostgreSQL · pgvector · MongoDB · SQLite · ChromaDB'], ['Tools', 'Git · GitHub · Figma']]
-    return <section id="skills" className={styles.compactSkills}><div className={`${styles.compactInner} w1600`}><h2>Skills</h2><p>주요 기술</p><div className={styles.compactTags}>{['Python', 'PyTorch', 'OpenCV', 'YOLO', 'FastAPI', 'React'].map(t => <span key={t}>{t}</span>)}</div>{groups.map(([name, list]) => <div className={styles.compactSkillRow} key={name}><strong>{name}</strong><span>{list}</span></div>)}</div></section>
+    const groups = [
+        ['AI / Computer Vision', 'PyTorch · OpenCV · YOLO · DINOv2 · scikit-learn'],
+        ['LLM / AI Agent', 'LangChain · LangGraph'],
+        ['Web', 'HTML · CSS · JavaScript · TypeScript · React · Vite · FastAPI · Node.js · Express'],
+        ['Database', 'PostgreSQL · pgvector · MongoDB · SQLite · ChromaDB'],
+        ['Tools', 'Git · GitHub · Figma'],
+    ]
+    return (
+        <section id="skills" className={styles.compactSkills}>
+            <div className={`${styles.compactInner} w1600`}>
+                <h2>Skills</h2>
+                <p>주요 기술</p>
+                <div className={styles.compactTags}>
+                    {['Python', 'PyTorch', 'OpenCV', 'YOLO', 'FastAPI', 'React'].map(tech => (
+                        <SkillBadge key={tech} name={tech} />
+                    ))}
+                </div>
+                {groups.map(([name, list]) => (
+                    <div className={styles.compactSkillRow} key={name}>
+                        <strong>{name}</strong>
+                        <div className={styles.skillGroup}>
+                            {list.split(' · ').map(tech => (
+                                <SkillBadge key={tech} name={tech} />
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+    )
 }
 
 // 메인 페이지: 커버, 프로필, 프로젝트 목록 및 마무리 화면
