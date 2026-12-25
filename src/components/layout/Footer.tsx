@@ -1,4 +1,4 @@
-import { CodeXml } from 'lucide-react'
+import GitHubIcon from '../common/GitHubIcon'
 import { Link } from 'react-router-dom'
 import styles from './Footer.module.css'
 
@@ -11,7 +11,7 @@ function Footer() {
                 </Link>
                 <nav className={styles.links} aria-label="외부 링크">
                     <a href="https://github.com/HiFive416" target="_blank" rel="noreferrer">
-                        <CodeXml aria-hidden="true" />
+                        <GitHubIcon />
                         GitHub
                     </a>
                     <a href="https://sdesign416.tistory.com/" target="_blank" rel="noreferrer">

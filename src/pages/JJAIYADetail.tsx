@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import GitHubIcon from '../components/common/GitHubIcon'
 import {
     ArrowUpRight,
     FileText,
@@ -58,6 +59,7 @@ function scrollToId(id: string) {
 function External({ href, children }: { href: string; children: React.ReactNode }) {
     return (
         <a className={styles.external} href={href} target="_blank" rel="noreferrer">
+            {href.startsWith('https://github.com/') && <GitHubIcon />}
             {children}
             <ArrowUpRight aria-hidden="true" />
         </a>

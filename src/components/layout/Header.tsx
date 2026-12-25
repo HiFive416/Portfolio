@@ -5,9 +5,8 @@ import styles from './Header.module.css'
 
 const menuItems = [
     { label: 'About', target: 'about' },
-    { label: 'JJAIYA', target: 'jjaiya' },
-    { label: 'For Mate', target: 'for-mate' },
-    { label: 'Smart Face Camera', target: 'smart-face-camera' },
+    { label: '대표 프로젝트', target: 'projects' },
+    { label: '다른 프로젝트', target: 'others' },
     { label: 'Contact', target: 'contact' },
 ]
 
